@@ -71,22 +71,34 @@
       return { id: plataforma.toLowerCase() + ':' + url.pathname.replace(/\//g, ''), plataforma };
     } catch { return null; }
   }
+  const absoluto = href => { try { return new URL(href).href; } catch { return ''; } };
+  function doCatalogo(href) {
+    const alvo = identidade(href)?.id;
+    for (const [categoria, itens] of Object.entries(root.UNISEGPUB_PRODUTOS || {})) {
+      const item = Array.isArray(itens) && itens.find(p => alvo ? identidade(p.href)?.id === alvo : absoluto(p.href) === href);
+      if (item) return { item, categoria };
+    }
+    return null;
+  }
+  /* Outra loja só conta quando o link está no catálogo: link comum do site nunca vira produto.
+     O código sai do título, porque o endereço leva o código de afiliado. */
+  function parceira(href, titulo) {
+    const url = new URL(href);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    const nome = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60);
+    return { id: 'loja:' + nome, plataforma: url.hostname.replace(/^www\./, '') };
+  }
   function selecionar(event) {
     if (!root.USPConsent?.get().analytics) return;
     if ((event.type === 'click' && event.button !== 0) || (event.type === 'auxclick' && event.button !== 1)) return;
     try {
       const link = event.target?.closest?.('a[href]');
-      const produto = link && identidade(link.href);
-      if (!produto) return;
+      if (!link) return;
+      const achado = doCatalogo(link.href), produto = identidade(link.href) || (achado && parceira(link.href, achado.item.titulo));
+      if (!produto || achado?.item.ativo === false) return;
       if (root.UNISEGPUB_LINKS_PRODUTOS && !root.UNISEGPUB_LINKS_PRODUTOS.permitido(link.href)) return;
-      let titulo, categoria;
-      for (const [grupo, itens] of Object.entries(root.UNISEGPUB_PRODUTOS || {})) {
-        if (!Array.isArray(itens)) continue;
-        const item = itens.find(p => identidade(p.href)?.id === produto.id);
-        if (item) { if (item.ativo === false) return; titulo = item.titulo; categoria = grupo; break; }
-      }
       const card = link.closest('.usp-anuncio, .oferta-card, .oferta-fixa, .produto-card, .usp-product, .usp-affiliate-card, .usp-affiliate-mobile-card');
-      titulo = titulo || card?.querySelector('h2,h3,strong')?.textContent || card?.querySelector('img[alt]')?.alt || produto.id;
+      const titulo = achado?.item.titulo || card?.querySelector('h2,h3,strong')?.textContent || card?.querySelector('img[alt]')?.alt || produto.id;
       const posicao = link.closest('.usp-anuncio') ? 'anuncio_conteudo'
         : link.closest('.oferta-fixa') ? 'oferta_fixa'
         : link.closest('[data-ofertas-servico]') ? 'oferta_servico'
@@ -103,7 +115,7 @@
         item_list_id: lista.slice(0, 100),
         item_list_name: lista.slice(0, 100),
         items: [{ item_id: produto.id, item_name: String(titulo).trim().slice(0, 100),
-          affiliation: produto.plataforma, item_category: categoria || 'afiliado', quantity: 1 }]
+          affiliation: produto.plataforma, item_category: achado?.categoria || 'afiliado', quantity: 1 }]
       });
     } catch { /* A medição nunca impede a abertura do produto. */ }
   }

@@ -38,6 +38,16 @@ test('nome curto e botão não passam por cima do que foi escrito no painel', ()
   const editado = R.apresentar({ ...original, titulo: 'Bota Acero nova', cta: 'Quero esta bota' }, 'produtosFisicos');
   assert.equal(editado.titulo, 'Bota Acero nova'); assert.equal(editado.cta, 'Quero esta bota');
 });
+test('curso de outra loja entra pela sigla do nome, com o nome da loja no aviso e no botão', () => {
+  const link = 'https://www.estrategiaconcursos.com.br/curso/exemplo/?codigo=1', novo = p(link, 'Curso PMMG para Soldado');
+  assert.equal(R.selecionar({ ...catalogo, cursosGerais: [...catalogo.cursosGerais, novo] }, { inst: 'pmmg' })[0].href, link);
+  const v = (href, categoria = 'cursosGerais', titulo = 'Curso PMMG para Soldado') => { const a = R.apresentar(p(href, titulo), categoria); return [a.loja, a.cta]; };
+  assert.deepEqual(v(link), ['Estratégia Concursos', 'Ver aulas e preço']);
+  assert.deepEqual(v('https://www.novaconcursos.com.br/apostila/exemplo', 'produtosFisicos', 'Apostila PMMG para Soldado'), ['Nova Concursos', 'Ver conteúdo e preço']);
+  assert.deepEqual(v('https://loja.example/bota', 'produtosFisicos', 'Bota tática'), ['loja parceira', 'Ver preço na loja']);
+  assert.deepEqual(v('https://hotmart.com.falso.example/x', 'produtosFisicos', 'Bota tática'), ['loja parceira', 'Ver preço na loja']);
+  assert.deepEqual(v('https://s.shopee.com.br/ABC', 'produtosFisicos', 'Bota tática'), ['Shopee', 'Ver preço na Shopee']);
+});
 test('campanha identifica o guia pela sigla e respeita os 30 caracteres da Hotmart', () => {
   const src = arquivo => new URL(campanha('https://go.hotmart.com/C105562969M', '/artigos/' + arquivo, 'art1')).searchParams.get('src');
   assert.equal(src('salario-pmmg-2026-tabela-completa.html'), 'usp|pmmg|art1|c105562969m');
@@ -79,7 +89,11 @@ test('as regras de produto carregam depois da lista de suspensos e antes dos an�
     const uso = Math.max(posicao('anuncios-produtos'), html.indexOf('js/pages/produtos-render.js')); if (uso < 0) continue;
     paginas++; assert.ok(posicao('produtos-disponibilidade') >= 0 && posicao('produtos-disponibilidade') < posicao('produtos-relevancia') && posicao('produtos-relevancia') < uso, arquivo);
   }
-  assert.ok(paginas >= GUIAS.length + 11, String(paginas));
+  assert.ok(paginas >= GUIAS.length + 14, String(paginas));
+});
+test('comparador recebe uma oferta só, depois do resultado', () => {
+  const html = fs.readFileSync('comparar-carreiras.html', 'utf8');
+  assert.equal((html.match(/data-lugar-oferta/g) || []).length, 1); assert.match(html, /id="comparador-resultado-bloco" data-lugar-oferta/);
 });
 test('ficha conferida mostra o que o curso traz e o que falta; com link novo, vale só o texto do painel', () => {
   const pcmg = R.apresentar(p('https://go.hotmart.com/K105806643Y?dp=1', 'PC MG (Polícia Civil de Minas Gerais) - Investigador'), 'cursosGerais');

@@ -12,6 +12,8 @@ export const paginasAlteradas = (arquivos, sitemap) => {
   const publicas = new Set(enderecosDoSitemap(sitemap));
   return [...new Set(arquivos.filter(a => a.endsWith('.html')).map(a => SITE + a.replace(/(^|\/)index\.html$/, '$1')))].filter(u => publicas.has(u));
 };
+/* Trocar a versão de um CSS ou JS (?v=…) mexe em todas as páginas sem mudar o que a pessoa lê: não gera aviso. */
+export const mudouConteudo = (antes, depois) => antes.replace(/\?v=[\w.-]+/g, '') !== depois.replace(/\?v=[\w.-]+/g, '');
 const pausa = s => new Promise(r => setTimeout(r, s * 1000));
 /* O GitHub Pages leva alguns minutos: espera a versão nova aparecer antes de chamar os buscadores. */
 async function noAr(url, arquivo) {
@@ -38,8 +40,9 @@ async function avisar(urlList) {
 }
 async function principal([anterior, ver]) {
   const desde = /^[0-9a-f]{7,40}$/.test(anterior || '') && !/^0+$/.test(anterior) ? anterior : 'HEAD~1';
-  const arquivos = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', desde, 'HEAD'], { encoding: 'utf8' }).split('\n').filter(Boolean);
-  const urls = paginasAlteradas(arquivos, fs.readFileSync('sitemap.xml', 'utf8'));
+  const arquivos = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', desde, 'HEAD'], { encoding: 'utf8' }).split('\n').filter(a => a.endsWith('.html'));
+  const antes = a => { try { return execFileSync('git', ['show', `${desde}:${a}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 2 ** 25 }); } catch { return ''; } };
+  const urls = paginasAlteradas(arquivos.filter(a => mudouConteudo(antes(a), fs.readFileSync(a, 'utf8'))), fs.readFileSync('sitemap.xml', 'utf8'));
   if (!urls.length) return console.log('Nenhuma página pública mudou.');
   if (ver) return console.log(urls.join('\n'));
   const arquivo = urls[0].slice(SITE.length).replace(/(^|\/)$/, '$1index.html');

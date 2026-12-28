@@ -13,7 +13,9 @@ test('cobertura real: 110 instituições, DF correto, 27 UFs e duas federais',()
  assert.equal(itens.filter(i=>i.uf==='BR').length,2);
  for(const uf of new Set(itens.filter(i=>i.uf!=='BR').map(i=>i.uf)))assert.equal(itens.filter(i=>i.uf===uf).length,4);
  assert.equal((html.match(/data-comparador-check/g)||[]).length,110);
- assert.doesNotMatch(html, /src="[^"]*(?:header-estados|concursos-comparador|dados-portal|services\/remuneracao)\.js/);
+ assert.doesNotMatch(html, /src="[^"]*(?:header-estados|concursos-comparador|services\/remuneracao)\.js/);
+ // Do banco, a página baixa só o catálogo de produtos da oferta; as tabelas vêm uma a uma, dos arquivos do site.
+ assert.deepEqual([...html.matchAll(/dados-portal\.js[^>]*/g)].map(m=>m[0].match(/data-chaves="([^"]+)"/)?.[1]),['UNISEGPUB_PRODUTOS']);
 });
 test('busca combina nome sem acentos, sigla, esfera e UF sem perder a cobertura',()=>{
  assert.equal(filtrarInstituicoes(config,'pcdf')[0].uf,'DF');

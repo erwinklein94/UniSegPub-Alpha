@@ -40,7 +40,7 @@
       criar('h3','oferta-titulo',v.titulo),criar('p','oferta-motivo',textoItem(p,v,secao)));
     if(v.fatos.length)corpo.append(lista(v.fatos,'oferta-fatos'));
     if(v.cuidado){const aviso=criar('p','oferta-cuidado');aviso.append(criar('strong','','Antes de comprar: '),v.cuidado);corpo.append(aviso);}
-    const link=linkAfiliado(p,'oferta-botao',`${v.cta}${v.loja==='Hotmart'?' na Hotmart':''}`);
+    const link=linkAfiliado(p,'oferta-botao',v.cta+(/^(Shopee|loja parceira)$/.test(v.loja)?'':` na ${v.loja}`));
     link.setAttribute('aria-label',`${link.textContent}: ${v.titulo}`);
     card.append(foto(p,180),corpo,link);return card;
   }
@@ -111,7 +111,9 @@
   function faixas(main,produtos){
     doc.querySelectorAll('[data-anuncios-catalogo]').forEach(e=>e.remove());
     const alvos=[...main.children].filter(e=>e.tagName==='SECTION'&&!e.hidden);
-    produtos.forEach((p,i)=>{
+    // Página de ferramenta marca o lugar e recebe uma faixa só, para a oferta não empurrar os campos.
+    const marcado=main.querySelector('[data-lugar-oferta]');
+    (marcado?produtos.slice(0,1):produtos).forEach((p,i)=>{
       const v=apresentar(p);
       const faixa=criar('aside','usp-anuncio');faixa.dataset.anunciosCatalogo='true';faixa.setAttribute('aria-label','Publicidade de produto afiliado');
       const conteudo=criar('div');
@@ -123,7 +125,7 @@
       const link=linkAfiliado(p,'usp-anuncio__link',v.cta);link.setAttribute('aria-label',`${v.cta}: ${v.titulo}`);
       if(root.UNISEGPUB_CAMPANHAS)link.href=root.UNISEGPUB_CAMPANHAS.campanha(link.href,root.location.pathname,'out'+(i+1));
       faixa.append(foto(p,100),conteudo,link);
-      const alvo=alvos[Math.min(1+i*2,alvos.length-1)];
+      const alvo=marcado||alvos[Math.min(1+i*2,alvos.length-1)];
       if(alvo)alvo.insertAdjacentElement('afterend',faixa);else main.append(faixa);
     });
   }

@@ -126,6 +126,16 @@ test('aceita botão do meio, ignora clique direito e domínios falsos', () => {
   assert.equal(ultimo[2].items[0].item_id, 'shopee:LinkAPI');
   assert.equal(JSON.stringify(ultimo).includes('nao-transmitir'), false);
 });
+test('outra loja só é medida quando o link está no catálogo, sem enviar o código de afiliado', () => {
+  const a = ambiente(), link = 'https://www.estrategiaconcursos.com.br/curso/exemplo/?codigo=nao-transmitir';
+  a.clicar(link); assert.equal(a.dados().filter(e => e[0] === 'event').length, 0);
+  a.window.UNISEGPUB_PRODUTOS = { cursosGerais: [{ href: link, titulo: 'Curso PMMG para Soldado' }, { href: 'https://loja.example/x', titulo: 'Pausado', ativo: false }] };
+  a.clicar(link); a.clicar('https://loja.example/x'); a.clicar('https://www.estrategiaconcursos.com.br/curso/outro/');
+  const eventos = a.dados().filter(e => e[1] === 'select_item'); assert.equal(eventos.length, 1);
+  const [item] = eventos[0][2].items;
+  assert.deepEqual([item.item_id, item.item_name, item.affiliation, item.item_category], ['loja:curso-pmmg-para-soldado', 'Curso PMMG para Soldado', 'estrategiaconcursos.com.br', 'cursosGerais']);
+  assert.equal(JSON.stringify(eventos).includes('nao-transmitir'), false);
+});
 test('ignora catálogo pausado, admin e ambientes de teste', () => {
   const a = ambiente();
   a.window.UNISEGPUB_PRODUTOS = { produtosFisicos: [{ href: 'https://s.shopee.com.br/ABC', ativo: false }] };

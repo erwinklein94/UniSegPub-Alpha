@@ -38,6 +38,14 @@ Não há popup.
 (ex.: "Curso PMMG para Soldado"). Ele entra sozinho no guia, na loja filtrada e no
 botão da instituição.
 
+O link pode ser de qualquer loja com HTTPS. Hotmart, Shopee, Estratégia Concursos,
+Nova Concursos e Amazon aparecem pelo nome; as demais, como "loja parceira"
+(lista `LOJAS`, no mesmo arquivo). Os cliques de todas entram no Analytics, sem o
+código de afiliado, desde que o produto esteja cadastrado no painel.
+
+O comparador de carreiras recebe uma faixa só, no elemento marcado com
+`data-lugar-oferta`, abaixo do resultado.
+
 Os cursos conferidos têm uma ficha em `FICHAS`, no mesmo arquivo: por que serve,
 o que vem no curso e o que conferir antes de comprar. A ficha é ligada ao código
 do link. No cartão desses cursos, ela aparece no lugar da descrição e das

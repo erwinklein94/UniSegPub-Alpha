@@ -181,13 +181,17 @@
     if (/corrida|cronometro|smartwatch/.test(normalizar(produto?.titulo))) return 'corrida';
     return 'equipamento';
   }
+  /* Nomes que cabem em "Compra feita na …". Loja fora da lista aparece como "loja parceira". */
+  const LOJAS = [[/(^|\.)hotmart\.com$/, 'Hotmart'], [/(^|\.)shopee\.com\.br$|^shope\.ee$/, 'Shopee'], [/(^|\.)estrategiaconcursos\.com\.br$/, 'Estratégia Concursos'],
+    [/(^|\.)novaconcursos\.com\.br$/, 'Nova Concursos'], [/(^|\.)amazon\.com\.br$|^amzn\.to$/, 'Amazon']];
   function loja(href) {
-    try { const host = new URL(href).hostname; return /shopee|shope\.ee/.test(host) ? 'Shopee' : /hotmart/.test(host) ? 'Hotmart' : 'loja parceira'; } catch { return 'loja parceira'; }
+    try { const host = new URL(href).hostname; return LOJAS.find(([padrao]) => padrao.test(host))?.[1] || 'loja parceira'; } catch { return 'loja parceira'; }
   }
   function apresentar(produto, categoria) {
     const grupo = tipo(produto, categoria), nomeLoja = loja(produto.href), f = ficha(produto);
     const cta = produto.cta && !/^(ver na loja|conhecer o produto)/i.test(produto.cta) ? produto.cta
-      : nomeLoja === 'Hotmart' ? (grupo === 'curso' ? 'Ver aulas e preço' : 'Ver conteúdo e preço') : nomeLoja === 'Shopee' ? 'Ver preço na Shopee' : 'Ver preço na loja';
+      : nomeLoja === 'Shopee' ? 'Ver preço na Shopee' : grupo === 'curso' ? 'Ver aulas e preço'
+      : nomeLoja === 'Hotmart' || ['livro', 'apostila'].includes(grupo) ? 'Ver conteúdo e preço' : 'Ver preço na loja';
     const nota = f?.nota && f.nota[1] >= 5 ? [`Nota ${f.nota[0].toLocaleString('pt-BR', { minimumFractionDigits: 1 })} em ${f.nota[1]} avaliações na Hotmart`] : [];
     return { tipo: grupo, rotulo: ROTULOS[grupo], loja: nomeLoja, titulo: NOMES[produto.titulo] || produto.titulo || 'Produto', cta,
       chamada: f?.chamada || '', motivo: f?.motivo || '', fatos: f ? [...f.fatos.slice(0, 1), ...nota, ...f.fatos.slice(1)] : [], cuidado: f?.cuidado || '', alerta: f?.baixa ? f.cuidado : '' };
