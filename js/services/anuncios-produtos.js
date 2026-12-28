@@ -18,11 +18,12 @@
     img.width=tamanho;img.height=tamanho;img.loading='lazy';img.decoding='async';
     img.addEventListener('error',()=>{img.parentElement?.classList.add('sem-foto');img.remove();},{once:true});return img;
   }
-  /* Instituição da página: guia de salário, endereço (?inst=) ou seletor escolhido pela pessoa. */
+  /* Instituição do guia, do endereço (?inst=) ou escolhida pela pessoa. A que já vem
+     marcada no seletor não conta: em Remuneração, todos veriam oferta da PMESP. */
+  let escolhida=null;
   function instituicaoAtual(){
     const guia=doc.querySelector('[data-ofertas]');if(guia)return guia.dataset.inst||'';
-    const seletor=[...doc.querySelectorAll('main select[id*="instituicao"]')].find(s=>s.value);
-    const valor=seletor?.value||new URLSearchParams(root.location.search).get('inst')||'';
+    const valor=escolhida??new URLSearchParams(root.location.search).get('inst')??'';
     return /^[a-z]{2,8}$/i.test(valor)?valor.toLowerCase():'';
   }
   function ofertas(grade,produtos){
@@ -72,6 +73,6 @@
     faixas(main,[produtos[0],produtos[3]].filter(Boolean));
   }
   doc.addEventListener('dados-portal:pronto',renderizar);
-  doc.addEventListener('change',evento=>{if(evento.target.matches?.('select[id*="instituicao"]'))renderizar();});
+  doc.addEventListener('change',evento=>{if(evento.isTrusted&&evento.target.matches?.('select[id*="instituicao"]')){escolhida=evento.target.value;renderizar();}});
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',renderizar,{once:true});else renderizar();
 })(typeof window==='undefined'?globalThis:window);

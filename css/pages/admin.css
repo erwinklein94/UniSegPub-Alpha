@@ -219,3 +219,5 @@ td { font-variant-numeric: tabular-nums; }
 .hotmart-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .hotmart-api-resultado { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media(max-width:700px) { .hotmart-metricas { grid-template-columns: 1fr; } .hotmart-metricas strong { font-size: 21px; } }
+/* iPhone: sem isto, o campo de data ignora a largura e passa por cima do vizinho. */
+input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; }
