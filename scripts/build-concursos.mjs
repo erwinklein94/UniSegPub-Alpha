@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import { estadoConcurso, resumoConcursos } from '../js/pages/concursos-modelo.js';
+import { GUIAS } from './lib/guias-salariais.mjs';
+/* Leva ao guia de salário da instituição quando ele existe; senão, à consulta. */
+const paginaSalario = inst => { const guia = GUIAS.find(g => g.id === inst); return guia ? 'artigos/' + guia.arquivo : 'remuneracao.html?inst=' + inst; };
 const dados = JSON.parse(fs.readFileSync('data/concursos/destaques.json', 'utf8'));
 const instituicoes = JSON.parse(fs.readFileSync('config/concursos-instituicoes.json', 'utf8'));
 const escape = valor => String(valor || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
@@ -16,7 +19,7 @@ const cards = item => {
     <div class="concurso-card-body"><span class="concurso-status concurso-status--${estado.chave}" data-status>${estado.texto}</span><h3>${escape(item.nome)}</h3><p class="concurso-resumo">${escape(item.resumo)}</p>
     <div class="concurso-numeros"><div><small>Vagas do edital</small><strong>${escape(item.vagas)}</strong></div><div><small>Inscrições / prazo</small><strong data-prazo>${escape(item.prazo)}</strong></div></div>
     <dl>${detalhes.map(([chave,valor]) => `<div><dt>${chave}</dt><dd>${escape(valor)}</dd></div>`).join('')}</dl>
-    <div class="concurso-card-links"><a class="usp-btn usp-btn--dark" href="${escape(item.fonte)}" ${externo}>${estado.grupo === 'abertas' ? 'Edital e inscrições' : 'Acompanhar na fonte'} <span aria-hidden="true">↗</span></a>${item.inst === 'camara' ? '' : `<a href="remuneracao.html?inst=${escape(item.inst)}">Consultar remuneração →</a>`}</div>
+    <div class="concurso-card-links"><a class="usp-btn usp-btn--dark" href="${escape(item.fonte)}" ${externo}>${estado.grupo === 'abertas' ? 'Edital e inscrições' : 'Acompanhar na fonte'} <span aria-hidden="true">↗</span></a>${item.inst === 'camara' ? '' : `<a href="${escape(paginaSalario(item.inst))}">Tabela de salários →</a>`}<a href="produtos.html${item.inst === 'camara' ? '' : '?inst=' + escape(item.inst)}">Materiais de estudo →</a></div>
     <details class="concurso-fontes"><summary>Fontes e conferência</summary><p>${escape(item.documento)}. Revisado em <time datetime="${dados.revisadoEm}">${data(dados.revisadoEm)}</time>.</p><ul>${fontes.map((url,i) => `<li><a href="${escape(url)}" ${externo}>${i === 0 ? escape(item.fonteNome) : 'Documento / confirmação complementar ' + i} ↗</a></li>`).join('')}</ul>${item.notaConferencia ? `<p>${escape(item.notaConferencia)}</p>` : ''}</details></div>
   </article>`;
 };

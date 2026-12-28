@@ -19,14 +19,14 @@ test('comissão pertence à categoria e ao Hotlink exatos e só categorias conhe
   assert.equal(linkSeguro('img/../secreto',true),false);assert.equal(linkSeguro('img/capa.webp',true),true);
 });
 test('publicidade mistura categorias, prioriza destaque e exclui pausados, bloqueados e duplicatas',()=>{
-  const contexto={};vm.runInNewContext(fs.readFileSync('js/services/anuncios-produtos.js','utf8'),contexto);
+  const contexto={URL};for(const nome of ['produtos-relevancia','anuncios-produtos'])vm.runInNewContext(fs.readFileSync(`js/services/${nome}.js`,'utf8'),contexto);
   const p=(href,extra={})=>({href,titulo:href,imagem:{src:'img/capa.webp'},...extra});
   const catalogo={cursosGerais:[p('pausado',{ativo:false,destaque:true}),p('bloqueado',{destaque:true}),p('hiper',{destaque:true})],livrosEbooks:[p('livro'),p('hiper')],produtosFisicos:[p('mochila')]};
-  const selecionados=contexto.UNISEGPUB_ANUNCIOS.selecionar(catalogo,'/index.html',href=>href!=='bloqueado');
+  const selecionados=contexto.UNISEGPUB_ANUNCIOS.selecionar(catalogo,'',href=>href!=='bloqueado');
   assert.equal(selecionados.length,3);assert.equal(selecionados[0].href,'hiper');
   assert.equal(new Set(selecionados.map(p=>p.href)).size,3);
   assert.deepEqual([...selecionados.map(p=>p.href)],['hiper','livro','mochila']);
-  assert.equal(contexto.UNISEGPUB_ANUNCIOS.selecionar({cursosGerais:[p('a',{ativo:false})]},'/',()=>true).length,0);
+  assert.equal(contexto.UNISEGPUB_ANUNCIOS.selecionar({cursosGerais:[p('a',{ativo:false})]},'',()=>true).length,0);
 });
 test('soma mensal combina quantidades individuais e avisa vendas sem comissão, sem erro de centavos',()=>{
   const itens=[{categoria:'cursosGerais',produto:{href:'a'},comissao:{comissao:134}},

@@ -24,11 +24,20 @@ no painel atual. Usa o mesmo login e a mesma sessão do administrador.
 
 ## Publicidade no portal
 
-Até três espaços entre os conteúdos de início, notícias, remuneração,
-concursos, brasões, comparação, guia, direitos, ações, associações, base legal
-e poderes/deveres. A seleção prioriza um produto destacado e mistura cursos,
-livros e equipamentos, com variação por página e deduplicação. Rótulo de
-publicidade, aviso de afiliado, imagens e links patrocinados. Não há popup.
+Até três faixas por página, um bloco com três ofertas em cada guia de salário e
+a página de produtos. A ordem vem de `js/services/produtos-relevancia.js`:
+primeiro o curso da instituição que o visitante está lendo, depois um de estudo
+e um de treino para o TAF. Curso de outro estado não aparece. Produto destacado
+no painel ganha prioridade entre os gerais. Rótulo de publicidade, aviso de
+afiliado, imagens e links patrocinados. Não há popup.
+
+O site encurta o nome só dos anúncios antigos listados em `NOMES`. Se o título,
+o texto ou o botão for alterado no painel, vale o que foi escrito no painel.
+Para um produto novo aparecer no guia certo, escreva a sigla ou o nome da
+instituição no título (ex.: "PC MG (Polícia Civil de Minas Gerais)").
+
+Endereços como `produtos.html?inst=pmerj` abrem a loja já filtrada.
+Nos guias, o SRC da Hotmart usa a sigla: `usp|pmerj|art1|produto`.
 Hotlinks preservam o código do afiliado e recebem SRC por página/posição.
 
 Anúncios com `ativo: false` não aparecem na vitrine, nos espaços novos ou

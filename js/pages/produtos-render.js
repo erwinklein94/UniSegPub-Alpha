@@ -13,69 +13,10 @@
 
   const FILTRO_PRODUTOS_SELECT_ID = 'produtos_instituicao';
   const FILTRO_PRODUTOS_STATUS_ID = 'produtos-filtro-status';
-  const INSTITUICOES_FEDERAIS = new Set(['pf', 'prf']);
-  const UFS_VALIDAS = new Set([
-    'ac', 'al', 'am', 'ap', 'ba', 'ce', 'df', 'es', 'go', 'ma', 'mg', 'ms', 'mt',
-    'pa', 'pb', 'pe', 'pi', 'pr', 'rj', 'rn', 'ro', 'rr', 'rs', 'sc', 'se', 'sp', 'to'
-  ]);
-
-  const REGRAS_CLASSIFICACAO_PRODUTOS = [
-    {
-      instituicoes: ['prf'],
-      ufs: ['br'],
-      termos: ['policia rodoviaria federal', 'prf']
-    },
-    {
-      instituicoes: ['pf'],
-      ufs: ['br'],
-      termos: ['policia federal', 'pf']
-    },
-    {
-      instituicoes: ['pmesp'],
-      ufs: ['sp'],
-      termos: ['pmesp', 'pm sp', 'policia militar sp', 'policia militar de sao paulo', 'padrao policia militar sp']
-    },
-    {
-      instituicoes: ['pcsp'],
-      ufs: ['sp'],
-      termos: ['pcsp', 'policia civil de sao paulo']
-    },
-    {
-      instituicoes: ['pmto'],
-      ufs: ['to'],
-      termos: ['pmto', 'policia militar de tocantins', 'policia militar do tocantins', 'tocantins']
-    },
-    {
-      instituicoes: ['pmerj'],
-      ufs: ['rj'],
-      termos: ['pmerj', 'pm rj', 'pmrj', 'policia militar do rio de janeiro', 'policia militar do estado do rio de janeiro']
-    },
-    {
-      instituicoes: ['bmrj'],
-      ufs: ['rj'],
-      termos: ['cbmerj', 'cbm rj', 'bombeiro rj', 'corpo de bombeiros militar do rio de janeiro', 'corpo de bombeiros militar do estado do rio de janeiro']
-    },
-    {
-      instituicoes: ['pcal'],
-      ufs: ['al'],
-      termos: ['pcal', 'pc al', 'policia civil de alagoas']
-    },
-    {
-      instituicoes: ['pcmg'],
-      ufs: ['mg'],
-      termos: ['pcmg', 'pc mg', 'policia civil de minas gerais']
-    },
-    {
-      instituicoes: ['ppdf'],
-      ufs: ['df'],
-      termos: ['ppdf', 'policia penal do distrito federal', 'policia penal df']
-    },
-    {
-      instituicoes: ['pcdf'],
-      ufs: ['df'],
-      termos: ['pcdf', 'pc df', 'policia civil do distrito federal']
-    }
-  ];
+  /* Classificação, nomes curtos e ordem ficam em js/services/produtos-relevancia.js. */
+  const R = window.UNISEGPUB_RELEVANCIA;
+  const ITENS_POR_SECAO = 6;
+  const secoesAbertas = new Set();
 
   let filtroProdutosAtual = '';
   let buscaVitrine = '';
@@ -102,123 +43,33 @@
     return element;
   }
 
-  function normalizarTexto(texto) {
-    return String(texto || '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[()\[\]{}.,;:|/\\_+\-–—]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function getTextoProduto(produto) {
-    const partes = [
-      produto?.titulo,
-      produto?.descricao,
-      Array.isArray(produto?.meta) ? produto.meta.join(' ') : '',
-      Array.isArray(produto?.badges) ? produto.badges.join(' ') : '',
-      produto?.imagem?.alt
-    ];
-    return normalizarTexto(partes.filter(Boolean).join(' '));
-  }
-
-  function termoExiste(texto, termo) {
-    const termoNormalizado = normalizarTexto(termo);
-    if (!termoNormalizado) return false;
-    if (/^[a-z]{2,6}$/.test(termoNormalizado)) {
-      return new RegExp(`(^|\\s)${termoNormalizado}(\\s|$)`).test(texto);
-    }
-    return texto.includes(termoNormalizado);
-  }
-
-  function normalizarListaFiltro(valor) {
-    if (!valor) return [];
-    if (Array.isArray(valor)) return valor.map(item => String(item || '').toLowerCase()).filter(Boolean);
-    return String(valor).split(',').map(item => item.trim().toLowerCase()).filter(Boolean);
-  }
-
-  function normalizarFiltroProdutoExplicito(produto) {
-    const filtro = produto?.filtro || produto?.filter || null;
-    if (!filtro) return null;
-
-    const geral = filtro.geral === true || filtro.escopo === 'geral' || filtro.scope === 'general';
-    const instituicoes = normalizarListaFiltro(filtro.instituicoes || filtro.insts || filtro.inst);
-    const ufs = normalizarListaFiltro(filtro.ufs || filtro.uf);
-
-    return {
-      geral: geral || (!instituicoes.length && !ufs.length),
-      instituicoes,
-      ufs
-    };
-  }
-
-  function classificarProduto(produto) {
-    const filtroExplicito = normalizarFiltroProdutoExplicito(produto);
-    if (filtroExplicito) return filtroExplicito;
-
-    const texto = getTextoProduto(produto);
-    const instituicoes = new Set();
-    const ufs = new Set();
-
-    REGRAS_CLASSIFICACAO_PRODUTOS.forEach(regra => {
-      if (!regra.termos.some(termo => termoExiste(texto, termo))) return;
-      (regra.instituicoes || []).forEach(inst => instituicoes.add(inst));
-      (regra.ufs || []).forEach(uf => ufs.add(uf));
-    });
-
-    return {
-      geral: instituicoes.size === 0 && ufs.size === 0,
-      instituicoes: Array.from(instituicoes),
-      ufs: Array.from(ufs)
-    };
-  }
-
-  function getUfInstituicao(inst) {
-    const valor = String(inst || '').toLowerCase().trim();
-    if (!valor) return '';
-    if (INSTITUICOES_FEDERAIS.has(valor)) return 'br';
-
-    const uf = valor.slice(-2);
-    return UFS_VALIDAS.has(uf) ? uf : '';
-  }
-
   function produtoCombinaComFiltro(produto, instSelecionada) {
     const inst = String(instSelecionada || '').toLowerCase().trim();
     if (!inst) return true;
-
-    const filtroProduto = classificarProduto(produto);
-    if (filtroProduto.geral) return true;
-
-    const instituicoesProduto = filtroProduto.instituicoes || [];
-    const ufsProduto = filtroProduto.ufs || [];
-    if (instituicoesProduto.includes(inst)) return true;
-
-    const ufSelecionada = getUfInstituicao(inst);
-    if (!ufSelecionada || ufSelecionada === 'br') return false;
-
-    return ufsProduto.includes(ufSelecionada);
+    const filtro = R.classificar(produto), uf = R.uf(inst);
+    return filtro.geral || filtro.instituicoes.includes(inst) || Boolean(uf && uf !== 'br' && filtro.ufs.includes(uf));
   }
 
   function getProdutosFiltrados(produtos) {
     return produtos.filter(produto => produto.ativo !== false && window.UNISEGPUB_LINKS_PRODUTOS?.permitido(produto.href)
       && produtoCombinaComFiltro(produto, filtroProdutosAtual)
-      && normalizarTexto(buscaVitrine).split(' ').filter(Boolean).every(termo => getTextoProduto(produto).includes(termo)));
+      && R.normalizar(buscaVitrine).split(' ').filter(Boolean).every(termo => R.texto(produto).includes(termo)));
   }
 
-  function createProductCard(produto) {
+  function createProductCard(produto, categoria) {
+    const vitrine = R.apresentar(produto, categoria);
     const card = document.createElement('a');
     card.className = Array.isArray(produto.classes) && produto.classes.length
       ? produto.classes.join(' ')
       : 'curso-card produto-card';
 
     setAttr(card, 'href', produto.href);
-    setAttr(card, 'aria-label', produto.ariaLabel || `Ver na loja: ${produto.titulo || 'produto'}`);
+    setAttr(card, 'aria-label', `${vitrine.titulo}. ${vitrine.cta} (abre a ${vitrine.loja})`);
     setAttr(card, 'rel', [...new Set((produto.rel || 'noopener noreferrer').split(/\s+/).concat(['sponsored', 'noopener', 'noreferrer']))].join(' '));
     setAttr(card, 'target', produto.target || '_blank');
     applyAttributes(card, produto.dataAttrs);
 
-    const filtroProduto = classificarProduto(produto);
+    const filtroProduto = R.classificar(produto);
     card.dataset.produtoEscopo = filtroProduto.geral ? 'geral' : 'institucional';
     if (filtroProduto.instituicoes?.length) card.dataset.produtoInstituicoes = filtroProduto.instituicoes.join(',');
     if (filtroProduto.ufs?.length) card.dataset.produtoUfs = filtroProduto.ufs.join(',');
@@ -238,9 +89,7 @@
 
     const corpo = createElement('div', 'vitrine-card-body');
     card.appendChild(corpo);
-    const plataforma = new URL(produto.href).hostname;
-    const loja = /shopee/i.test(plataforma) ? 'Shopee' : /hotmart/i.test(plataforma) ? 'Hotmart' : 'Loja parceira';
-    corpo.appendChild(createElement('span', 'vitrine-loja', loja + ' · link de afiliado'));
+    corpo.appendChild(createElement('span', 'vitrine-loja', `${vitrine.rotulo} · ${vitrine.loja}`));
 
     if (produto.adLabel) {
       corpo.appendChild(createElement('span', 'ad-label', produto.adLabel));
@@ -252,7 +101,7 @@
       });
     }
 
-    corpo.appendChild(createElement('h3', '', produto.titulo || 'Produto'));
+    corpo.appendChild(createElement('h3', '', vitrine.titulo));
 
     const descricao = document.createElement('p');
     descricao.appendChild(document.createTextNode(produto.descricao || ''));
@@ -272,7 +121,7 @@
       corpo.appendChild(meta);
     }
 
-    corpo.appendChild(createElement('span', 'curso-cta', produto.cta || 'Ver na loja'));
+    corpo.appendChild(createElement('span', 'curso-cta', vitrine.cta));
     return card;
   }
 
@@ -362,13 +211,12 @@
       return;
     }
 
-    const label = getLabelFiltroAtual();
-    const uf = getUfInstituicao(filtroProdutosAtual);
-    const criterio = uf === 'br'
-      ? 'produtos gerais e produtos específicos dessa instituição federal'
-      : `produtos gerais e produtos relacionados a ${uf ? uf.toUpperCase() : 'a instituição selecionada'}`;
-
-    status.textContent = `Filtro ativo: ${label}. Exibindo ${totalVisivel} item(ns): ${criterio}.`;
+    const sigla = getLabelFiltroAtual().split(' - ')[0];
+    const temProprio = Object.values(window.UNISEGPUB_PRODUTOS || {}).filter(Array.isArray).flat()
+      .some(produto => getProdutosFiltrados([produto]).length && R.classificar(produto).instituicoes.includes(filtroProdutosAtual));
+    status.textContent = temProprio
+      ? `${totalVisivel} itens para ${sigla}: primeiro os da instituição, depois os que servem para qualquer carreira.`
+      : `Ainda não temos curso só para ${sigla}. Estes ${totalVisivel} itens servem para qualquer carreira policial ou são do mesmo estado.`;
   }
 
   function renderProdutos() {
@@ -378,9 +226,12 @@
     let totalVisivel = 0;
 
     document.querySelectorAll('[data-produtos-categoria]').forEach(container => {
-      const categoria = container.getAttribute('data-produtos-categoria');
-      const produtos = base[categoria];
-      if (!Array.isArray(produtos)) return;
+      // Uma seção pode reunir várias categorias do painel, separadas por espaço.
+      const categorias = container.getAttribute('data-produtos-categoria').split(' ').filter(nome => Array.isArray(base[nome]));
+      if (!categorias.length) return;
+      const [categoria] = categorias;
+      const produtos = categorias.flatMap(nome => base[nome]);
+      const limite = Number(container.dataset.limite) || ITENS_POR_SECAO;
 
       const categoriaAtiva = !categoriaVitrine || categoriaVitrine === categoria || (categoriaVitrine === 'cursos' && categoria.startsWith('cursos'));
       const produtosFiltrados = categoriaAtiva ? getProdutosFiltrados(produtos) : [];
@@ -388,13 +239,76 @@
       container.hidden = produtosFiltrados.length === 0;
       const secao = container.closest('[data-produtos-section]');
       if (secao) secao.hidden = container.hidden;
-      container.replaceChildren(...produtosFiltrados.map(createProductCard));
+      const ordenados = R.ordenar(produtosFiltrados, categoria, filtroProdutosAtual);
+      const inteira = secoesAbertas.has(categoria) || Boolean(buscaVitrine.trim());
+      container.replaceChildren(...(inteira ? ordenados : ordenados.slice(0, limite)).map(produto => createProductCard(produto, categoria)));
+      atualizarVerMais(container, categoria, inteira ? 0 : ordenados.length - limite);
     });
 
     atualizarStatusFiltro(totalVisivel);
+    marcarAtalho();
     const vazio = document.getElementById('vitrine-vazia');
     if (vazio) vazio.hidden = totalVisivel > 0;
     document.dispatchEvent(new Event('vitrine:renderizada'));
+  }
+
+  function atualizarVerMais(container, categoria, restantes) {
+    let botao = container.nextElementSibling;
+    if (!botao?.matches('[data-ver-mais]')) {
+      if (restantes <= 0) return;
+      botao = createElement('button', 'vitrine-ver-mais');
+      botao.type = 'button';
+      botao.dataset.verMais = categoria;
+      botao.addEventListener('click', () => {
+        const proximo = container.children.length;
+        secoesAbertas.add(categoria);
+        renderProdutos();
+        container.children[proximo]?.focus({ preventScroll: true });
+      });
+      container.after(botao);
+    }
+    botao.hidden = restantes <= 0;
+    botao.textContent = `Mostrar mais ${restantes} ${restantes === 1 ? 'item' : 'itens'}`;
+  }
+
+  /* Atalhos só para instituições que têm produto próprio ativo no catálogo. */
+  function montarAtalhosInstituicao() {
+    const grupo = document.getElementById('vitrine-instituicoes');
+    const select = document.getElementById(FILTRO_PRODUTOS_SELECT_ID);
+    const base = window.UNISEGPUB_PRODUTOS;
+    if (!grupo || !select || !base) return;
+    const contagem = new Map();
+    Object.values(base).filter(Array.isArray).flat()
+      .filter(produto => produto.ativo !== false && window.UNISEGPUB_LINKS_PRODUTOS?.permitido(produto.href))
+      .forEach(produto => R.classificar(produto).instituicoes.forEach(inst => contagem.set(inst, (contagem.get(inst) || 0) + 1)));
+    const opcoes = [...contagem].filter(([inst]) => [...select.options].some(o => o.value === inst)).sort((a, b) => b[1] - a[1]);
+    grupo.closest('[data-vitrine-atalhos]').hidden = !opcoes.length;
+    grupo.replaceChildren(...opcoes.map(([inst]) => {
+      const botao = createElement('button', '', [...select.options].find(o => o.value === inst).textContent.split(/ [-–—·] /)[0].trim());
+      botao.type = 'button';
+      botao.dataset.vitrineInst = inst;
+      botao.addEventListener('click', () => {
+        escolherInstituicao(filtroProdutosAtual === inst ? '' : inst);
+        if (filtroProdutosAtual) document.querySelector('[data-produtos-section]:not([hidden])')?.scrollIntoView({ block: 'start' });
+      });
+      return botao;
+    }));
+    marcarAtalho();
+  }
+
+  function marcarAtalho() {
+    document.querySelectorAll('[data-vitrine-inst]').forEach(botao => {
+      const ativo = botao.dataset.vitrineInst === filtroProdutosAtual;
+      botao.classList.toggle('is-active', ativo);
+      botao.setAttribute('aria-pressed', String(ativo));
+    });
+  }
+
+  function escolherInstituicao(inst) {
+    const select = document.getElementById(FILTRO_PRODUTOS_SELECT_ID);
+    if (select) select.value = inst;
+    filtroProdutosAtual = select ? select.value : inst;
+    renderProdutos();
   }
 
   function montarSelectFiltroProdutos() {
@@ -435,6 +349,8 @@
       primeiraOpcao.textContent = 'Todos os produtos';
     }
 
+    const pedida = String(new URLSearchParams(location.search).get('inst') || '').toLowerCase();
+    if (pedida && [...select.options].some(option => option.value === pedida)) select.value = pedida;
     filtroProdutosAtual = select.value || '';
     select.dataset.filtroProdutosInicializado = 'true';
     select.addEventListener('change', event => {
@@ -459,6 +375,7 @@
       input.value = ''; buscaVitrine = ''; filtroProdutosAtual = ''; categoriaVitrine = '';
       document.getElementById(FILTRO_PRODUTOS_SELECT_ID).value = '';
       document.querySelectorAll('[data-vitrine-categoria]').forEach(btn => { const active = btn.dataset.vitrineCategoria === ''; btn.classList.toggle('is-active', active); btn.setAttribute('aria-pressed', String(active)); });
+      secoesAbertas.clear();
       renderProdutos();
     });
   }
@@ -467,6 +384,7 @@
     iniciarBuscaVitrine();
     montarSelectFiltroProdutos();
     aplicarFallbackCategoriasJson();
+    montarAtalhosInstituicao();
     renderProdutos();
 
     carregarCategoriasJson().then(() => {

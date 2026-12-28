@@ -15,11 +15,13 @@
     // Códigos já escolhidos pelo administrador continuam intactos.
     if ([...url.searchParams.keys()].some(k => k.toLowerCase() === 'src')) return href;
     const pagina = (pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+    // Guias de salário usam a sigla da instituição: salario-pmmg-2026-... vira "pmmg".
+    const guia = /\/artigos\//.test(pathname) ? (pagina.match(/^salario-([a-z]+)/) || [, 'artig'])[1].slice(0, 6) : '';
     const produto = url.pathname.replace(/^\//, '').toLowerCase();
     if (!/^[a-z0-9]{1,14}$/.test(produto)) return href;
-    const lugar = /^(lat|mob|vitr|out)[1-9]?$/.test(posicao) ? posicao : 'out';
+    const lugar = /^(lat|mob|vitr|art|out)[1-9]?$/.test(posicao) ? posicao : 'out';
     // A Hotmart aceita até 30 caracteres e reserva o underline para uso interno.
-    const codigo = ['usp', paginas[pagina] || 'site', lugar, produto].join('|');
+    const codigo = ['usp', guia || paginas[pagina] || 'site', lugar, produto].join('|');
     if (codigo.length > 30) return href;
     url.searchParams.set('src', codigo);
     return url.href;
@@ -27,7 +29,7 @@
   root.UNISEGPUB_CAMPANHAS = Object.freeze({ campanha });
   if (!root.document) return;
   function atualizar() {
-    const contadores = { lat: 0, mob: 0, vitr: 0, out: 0 };
+    const contadores = { lat: 0, mob: 0, vitr: 0, art: 0, out: 0 };
     root.document.querySelectorAll('a[href*="go.hotmart.com/"]').forEach(link => {
       if (root.UNISEGPUB_LINKS_PRODUTOS && !root.UNISEGPUB_LINKS_PRODUTOS.permitido(link.href)) {
         (link.closest('.produto-card, .usp-affiliate-card, .usp-affiliate-mobile-insert') || link).remove();
@@ -35,7 +37,8 @@
       }
       const tipo = link.closest('.usp-affiliate-mobile-card') ? 'mob'
         : link.closest('.usp-affiliate-card') ? 'lat'
-        : link.classList.contains('produto-card') ? 'vitr' : 'out';
+        : link.classList.contains('produto-card') ? 'vitr'
+        : link.classList.contains('oferta-card') ? 'art' : 'out';
       const indice = ++contadores[tipo];
       const posicao = tipo + (indice <= 9 ? indice : '');
       const href = campanha(link.getAttribute('href'), root.location.pathname, posicao);

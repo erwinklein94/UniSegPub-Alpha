@@ -92,6 +92,14 @@
 .inicio-criterios h3 { color: #fff; margin: 0; font-size: 16px; }
 .inicio-criterios p { margin: 6px 0 0; font-size: 13px; line-height: 1.6; }
 .usp-inicio-2026 .usp-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.usp-inicio-2026 .usp-product { border-radius: 14px; overflow: hidden; }
+.usp-inicio-2026 .usp-product a { height: 100%; min-height: 0; padding-bottom: 18px; }
+.usp-inicio-2026 .usp-product__image { background: #fff; }
+.usp-inicio-2026 .usp-product__image img { object-fit: contain; padding: 14px; opacity: 1; }
+.usp-inicio-2026 .usp-product h3 { min-height: 0; margin: 16px 18px 6px; font-size: 17px; font-weight: 700; }
+.usp-inicio-2026 .usp-product small { margin: 0 18px 16px; padding: 0; border: 0; font: 500 13px var(--usp-sans); letter-spacing: 0; text-transform: none; }
+.usp-inicio-2026 .usp-product strong { margin: auto 18px 0; padding: 13px 14px; border-radius: 8px; background: #182b40; color: #fff; font-size: 14px; text-align: center; }
+.usp-inicio-2026 .usp-product a:hover strong { background: #d4b44d; color: #102034; }
 html[data-theme="dark"].usp-inicio-2026 .inicio-noticia { background: var(--usp-dark-card); }
 html[data-theme="dark"].usp-inicio-2026 .inicio-status--aberto { color: #90e6bc; background: #14392f; }
 html[data-theme="dark"].usp-inicio-2026 .inicio-status--previsto { color: #f6d277; background: #3c321e; }

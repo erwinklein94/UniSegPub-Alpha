@@ -83,9 +83,10 @@
         const item = itens.find(p => identidade(p.href)?.id === produto.id);
         if (item) { if (item.ativo === false) return; titulo = item.titulo; categoria = grupo; break; }
       }
-      const card = link.closest('.usp-anuncio, .produto-card, .usp-product, .usp-affiliate-card, .usp-affiliate-mobile-card');
-      titulo = titulo || card?.querySelector('h2,h3')?.textContent || card?.querySelector('img[alt]')?.alt || produto.id;
+      const card = link.closest('.usp-anuncio, .oferta-card, .produto-card, .usp-product, .usp-affiliate-card, .usp-affiliate-mobile-card');
+      titulo = titulo || card?.querySelector('h2,h3,strong')?.textContent || card?.querySelector('img[alt]')?.alt || produto.id;
       const posicao = link.closest('.usp-anuncio') ? 'anuncio_conteudo'
+        : link.closest('.oferta-card') ? 'oferta_guia'
         : link.closest('.usp-affiliate-mobile-card') ? 'anuncio_mobile'
         : link.closest('.usp-affiliate-card') ? 'anuncio_lateral'
         : link.closest('.usp-product') ? 'vitrine_inicio'

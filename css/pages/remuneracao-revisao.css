@@ -49,6 +49,10 @@
 .usp-remuneracao .usp-remu-value small { letter-spacing: .025em; }
 .remu-guia { border-top: 1px solid var(--usp-line); }
 .remu-guia-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.remu-guia-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
+.remu-guia-links a, .remu-guia-atual { display: block; height: 100%; padding: 12px 16px; border: 1px solid var(--usp-line); border-radius: 9px; background: var(--usp-bg); color: var(--usp-ink); font-size: 14px; font-weight: 600; line-height: 1.45; }
+.remu-guia-links a:hover, .remu-guia-atual:hover { border-color: var(--usp-gold); }
+.remu-guia-atual { height: auto; margin: 0 0 20px; border-left: 4px solid var(--usp-gold); }
 .remu-guia-card { padding: 28px; border: 1px solid var(--usp-line); border-radius: 14px; background: var(--usp-bg); }
 .remu-card-num { color: var(--usp-gold-dark); font-family: var(--usp-mono); font-size: 10px; letter-spacing: .1em; }
 .remu-guia-card h3 { color: var(--usp-ink); font-size: 20px; margin: 20px 0 12px; letter-spacing: -.025em; }

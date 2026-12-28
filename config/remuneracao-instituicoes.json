@@ -2031,7 +2031,7 @@
   },
   {
     "id": "ppam",
-    "nome": "Polícia Penal de Amazonas",
+    "nome": "Polícia Penal do Amazonas",
     "sigla": "PPAM",
     "uf": "AM",
     "tipo": "Polícia Penal",
@@ -2073,7 +2073,7 @@
     ],
     "consultas_sugeridas": [
       "PPAM remuneração tabela salarial AM",
-      "Polícia Penal de Amazonas salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Amazonas salário soldado delegado agente bombeiro policial penal 2026",
       "PPAM subsídio vencimento remuneração bruto tabela oficial",
       "PPAM lei remuneração carreira segurança pública AM",
       "PPAM portal transparência remuneração cargo",
@@ -2083,7 +2083,7 @@
   },
   {
     "id": "ppap",
-    "nome": "Polícia Penal de Amapá",
+    "nome": "Polícia Penal do Amapá",
     "sigla": "PPAP",
     "uf": "AP",
     "tipo": "Polícia Penal",
@@ -2125,7 +2125,7 @@
     ],
     "consultas_sugeridas": [
       "PPAP remuneração tabela salarial AP",
-      "Polícia Penal de Amapá salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Amapá salário soldado delegado agente bombeiro policial penal 2026",
       "PPAP subsídio vencimento remuneração bruto tabela oficial",
       "PPAP lei remuneração carreira segurança pública AP",
       "PPAP portal transparência remuneração cargo",
@@ -2135,7 +2135,7 @@
   },
   {
     "id": "pmce",
-    "nome": "Polícia Militar de Ceará",
+    "nome": "Polícia Militar do Ceará",
     "sigla": "PMCE",
     "uf": "CE",
     "tipo": "Polícia Militar",
@@ -2177,7 +2177,7 @@
     ],
     "consultas_sugeridas": [
       "PMCE remuneração tabela salarial CE",
-      "Polícia Militar de Ceará salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Ceará salário soldado delegado agente bombeiro policial penal 2026",
       "PMCE subsídio vencimento remuneração bruto tabela oficial",
       "PMCE lei remuneração carreira segurança pública CE",
       "PMCE portal transparência remuneração cargo",
@@ -2187,7 +2187,7 @@
   },
   {
     "id": "ppce",
-    "nome": "Polícia Penal de Ceará",
+    "nome": "Polícia Penal do Ceará",
     "sigla": "PPCE",
     "uf": "CE",
     "tipo": "Polícia Penal",
@@ -2229,7 +2229,7 @@
     ],
     "consultas_sugeridas": [
       "PPCE remuneração tabela salarial CE",
-      "Polícia Penal de Ceará salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Ceará salário soldado delegado agente bombeiro policial penal 2026",
       "PPCE subsídio vencimento remuneração bruto tabela oficial",
       "PPCE lei remuneração carreira segurança pública CE",
       "PPCE portal transparência remuneração cargo",
@@ -2239,7 +2239,7 @@
   },
   {
     "id": "pmdf",
-    "nome": "Polícia Militar de Distrito Federal",
+    "nome": "Polícia Militar do Distrito Federal",
     "sigla": "PMDF",
     "uf": "DF",
     "tipo": "Polícia Militar",
@@ -2281,7 +2281,7 @@
     ],
     "consultas_sugeridas": [
       "PMDF remuneração tabela salarial DF",
-      "Polícia Militar de Distrito Federal salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Distrito Federal salário soldado delegado agente bombeiro policial penal 2026",
       "PMDF subsídio vencimento remuneração bruto tabela oficial",
       "PMDF lei remuneração carreira segurança pública DF",
       "PMDF portal transparência remuneração cargo",
@@ -2291,7 +2291,7 @@
   },
   {
     "id": "ppdf",
-    "nome": "Polícia Penal de Distrito Federal",
+    "nome": "Polícia Penal do Distrito Federal",
     "sigla": "PPDF",
     "uf": "DF",
     "tipo": "Polícia Penal",
@@ -2330,7 +2330,7 @@
     ],
     "consultas_sugeridas": [
       "PPDF remuneração tabela salarial DF",
-      "Polícia Penal de Distrito Federal salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Distrito Federal salário soldado delegado agente bombeiro policial penal 2026",
       "PPDF subsídio vencimento remuneração bruto tabela oficial",
       "PPDF lei remuneração carreira segurança pública DF",
       "PPDF portal transparência remuneração cargo",
@@ -2496,7 +2496,7 @@
   },
   {
     "id": "pmma",
-    "nome": "Polícia Militar de Maranhão",
+    "nome": "Polícia Militar do Maranhão",
     "sigla": "PMMA",
     "uf": "MA",
     "tipo": "Polícia Militar",
@@ -2538,7 +2538,7 @@
     ],
     "consultas_sugeridas": [
       "PMMA remuneração tabela salarial MA",
-      "Polícia Militar de Maranhão salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Maranhão salário soldado delegado agente bombeiro policial penal 2026",
       "PMMA subsídio vencimento remuneração bruto tabela oficial",
       "PMMA lei remuneração carreira segurança pública MA",
       "PMMA portal transparência remuneração cargo",
@@ -2548,7 +2548,7 @@
   },
   {
     "id": "pcma",
-    "nome": "Polícia Civil de Maranhão",
+    "nome": "Polícia Civil do Maranhão",
     "sigla": "PCMA",
     "uf": "MA",
     "tipo": "Polícia Civil",
@@ -2590,7 +2590,7 @@
     ],
     "consultas_sugeridas": [
       "PCMA remuneração tabela salarial MA",
-      "Polícia Civil de Maranhão salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Civil do Maranhão salário soldado delegado agente bombeiro policial penal 2026",
       "PCMA subsídio vencimento remuneração bruto tabela oficial",
       "PCMA lei remuneração carreira segurança pública MA",
       "PCMA portal transparência remuneração cargo",
@@ -2600,7 +2600,7 @@
   },
   {
     "id": "ppma",
-    "nome": "Polícia Penal de Maranhão",
+    "nome": "Polícia Penal do Maranhão",
     "sigla": "PPMA",
     "uf": "MA",
     "tipo": "Polícia Penal",
@@ -2642,7 +2642,7 @@
     ],
     "consultas_sugeridas": [
       "PPMA remuneração tabela salarial MA",
-      "Polícia Penal de Maranhão salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Maranhão salário soldado delegado agente bombeiro policial penal 2026",
       "PPMA subsídio vencimento remuneração bruto tabela oficial",
       "PPMA lei remuneração carreira segurança pública MA",
       "PPMA portal transparência remuneração cargo",
@@ -2652,7 +2652,7 @@
   },
   {
     "id": "pmpa",
-    "nome": "Polícia Militar de Pará",
+    "nome": "Polícia Militar do Pará",
     "sigla": "PMPA",
     "uf": "PA",
     "tipo": "Polícia Militar",
@@ -2694,7 +2694,7 @@
     ],
     "consultas_sugeridas": [
       "PMPA remuneração tabela salarial PA",
-      "Polícia Militar de Pará salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Pará salário soldado delegado agente bombeiro policial penal 2026",
       "PMPA subsídio vencimento remuneração bruto tabela oficial",
       "PMPA lei remuneração carreira segurança pública PA",
       "PMPA portal transparência remuneração cargo",
@@ -2704,7 +2704,7 @@
   },
   {
     "id": "pcpa",
-    "nome": "Polícia Civil de Pará",
+    "nome": "Polícia Civil do Pará",
     "sigla": "PCPA",
     "uf": "PA",
     "tipo": "Polícia Civil",
@@ -2746,7 +2746,7 @@
     ],
     "consultas_sugeridas": [
       "PCPA remuneração tabela salarial PA",
-      "Polícia Civil de Pará salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Civil do Pará salário soldado delegado agente bombeiro policial penal 2026",
       "PCPA subsídio vencimento remuneração bruto tabela oficial",
       "PCPA lei remuneração carreira segurança pública PA",
       "PCPA portal transparência remuneração cargo",
@@ -2756,7 +2756,7 @@
   },
   {
     "id": "pppa",
-    "nome": "Polícia Penal de Pará",
+    "nome": "Polícia Penal do Pará",
     "sigla": "PPPA",
     "uf": "PA",
     "tipo": "Polícia Penal",
@@ -2798,7 +2798,7 @@
     ],
     "consultas_sugeridas": [
       "PPPA remuneração tabela salarial PA",
-      "Polícia Penal de Pará salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Pará salário soldado delegado agente bombeiro policial penal 2026",
       "PPPA subsídio vencimento remuneração bruto tabela oficial",
       "PPPA lei remuneração carreira segurança pública PA",
       "PPPA portal transparência remuneração cargo",
@@ -2808,7 +2808,7 @@
   },
   {
     "id": "pmpb",
-    "nome": "Polícia Militar de Paraíba",
+    "nome": "Polícia Militar da Paraíba",
     "sigla": "PMPB",
     "uf": "PB",
     "tipo": "Polícia Militar",
@@ -2853,7 +2853,7 @@
     ],
     "consultas_sugeridas": [
       "PMPB remuneração tabela salarial PB",
-      "Polícia Militar de Paraíba salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar da Paraíba salário soldado delegado agente bombeiro policial penal 2026",
       "PMPB subsídio vencimento remuneração bruto tabela oficial",
       "PMPB lei remuneração carreira segurança pública PB",
       "PMPB portal transparência remuneração cargo",
@@ -2863,7 +2863,7 @@
   },
   {
     "id": "pcpb",
-    "nome": "Polícia Civil de Paraíba",
+    "nome": "Polícia Civil da Paraíba",
     "sigla": "PCPB",
     "uf": "PB",
     "tipo": "Polícia Civil",
@@ -2908,7 +2908,7 @@
     ],
     "consultas_sugeridas": [
       "PCPB remuneração tabela salarial PB",
-      "Polícia Civil de Paraíba salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Civil da Paraíba salário soldado delegado agente bombeiro policial penal 2026",
       "PCPB subsídio vencimento remuneração bruto tabela oficial",
       "PCPB lei remuneração carreira segurança pública PB",
       "PCPB portal transparência remuneração cargo",
@@ -2918,7 +2918,7 @@
   },
   {
     "id": "pppb",
-    "nome": "Polícia Penal de Paraíba",
+    "nome": "Polícia Penal da Paraíba",
     "sigla": "PPPB",
     "uf": "PB",
     "tipo": "Polícia Penal",
@@ -2960,7 +2960,7 @@
     ],
     "consultas_sugeridas": [
       "PPPB remuneração tabela salarial PB",
-      "Polícia Penal de Paraíba salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal da Paraíba salário soldado delegado agente bombeiro policial penal 2026",
       "PPPB subsídio vencimento remuneração bruto tabela oficial",
       "PPPB lei remuneração carreira segurança pública PB",
       "PPPB portal transparência remuneração cargo",
@@ -3126,7 +3126,7 @@
   },
   {
     "id": "pmpi",
-    "nome": "Polícia Militar de Piauí",
+    "nome": "Polícia Militar do Piauí",
     "sigla": "PMPI",
     "uf": "PI",
     "tipo": "Polícia Militar",
@@ -3171,7 +3171,7 @@
     ],
     "consultas_sugeridas": [
       "PMPI remuneração tabela salarial PI",
-      "Polícia Militar de Piauí salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Piauí salário soldado delegado agente bombeiro policial penal 2026",
       "PMPI subsídio vencimento remuneração bruto tabela oficial",
       "PMPI lei remuneração carreira segurança pública PI",
       "PMPI portal transparência remuneração cargo",
@@ -3181,7 +3181,7 @@
   },
   {
     "id": "pcpi",
-    "nome": "Polícia Civil de Piauí",
+    "nome": "Polícia Civil do Piauí",
     "sigla": "PCPI",
     "uf": "PI",
     "tipo": "Polícia Civil",
@@ -3226,7 +3226,7 @@
     ],
     "consultas_sugeridas": [
       "PCPI remuneração tabela salarial PI",
-      "Polícia Civil de Piauí salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Civil do Piauí salário soldado delegado agente bombeiro policial penal 2026",
       "PCPI subsídio vencimento remuneração bruto tabela oficial",
       "PCPI lei remuneração carreira segurança pública PI",
       "PCPI portal transparência remuneração cargo",
@@ -3236,7 +3236,7 @@
   },
   {
     "id": "pppi",
-    "nome": "Polícia Penal de Piauí",
+    "nome": "Polícia Penal do Piauí",
     "sigla": "PPPI",
     "uf": "PI",
     "tipo": "Polícia Penal",
@@ -3278,7 +3278,7 @@
     ],
     "consultas_sugeridas": [
       "PPPI remuneração tabela salarial PI",
-      "Polícia Penal de Piauí salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Piauí salário soldado delegado agente bombeiro policial penal 2026",
       "PPPI subsídio vencimento remuneração bruto tabela oficial",
       "PPPI lei remuneração carreira segurança pública PI",
       "PPPI portal transparência remuneração cargo",
@@ -3288,7 +3288,7 @@
   },
   {
     "id": "pmrn",
-    "nome": "Polícia Militar de Rio Grande do Norte",
+    "nome": "Polícia Militar do Rio Grande do Norte",
     "sigla": "PMRN",
     "uf": "RN",
     "tipo": "Polícia Militar",
@@ -3333,7 +3333,7 @@
     ],
     "consultas_sugeridas": [
       "PMRN remuneração tabela salarial RN",
-      "Polícia Militar de Rio Grande do Norte salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Rio Grande do Norte salário soldado delegado agente bombeiro policial penal 2026",
       "PMRN subsídio vencimento remuneração bruto tabela oficial",
       "PMRN lei remuneração carreira segurança pública RN",
       "PMRN portal transparência remuneração cargo",
@@ -3343,7 +3343,7 @@
   },
   {
     "id": "pcrn",
-    "nome": "Polícia Civil de Rio Grande do Norte",
+    "nome": "Polícia Civil do Rio Grande do Norte",
     "sigla": "PCRN",
     "uf": "RN",
     "tipo": "Polícia Civil",
@@ -3388,7 +3388,7 @@
     ],
     "consultas_sugeridas": [
       "PCRN remuneração tabela salarial RN",
-      "Polícia Civil de Rio Grande do Norte salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Civil do Rio Grande do Norte salário soldado delegado agente bombeiro policial penal 2026",
       "PCRN subsídio vencimento remuneração bruto tabela oficial",
       "PCRN lei remuneração carreira segurança pública RN",
       "PCRN portal transparência remuneração cargo",
@@ -3398,7 +3398,7 @@
   },
   {
     "id": "pprn",
-    "nome": "Polícia Penal de Rio Grande do Norte",
+    "nome": "Polícia Penal do Rio Grande do Norte",
     "sigla": "PPRN",
     "uf": "RN",
     "tipo": "Polícia Penal",
@@ -3440,7 +3440,7 @@
     ],
     "consultas_sugeridas": [
       "PPRN remuneração tabela salarial RN",
-      "Polícia Penal de Rio Grande do Norte salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Rio Grande do Norte salário soldado delegado agente bombeiro policial penal 2026",
       "PPRN subsídio vencimento remuneração bruto tabela oficial",
       "PPRN lei remuneração carreira segurança pública RN",
       "PPRN portal transparência remuneração cargo",
@@ -3936,7 +3936,7 @@
   },
   {
     "id": "pmto",
-    "nome": "Polícia Militar de Tocantins",
+    "nome": "Polícia Militar do Tocantins",
     "sigla": "PMTO",
     "uf": "TO",
     "tipo": "Polícia Militar",
@@ -3981,7 +3981,7 @@
     ],
     "consultas_sugeridas": [
       "PMTO remuneração tabela salarial TO",
-      "Polícia Militar de Tocantins salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Militar do Tocantins salário soldado delegado agente bombeiro policial penal 2026",
       "PMTO subsídio vencimento remuneração bruto tabela oficial",
       "PMTO lei remuneração carreira segurança pública TO",
       "PMTO portal transparência remuneração cargo",
@@ -3991,7 +3991,7 @@
   },
   {
     "id": "pcto",
-    "nome": "Polícia Civil de Tocantins",
+    "nome": "Polícia Civil do Tocantins",
     "sigla": "PCTO",
     "uf": "TO",
     "tipo": "Polícia Civil",
@@ -4036,7 +4036,7 @@
     ],
     "consultas_sugeridas": [
       "PCTO remuneração tabela salarial TO",
-      "Polícia Civil de Tocantins salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Civil do Tocantins salário soldado delegado agente bombeiro policial penal 2026",
       "PCTO subsídio vencimento remuneração bruto tabela oficial",
       "PCTO lei remuneração carreira segurança pública TO",
       "PCTO portal transparência remuneração cargo",
@@ -4046,7 +4046,7 @@
   },
   {
     "id": "ppto",
-    "nome": "Polícia Penal de Tocantins",
+    "nome": "Polícia Penal do Tocantins",
     "sigla": "PPTO",
     "uf": "TO",
     "tipo": "Polícia Penal",
@@ -4088,7 +4088,7 @@
     ],
     "consultas_sugeridas": [
       "PPTO remuneração tabela salarial TO",
-      "Polícia Penal de Tocantins salário soldado delegado agente bombeiro policial penal 2026",
+      "Polícia Penal do Tocantins salário soldado delegado agente bombeiro policial penal 2026",
       "PPTO subsídio vencimento remuneração bruto tabela oficial",
       "PPTO lei remuneração carreira segurança pública TO",
       "PPTO portal transparência remuneração cargo",

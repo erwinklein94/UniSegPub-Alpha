@@ -67,7 +67,7 @@
 .concurso-card dt { color: var(--usp-muted); font-size: 10px; line-height: 1.75; }
 .concurso-card dd { margin: 0; color: var(--usp-ink); font-size: 12px; line-height: 1.75; }
 .concurso-card-links { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
-.concurso-card-links > a:last-child:not(.usp-btn) { color: var(--usp-muted); font-size: 11px; }
+.concurso-card-links > a:not(.usp-btn) { color: var(--usp-ink); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .concurso-card .usp-btn { font-size: 11px; min-height: 40px; padding: 11px 15px; }
 .concurso-fontes { border-top: 1px solid var(--usp-line); margin-top: 22px; padding-top: 17px; color: var(--usp-muted); font-size: 11px; line-height: 1.8; }
 .concurso-fontes summary { cursor: pointer; color: var(--usp-ink); font-weight: 600; }

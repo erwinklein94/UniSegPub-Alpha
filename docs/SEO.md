@@ -46,3 +46,33 @@ Fontes oficiais consultadas:
 - [URLs canônicas](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=pt-br)
 - [Sitemaps e uso correto de lastmod](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=pt-br)
 - [Noindex e acesso pelo rastreador](https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=pt-br)
+
+# Segunda etapa — 28/12/2026
+
+## O que explica o guia da PMMG
+
+De maio a 18/10/2026 os guias tinham "Salário [sigla] 2026" no título. Em 19/10
+todos passaram a "Remuneração [sigla]: cargos, composição...", sem "salário" e
+sem o ano. Em 20/10 só PMMG, PCMG e PMERJ voltaram a "Salários [sigla] 2026" e
+ganharam links diretos na página de remuneração. A formatação era a mesma em
+todos. A explicação mais provável é o título igual ao que se pesquisa, somado
+aos links diretos. É uma inferência pelo histórico do código: confirmar no
+Search Console, por página e consulta.
+
+## O que mudou
+
+- 38 guias com o mesmo padrão de título, resposta logo no início e tabela
+  completa em HTML. PMMG, PCMG e PMERJ mantiveram título, H1 e endereço.
+- Página nova com o salário de soldado nas 27 polícias militares.
+- Títulos e descrições das demais páginas escritos com as palavras da pesquisa.
+- Links diretos para os guias em início, remuneração, concursos e índice.
+
+## Manutenção
+
+- Lista dos guias e ano: `scripts/lib/guias-salariais.mjs` (`ANO` e `GUIAS`).
+  Os endereços terminam em 2026 e não devem mudar quando o ano virar: troque só
+  o ano dos títulos, e apenas depois de conferir a tabela do novo ano.
+- Montagem da página: `scripts/lib/guia-salarial.mjs`.
+- Depois de mudar: `node scripts/build-editorial.mjs`,
+  `node scripts/build-home.mjs`, `node scripts/build-concursos.mjs`,
+  `python3 scripts/build-static-pages.py --sync` e `npm test`.

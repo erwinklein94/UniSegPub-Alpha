@@ -2123,7 +2123,7 @@
   },
   {
     "id": "ppam",
-    "nome": "Polícia Penal de Amazonas",
+    "nome": "Polícia Penal do Amazonas",
     "sigla": "PPAM",
     "uf": "AM",
     "tipo": "Polícia Penal",
@@ -2165,7 +2165,7 @@
     ],
     "consultas_sugeridas": [
       "PPAM concurso edital AM",
-      "Polícia Penal de Amazonas concurso público edital",
+      "Polícia Penal do Amazonas concurso público edital",
       "PPAM concurso vagas salário banca escolaridade idade altura CNH",
       "PPAM inscrições concurso prova etapas banca",
       "PPAM diário oficial concurso edital convocação homologação",
@@ -2177,7 +2177,7 @@
   },
   {
     "id": "ppap",
-    "nome": "Polícia Penal de Amapá",
+    "nome": "Polícia Penal do Amapá",
     "sigla": "PPAP",
     "uf": "AP",
     "tipo": "Polícia Penal",
@@ -2219,7 +2219,7 @@
     ],
     "consultas_sugeridas": [
       "PPAP concurso edital AP",
-      "Polícia Penal de Amapá concurso público edital",
+      "Polícia Penal do Amapá concurso público edital",
       "PPAP concurso vagas salário banca escolaridade idade altura CNH",
       "PPAP inscrições concurso prova etapas banca",
       "PPAP diário oficial concurso edital convocação homologação",
@@ -2231,7 +2231,7 @@
   },
   {
     "id": "pmce",
-    "nome": "Polícia Militar de Ceará",
+    "nome": "Polícia Militar do Ceará",
     "sigla": "PMCE",
     "uf": "CE",
     "tipo": "Polícia Militar",
@@ -2273,7 +2273,7 @@
     ],
     "consultas_sugeridas": [
       "PMCE concurso edital CE",
-      "Polícia Militar de Ceará concurso público edital",
+      "Polícia Militar do Ceará concurso público edital",
       "PMCE concurso vagas salário banca escolaridade idade altura CNH",
       "PMCE inscrições concurso prova etapas banca",
       "PMCE diário oficial concurso edital convocação homologação",
@@ -2285,7 +2285,7 @@
   },
   {
     "id": "ppce",
-    "nome": "Polícia Penal de Ceará",
+    "nome": "Polícia Penal do Ceará",
     "sigla": "PPCE",
     "uf": "CE",
     "tipo": "Polícia Penal",
@@ -2327,7 +2327,7 @@
     ],
     "consultas_sugeridas": [
       "PPCE concurso edital CE",
-      "Polícia Penal de Ceará concurso público edital",
+      "Polícia Penal do Ceará concurso público edital",
       "PPCE concurso vagas salário banca escolaridade idade altura CNH",
       "PPCE inscrições concurso prova etapas banca",
       "PPCE diário oficial concurso edital convocação homologação",
@@ -2339,7 +2339,7 @@
   },
   {
     "id": "pmdf",
-    "nome": "Polícia Militar de Distrito Federal",
+    "nome": "Polícia Militar do Distrito Federal",
     "sigla": "PMDF",
     "uf": "DF",
     "tipo": "Polícia Militar",
@@ -2381,7 +2381,7 @@
     ],
     "consultas_sugeridas": [
       "PMDF concurso edital DF",
-      "Polícia Militar de Distrito Federal concurso público edital",
+      "Polícia Militar do Distrito Federal concurso público edital",
       "PMDF concurso vagas salário banca escolaridade idade altura CNH",
       "PMDF inscrições concurso prova etapas banca",
       "PMDF diário oficial concurso edital convocação homologação",
@@ -2393,7 +2393,7 @@
   },
   {
     "id": "ppdf",
-    "nome": "Polícia Penal de Distrito Federal",
+    "nome": "Polícia Penal do Distrito Federal",
     "sigla": "PPDF",
     "uf": "DF",
     "tipo": "Polícia Penal",
@@ -2432,7 +2432,7 @@
     ],
     "consultas_sugeridas": [
       "PPDF concurso edital DF",
-      "Polícia Penal de Distrito Federal concurso público edital",
+      "Polícia Penal do Distrito Federal concurso público edital",
       "PPDF concurso vagas salário banca escolaridade idade altura CNH",
       "PPDF inscrições concurso prova etapas banca",
       "PPDF diário oficial concurso edital convocação homologação",
@@ -2606,7 +2606,7 @@
   },
   {
     "id": "pmma",
-    "nome": "Polícia Militar de Maranhão",
+    "nome": "Polícia Militar do Maranhão",
     "sigla": "PMMA",
     "uf": "MA",
     "tipo": "Polícia Militar",
@@ -2648,7 +2648,7 @@
     ],
     "consultas_sugeridas": [
       "PMMA concurso edital MA",
-      "Polícia Militar de Maranhão concurso público edital",
+      "Polícia Militar do Maranhão concurso público edital",
       "PMMA concurso vagas salário banca escolaridade idade altura CNH",
       "PMMA inscrições concurso prova etapas banca",
       "PMMA diário oficial concurso edital convocação homologação",
@@ -2660,7 +2660,7 @@
   },
   {
     "id": "pcma",
-    "nome": "Polícia Civil de Maranhão",
+    "nome": "Polícia Civil do Maranhão",
     "sigla": "PCMA",
     "uf": "MA",
     "tipo": "Polícia Civil",
@@ -2702,7 +2702,7 @@
     ],
     "consultas_sugeridas": [
       "PCMA concurso edital MA",
-      "Polícia Civil de Maranhão concurso público edital",
+      "Polícia Civil do Maranhão concurso público edital",
       "PCMA concurso vagas salário banca escolaridade idade altura CNH",
       "PCMA inscrições concurso prova etapas banca",
       "PCMA diário oficial concurso edital convocação homologação",
@@ -2714,7 +2714,7 @@
   },
   {
     "id": "ppma",
-    "nome": "Polícia Penal de Maranhão",
+    "nome": "Polícia Penal do Maranhão",
     "sigla": "PPMA",
     "uf": "MA",
     "tipo": "Polícia Penal",
@@ -2756,7 +2756,7 @@
     ],
     "consultas_sugeridas": [
       "PPMA concurso edital MA",
-      "Polícia Penal de Maranhão concurso público edital",
+      "Polícia Penal do Maranhão concurso público edital",
       "PPMA concurso vagas salário banca escolaridade idade altura CNH",
       "PPMA inscrições concurso prova etapas banca",
       "PPMA diário oficial concurso edital convocação homologação",
@@ -2768,7 +2768,7 @@
   },
   {
     "id": "pmpa",
-    "nome": "Polícia Militar de Pará",
+    "nome": "Polícia Militar do Pará",
     "sigla": "PMPA",
     "uf": "PA",
     "tipo": "Polícia Militar",
@@ -2810,7 +2810,7 @@
     ],
     "consultas_sugeridas": [
       "PMPA concurso edital PA",
-      "Polícia Militar de Pará concurso público edital",
+      "Polícia Militar do Pará concurso público edital",
       "PMPA concurso vagas salário banca escolaridade idade altura CNH",
       "PMPA inscrições concurso prova etapas banca",
       "PMPA diário oficial concurso edital convocação homologação",
@@ -2822,7 +2822,7 @@
   },
   {
     "id": "pcpa",
-    "nome": "Polícia Civil de Pará",
+    "nome": "Polícia Civil do Pará",
     "sigla": "PCPA",
     "uf": "PA",
     "tipo": "Polícia Civil",
@@ -2864,7 +2864,7 @@
     ],
     "consultas_sugeridas": [
       "PCPA concurso edital PA",
-      "Polícia Civil de Pará concurso público edital",
+      "Polícia Civil do Pará concurso público edital",
       "PCPA concurso vagas salário banca escolaridade idade altura CNH",
       "PCPA inscrições concurso prova etapas banca",
       "PCPA diário oficial concurso edital convocação homologação",
@@ -2876,7 +2876,7 @@
   },
   {
     "id": "pppa",
-    "nome": "Polícia Penal de Pará",
+    "nome": "Polícia Penal do Pará",
     "sigla": "PPPA",
     "uf": "PA",
     "tipo": "Polícia Penal",
@@ -2918,7 +2918,7 @@
     ],
     "consultas_sugeridas": [
       "PPPA concurso edital PA",
-      "Polícia Penal de Pará concurso público edital",
+      "Polícia Penal do Pará concurso público edital",
       "PPPA concurso vagas salário banca escolaridade idade altura CNH",
       "PPPA inscrições concurso prova etapas banca",
       "PPPA diário oficial concurso edital convocação homologação",
@@ -2930,7 +2930,7 @@
   },
   {
     "id": "pmpb",
-    "nome": "Polícia Militar de Paraíba",
+    "nome": "Polícia Militar da Paraíba",
     "sigla": "PMPB",
     "uf": "PB",
     "tipo": "Polícia Militar",
@@ -2975,7 +2975,7 @@
     ],
     "consultas_sugeridas": [
       "PMPB concurso edital PB",
-      "Polícia Militar de Paraíba concurso público edital",
+      "Polícia Militar da Paraíba concurso público edital",
       "PMPB concurso vagas salário banca escolaridade idade altura CNH",
       "PMPB inscrições concurso prova etapas banca",
       "PMPB diário oficial concurso edital convocação homologação",
@@ -2987,7 +2987,7 @@
   },
   {
     "id": "pcpb",
-    "nome": "Polícia Civil de Paraíba",
+    "nome": "Polícia Civil da Paraíba",
     "sigla": "PCPB",
     "uf": "PB",
     "tipo": "Polícia Civil",
@@ -3032,7 +3032,7 @@
     ],
     "consultas_sugeridas": [
       "PCPB concurso edital PB",
-      "Polícia Civil de Paraíba concurso público edital",
+      "Polícia Civil da Paraíba concurso público edital",
       "PCPB concurso vagas salário banca escolaridade idade altura CNH",
       "PCPB inscrições concurso prova etapas banca",
       "PCPB diário oficial concurso edital convocação homologação",
@@ -3044,7 +3044,7 @@
   },
   {
     "id": "pppb",
-    "nome": "Polícia Penal de Paraíba",
+    "nome": "Polícia Penal da Paraíba",
     "sigla": "PPPB",
     "uf": "PB",
     "tipo": "Polícia Penal",
@@ -3086,7 +3086,7 @@
     ],
     "consultas_sugeridas": [
       "PPPB concurso edital PB",
-      "Polícia Penal de Paraíba concurso público edital",
+      "Polícia Penal da Paraíba concurso público edital",
       "PPPB concurso vagas salário banca escolaridade idade altura CNH",
       "PPPB inscrições concurso prova etapas banca",
       "PPPB diário oficial concurso edital convocação homologação",
@@ -3260,7 +3260,7 @@
   },
   {
     "id": "pmpi",
-    "nome": "Polícia Militar de Piauí",
+    "nome": "Polícia Militar do Piauí",
     "sigla": "PMPI",
     "uf": "PI",
     "tipo": "Polícia Militar",
@@ -3305,7 +3305,7 @@
     ],
     "consultas_sugeridas": [
       "PMPI concurso edital PI",
-      "Polícia Militar de Piauí concurso público edital",
+      "Polícia Militar do Piauí concurso público edital",
       "PMPI concurso vagas salário banca escolaridade idade altura CNH",
       "PMPI inscrições concurso prova etapas banca",
       "PMPI diário oficial concurso edital convocação homologação",
@@ -3317,7 +3317,7 @@
   },
   {
     "id": "pcpi",
-    "nome": "Polícia Civil de Piauí",
+    "nome": "Polícia Civil do Piauí",
     "sigla": "PCPI",
     "uf": "PI",
     "tipo": "Polícia Civil",
@@ -3362,7 +3362,7 @@
     ],
     "consultas_sugeridas": [
       "PCPI concurso edital PI",
-      "Polícia Civil de Piauí concurso público edital",
+      "Polícia Civil do Piauí concurso público edital",
       "PCPI concurso vagas salário banca escolaridade idade altura CNH",
       "PCPI inscrições concurso prova etapas banca",
       "PCPI diário oficial concurso edital convocação homologação",
@@ -3374,7 +3374,7 @@
   },
   {
     "id": "pppi",
-    "nome": "Polícia Penal de Piauí",
+    "nome": "Polícia Penal do Piauí",
     "sigla": "PPPI",
     "uf": "PI",
     "tipo": "Polícia Penal",
@@ -3416,7 +3416,7 @@
     ],
     "consultas_sugeridas": [
       "PPPI concurso edital PI",
-      "Polícia Penal de Piauí concurso público edital",
+      "Polícia Penal do Piauí concurso público edital",
       "PPPI concurso vagas salário banca escolaridade idade altura CNH",
       "PPPI inscrições concurso prova etapas banca",
       "PPPI diário oficial concurso edital convocação homologação",
@@ -3428,7 +3428,7 @@
   },
   {
     "id": "pmrn",
-    "nome": "Polícia Militar de Rio Grande do Norte",
+    "nome": "Polícia Militar do Rio Grande do Norte",
     "sigla": "PMRN",
     "uf": "RN",
     "tipo": "Polícia Militar",
@@ -3473,7 +3473,7 @@
     ],
     "consultas_sugeridas": [
       "PMRN concurso edital RN",
-      "Polícia Militar de Rio Grande do Norte concurso público edital",
+      "Polícia Militar do Rio Grande do Norte concurso público edital",
       "PMRN concurso vagas salário banca escolaridade idade altura CNH",
       "PMRN inscrições concurso prova etapas banca",
       "PMRN diário oficial concurso edital convocação homologação",
@@ -3485,7 +3485,7 @@
   },
   {
     "id": "pcrn",
-    "nome": "Polícia Civil de Rio Grande do Norte",
+    "nome": "Polícia Civil do Rio Grande do Norte",
     "sigla": "PCRN",
     "uf": "RN",
     "tipo": "Polícia Civil",
@@ -3530,7 +3530,7 @@
     ],
     "consultas_sugeridas": [
       "PCRN concurso edital RN",
-      "Polícia Civil de Rio Grande do Norte concurso público edital",
+      "Polícia Civil do Rio Grande do Norte concurso público edital",
       "PCRN concurso vagas salário banca escolaridade idade altura CNH",
       "PCRN inscrições concurso prova etapas banca",
       "PCRN diário oficial concurso edital convocação homologação",
@@ -3542,7 +3542,7 @@
   },
   {
     "id": "pprn",
-    "nome": "Polícia Penal de Rio Grande do Norte",
+    "nome": "Polícia Penal do Rio Grande do Norte",
     "sigla": "PPRN",
     "uf": "RN",
     "tipo": "Polícia Penal",
@@ -3584,7 +3584,7 @@
     ],
     "consultas_sugeridas": [
       "PPRN concurso edital RN",
-      "Polícia Penal de Rio Grande do Norte concurso público edital",
+      "Polícia Penal do Rio Grande do Norte concurso público edital",
       "PPRN concurso vagas salário banca escolaridade idade altura CNH",
       "PPRN inscrições concurso prova etapas banca",
       "PPRN diário oficial concurso edital convocação homologação",
@@ -4100,7 +4100,7 @@
   },
   {
     "id": "pmto",
-    "nome": "Polícia Militar de Tocantins",
+    "nome": "Polícia Militar do Tocantins",
     "sigla": "PMTO",
     "uf": "TO",
     "tipo": "Polícia Militar",
@@ -4145,7 +4145,7 @@
     ],
     "consultas_sugeridas": [
       "PMTO concurso edital TO",
-      "Polícia Militar de Tocantins concurso público edital",
+      "Polícia Militar do Tocantins concurso público edital",
       "PMTO concurso vagas salário banca escolaridade idade altura CNH",
       "PMTO inscrições concurso prova etapas banca",
       "PMTO diário oficial concurso edital convocação homologação",
@@ -4157,7 +4157,7 @@
   },
   {
     "id": "pcto",
-    "nome": "Polícia Civil de Tocantins",
+    "nome": "Polícia Civil do Tocantins",
     "sigla": "PCTO",
     "uf": "TO",
     "tipo": "Polícia Civil",
@@ -4202,7 +4202,7 @@
     ],
     "consultas_sugeridas": [
       "PCTO concurso edital TO",
-      "Polícia Civil de Tocantins concurso público edital",
+      "Polícia Civil do Tocantins concurso público edital",
       "PCTO concurso vagas salário banca escolaridade idade altura CNH",
       "PCTO inscrições concurso prova etapas banca",
       "PCTO diário oficial concurso edital convocação homologação",
@@ -4214,7 +4214,7 @@
   },
   {
     "id": "ppto",
-    "nome": "Polícia Penal de Tocantins",
+    "nome": "Polícia Penal do Tocantins",
     "sigla": "PPTO",
     "uf": "TO",
     "tipo": "Polícia Penal",
@@ -4256,7 +4256,7 @@
     ],
     "consultas_sugeridas": [
       "PPTO concurso edital TO",
-      "Polícia Penal de Tocantins concurso público edital",
+      "Polícia Penal do Tocantins concurso público edital",
       "PPTO concurso vagas salário banca escolaridade idade altura CNH",
       "PPTO inscrições concurso prova etapas banca",
       "PPTO diário oficial concurso edital convocação homologação",

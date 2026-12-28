@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import '../js/services/produtos-relevancia.js';
+import '../js/services/campanhas-hotmart.js';
+import { GUIAS, ANO } from './lib/guias-salariais.mjs';
+import { linhasDe, tituloGuia, descricaoGuia } from './lib/guia-salarial.mjs';
+const R = globalThis.UNISEGPUB_RELEVANCIA, { campanha } = globalThis.UNISEGPUB_CAMPANHAS;
+const ler = id => JSON.parse(fs.readFileSync(`data/remuneracao/${id}.json`, 'utf8'));
+const pagina = g => fs.readFileSync('artigos/' + g.arquivo, 'utf8');
+const p = (href, titulo, extra = {}) => ({ href, titulo, imagem: { src: 'x.webp' }, ...extra });
+const catalogo = {
+  produtosFisicos: [p('bota', 'Bota tática'), p('barra', 'Barra fixa para porta', { meta: ['TAF'] }), p('apostila-pf', 'Apostila Polícia Federal (PF) - Delegado')],
+  cursosGerais: [p('pmerj', 'PM RJ (Polícia Militar do Rio de Janeiro) - Soldado'), p('bmrj', 'CBM RJ (Corpo de Bombeiros Militar do Rio de Janeiro) - Soldado'), p('pcmg', 'PC MG (Polícia Civil de Minas Gerais) - Investigador'), p('hiper', 'Hiper-Estudo', { destaque: true }), p('parado', 'PM RJ (Polícia Militar do Rio de Janeiro)', { ativo: false })],
+  livrosEbooks: [p('livro', 'Memória para concursos')]
+};
+const ids = opcoes => R.selecionar(catalogo, opcoes).map(x => x.href);
+
+test('oferta começa pelo curso da instituição e completa com estudo e treino', () => {
+  assert.deepEqual(ids({ inst: 'pmerj' }), ['pmerj', 'hiper', 'barra']);
+  assert.deepEqual(ids({ inst: 'pf' }), ['apostila-pf', 'hiper', 'barra']);
+  assert.deepEqual(ids({}), ['hiper', 'barra', 'livro']);
+});
+test('curso de outro estado nunca aparece no guia e item pausado ou bloqueado fica fora', () => {
+  for (const inst of ['pmsc', 'pf', 'pmmg', 'pmerj']) {
+    const itens = ids({ inst, limite: 20 });
+    if (R.uf(inst) !== 'rj') assert.ok(!itens.includes('pmerj') && !itens.includes('bmrj'), inst);
+    if (R.uf(inst) !== 'mg') assert.ok(!itens.includes('pcmg'), inst);
+    assert.ok(!itens.includes('parado'));
+  }
+  assert.ok(!ids({ inst: 'pmerj', permitido: href => href !== 'pmerj' }).includes('pmerj'));
+  assert.equal(R.uf('pmesp'), 'sp'); assert.equal(R.uf('bmrj'), 'rj'); assert.equal(R.uf('prf'), 'br');
+});
+test('nome curto e botão não passam por cima do que foi escrito no painel', () => {
+  const original = p('https://s.shopee.com.br/a', 'BOTA ACERO COURO COLT PADRÃO POLICIA MILITAR SP', { cta: 'Ver na loja' });
+  assert.equal(R.apresentar(original, 'produtosFisicos').titulo, 'Bota Acero Colt em couro, padrão PM-SP');
+  assert.equal(R.apresentar(original, 'produtosFisicos').cta, 'Ver preço na Shopee');
+  const editado = R.apresentar({ ...original, titulo: 'Bota Acero nova', cta: 'Quero esta bota' }, 'produtosFisicos');
+  assert.equal(editado.titulo, 'Bota Acero nova'); assert.equal(editado.cta, 'Quero esta bota');
+});
+test('campanha identifica o guia pela sigla e respeita os 30 caracteres da Hotmart', () => {
+  const src = arquivo => new URL(campanha('https://go.hotmart.com/C105562969M', '/artigos/' + arquivo, 'art1')).searchParams.get('src');
+  assert.equal(src('salario-pmmg-2026-tabela-completa.html'), 'usp|pmmg|art1|c105562969m');
+  for (const arquivo of fs.readdirSync('artigos').filter(f => f.startsWith('salario-'))) assert.ok(src(arquivo)?.length <= 30, arquivo);
+});
+test('a página da PMMG, a mais visitada, mantém título, H1 e endereço', () => {
+  const html = pagina(GUIAS.find(g => g.id === 'pmmg'));
+  assert.match(html, /<title>Salários PMMG 2026: tabela por posto e graduação — Universo Segurança Pública<\/title>/);
+  assert.match(html, /<h1>Salários PMMG 2026: tabela por posto e graduação<\/h1>/);
+  assert.match(html, /rel="canonical" href="https:\/\/universosegpub\.com\.br\/artigos\/salario-pmmg-2026-tabela-completa\.html"/);
+});
+test('todos os guias têm resposta, tabela inteira, ofertas identificadas e fonte', () => {
+  const titulos = new Set(), descricoes = new Set();
+  for (const g of GUIAS) {
+    const d = ler(g.id), html = pagina(g), titulo = tituloGuia(g, d), descricao = descricaoGuia(g, d);
+    for (const [cargo] of g.destaques) assert.ok(linhasDe(d, cargo).length, `${g.id}: ${cargo}`);
+    assert.ok(titulo.startsWith('Salários ') && titulo.includes(ANO), titulo);
+    assert.ok(descricao.length <= 160, `${g.id}: ${descricao.length}`);
+    titulos.add(titulo); descricoes.add(descricao);
+    assert.equal((html.match(/<h1>/g) || []).length, 1);
+    assert.equal((html.match(/data-linha-referencia/g) || []).length, d.linhas.length, g.id);
+    assert.ok(html.indexOf('id="resumo-titulo"') < html.indexOf('id="tabela"') && html.indexOf('id="tabela"') < html.indexOf('data-ofertas'));
+    assert.match(html, new RegExp(`data-ofertas data-inst="${g.id}"`)); assert.match(html, /Publicidade · links de afiliado/);
+    assert.match(html, /"BreadcrumbList"/); assert.match(html, /id="fontes"[\s\S]*?<li><a href="https?:/);
+  }
+  assert.equal(titulos.size, GUIAS.length); assert.equal(descricoes.size, GUIAS.length);
+});
+test('soldado por estado cobre as 27 polícias militares e separa quem publica só o soldo', () => {
+  const html = fs.readFileSync('artigos/salario-soldado-pm-por-estado-2026.html', 'utf8');
+  assert.equal((html.match(/: ver tabela<\/a>/g) || []).length, 27);
+  const [total, soldo] = html.split('Onde a tabela traz somente o soldo');
+  assert.ok(!total.includes('Somente soldo ·')); assert.ok(soldo.includes('Acre') && soldo.includes('Distrito Federal'));
+});
+test('as regras de produto carregam depois da lista de suspensos e antes dos anúncios', () => {
+  const arquivos = fs.readdirSync('.').filter(f => f.endsWith('.html')).concat(fs.readdirSync('artigos').map(f => 'artigos/' + f));
+  let paginas = 0;
+  for (const arquivo of arquivos) {
+    const html = fs.readFileSync(arquivo, 'utf8'), posicao = nome => html.indexOf(`js/services/${nome}.js`);
+    const uso = Math.max(posicao('anuncios-produtos'), html.indexOf('js/pages/produtos-render.js')); if (uso < 0) continue;
+    paginas++; assert.ok(posicao('produtos-disponibilidade') >= 0 && posicao('produtos-disponibilidade') < posicao('produtos-relevancia') && posicao('produtos-relevancia') < uso, arquivo);
+  }
+  assert.ok(paginas >= GUIAS.length + 11, String(paginas));
+});
+test('loja mostra cursos antes de equipamentos', () => {
+  const html = fs.readFileSync('produtos.html', 'utf8');
+  assert.ok(html.indexOf('id="cursos"') < html.indexOf('id="livros"') && html.indexOf('id="livros"') < html.indexOf('id="produtos-fisicos"'));
+});

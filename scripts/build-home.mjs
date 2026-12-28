@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import { situacaoInicio } from '../js/pages/inicio-modelo.js';
+import { GUIAS } from './lib/guias-salariais.mjs';
+import { cartoesInicio } from './lib/guia-salarial.mjs';
 const dados = JSON.parse(fs.readFileSync('data/inicio/concursos.json', 'utf8'));
 const e = valor => String(valor).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const data = iso => iso.split('-').reverse().join('/');
@@ -16,7 +18,11 @@ const cards = dados.itens.map((item, i) => `          <article class="inicio-not
           </article>`).join('\n');
 const rows = dados.itens.map(item => `              <tr ${atributos(item)}><td>${badge(item)}</td><td><strong>${e(item.instituicao)} · ${e(item.uf)}</strong><small>${e(item.cargos)}</small></td><td>${e(item.vagas)}</td><td><span data-inicio-prazo>${e(item.prazo)}</span><small>${e(item.banca)}</small></td><td><a class="inicio-fonte-link" href="${e(item.fonte)}" ${externo}>Fonte oficial ↗</a></td></tr>`).join('\n');
 let html = fs.readFileSync('index.html', 'utf8').replaceAll('\r\n', '\n');
-for (const [nome, conteudo] of [['NOTICIAS', cards], ['CONCURSOS', rows]]) {
+/* Guias em destaque: a PMMG é a página mais visitada; os demais têm concurso em andamento ou busca alta. */
+const instituicoes = JSON.parse(fs.readFileSync('config/remuneracao-instituicoes.json', 'utf8'));
+const lerDados = id => ({ ...JSON.parse(fs.readFileSync(`data/remuneracao/${id}.json`, 'utf8')), uf: (u => u === 'BR' ? '' : u)(instituicoes.find(i => i.id === id).uf) });
+const guias = cartoesInicio(['pmmg', 'pmerj', 'pmesp', 'pcmg', 'pf', 'prf', 'pmpe', 'pcdf'], GUIAS, lerDados);
+for (const [nome, conteudo] of [['NOTICIAS', cards], ['CONCURSOS', rows], ['GUIAS', guias]]) {
   const regex = new RegExp(`(<!-- INICIO_${nome}:INICIO -->)[\\s\\S]*?(<!-- INICIO_${nome}:FIM -->)`);
   if (!regex.test(html)) throw new Error('Marcador ausente: ' + nome);
   html = html.replace(regex, (_texto, inicio, fim) => `${inicio}\n${conteudo}\n          ${fim}`);

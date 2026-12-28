@@ -1,1 +1,52 @@
 .editorial-aviso { background:#fff2d4; color:#604600; border:1px solid #d7b35c; border-radius:12px; padding:20px; margin:28px 0; line-height:1.7; }.editorial-aviso--ok { background:#e8f3ee; border-color:#8cb6a4; color:#214b39; }.editorial-aviso p:last-child { margin-bottom:0; }.editorial-table { max-height:580px; overflow:auto; border:1px solid #d1d9e3; border-radius:10px; margin:22px 0; }.editorial-table table { border-collapse:collapse; width:100%; min-width:640px; font-size:14px; }.editorial-table th,.editorial-table td { text-align:left; padding:14px; vertical-align:top; border-bottom:1px solid #dbe1e9; }.editorial-table thead th { position:sticky; top:0; background:#172b4d; color:#fff; }.editorial-table caption { padding:14px; font-weight:700; }.editorial-table small { display:block; margin-top:8px; color:#53647b; }.inst-card { min-width:0; }.inst-card details summary { cursor:pointer; font-weight:700; padding:12px 0; }.editorial-filtros { display:flex; align-items:end; flex-wrap:wrap; gap:16px; margin:28px 0; }.editorial-filtros label { display:grid; gap:8px; flex:1; min-width:200px; font-weight:600; }.editorial-filtros input,.editorial-filtros select,.editorial-filtros button { padding:12px; border:1px solid #9aa8ba; border-radius:8px; font:inherit; background:#fff; }.editorial-filtros button { cursor:pointer; }.editorial-diretorio { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin:25px 0; }.editorial-instituicao { border:1px solid #dbe1e9; border-radius:12px; background:#fff; padding:22px; min-width:0; }.editorial-instituicao h3 { margin-top:0; }.editorial-instituicao a { display:block; margin:12px 0 0; }.editorial-instituicao p { font-size:14px; }.editorial-situacao { color:#785400; font-weight:700; }.editorial-situacao--ok { color:#155640; }[data-guia-item][hidden] { display:none!important; }@media(max-width:640px) { .editorial-diretorio { grid-template-columns:1fr; }.editorial-filtros label { width:100%; }.editorial-table table { font-size:13px; } }
+/* Guias de salário: resposta no topo e tabela que cabe na tela do celular. */
+.guia-caminho { font-size:14px; color:#52627a; margin-bottom:18px; }
+.guia-resumo { background:#111d32; color:#fff; border-radius:16px; padding:28px; margin:30px 0 0; }
+.guia-resumo h2 { color:#fff; margin:0 0 18px; font-size:22px; }
+.guia-resumo dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:0; }
+.guia-resumo dl > div { background:#1f2f4a; border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+.guia-resumo dt { font-size:14px; line-height:1.45; color:#d3dcea; }
+.guia-resumo dd { margin:0; font-size:21px; line-height:1.3; font-weight:800; }
+.guia-resumo p { font-size:14px; margin:18px 0 0; color:#d3dcea; }
+.guia-atalhos { display:flex; flex-wrap:wrap; gap:10px; }
+.guia-atalhos a { color:#fff; border:1px solid #6f82a1; border-radius:999px; padding:9px 16px; text-decoration:none; font-weight:600; }
+.guia-atalhos a:hover { background:#fff; color:#111d32; }
+.editorial-table--guia { max-height:none; overflow-x:auto; }
+.editorial-table--guia table { min-width:0; font-size:15px; }
+.editorial-table--guia caption { text-align:left; }
+.editorial-table--guia thead th { position:static; }
+.editorial-table--guia tbody th { font-weight:600; }
+.editorial-table--guia tbody tr:nth-child(even) { background:#f5f7fa; }
+.editorial-table--guia td:nth-child(2) { white-space:nowrap; font-weight:700; }
+.editorial-table--guia td small,.editorial-table--guia th small { font-weight:400; margin-top:4px; white-space:normal; font-size:13px; }
+.guia-nota { font-size:14px; color:#485971; }
+.guia-completa > summary { color:#175299; }
+.inst-card h3 { color:#172b4d; font-size:18px; line-height:1.4; margin:26px 0 8px; }
+.inst-card h3 + p { margin-top:0; }
+.guia-lista { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.guia-lista a { display:flex; flex-direction:column; gap:3px; height:100%; padding:14px 16px; border:1px solid #dbe1e9; border-radius:10px; text-decoration:none; color:#172033; }
+.guia-lista a:hover { border-color:#175299; background:#f5f8fc; }.guia-lista strong { color:#175299; }.guia-lista span { font-size:14px; color:#485971; line-height:1.45; }.guia-lista small { font-size:14px; }
+.guia-relacionados ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 24px; padding-left:20px; }
+[id] { scroll-margin-top:20px; }
+/* Materiais recomendados dentro dos guias. */
+.ofertas { border-color:#d7c48a; background:#fffdf6; }
+.ofertas-aviso { margin:0 0 8px; font-size:13px; font-weight:700; color:#6b5210; }
+.ofertas-grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.ofertas-grade:empty { display:none; }
+.oferta-card { display:flex; flex-direction:column; gap:14px; padding:18px; background:#fff; border:1px solid #dbe1e9; border-radius:14px; color:#172033; text-decoration:none; }
+.oferta-card:hover { border-color:#a98518; box-shadow:0 10px 26px #172b4d1a; }
+.oferta-card img { width:100%; height:150px; object-fit:contain; border-radius:8px; }
+.oferta-corpo { display:flex; flex-direction:column; gap:6px; flex:1; min-width:0; }
+.oferta-corpo small { font-size:13px; color:#52627a; }
+.oferta-corpo strong { font-size:17px; line-height:1.35; color:#172b4d; }
+.oferta-texto { font-size:14px; line-height:1.55; color:#485971; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.oferta-botao { display:block; text-align:center; background:#172b4d; color:#fff; font-weight:700; font-size:15px; line-height:1.35; border-radius:9px; padding:13px 12px; }
+.oferta-card:hover .oferta-botao { background:#7a5c0c; }
+.ofertas-todas { font-weight:700; }
+.ofertas-rodape small { display:block; margin-top:12px; font-size:13px; line-height:1.6; color:#52627a; }
+.guia-resumo a:focus-visible,.oferta-card:focus-visible,.guia-completa summary:focus-visible { outline:3px solid #b89943; outline-offset:3px; }
+@media(max-width:860px) { .ofertas-grade { grid-template-columns:1fr; }
+.oferta-card { display:grid; grid-template-columns:96px minmax(0,1fr); }.oferta-card img { height:96px; }.oferta-card.sem-foto { grid-template-columns:minmax(0,1fr); }.oferta-botao { grid-column:1/-1; }.oferta-texto { -webkit-line-clamp:2; } }
+@media(max-width:640px) { .inst-header { padding:16px 20px; }.inst-nav { gap:8px 18px; margin-top:12px; font-size:15px; }main { padding-top:24px; }.guia-resumo { padding:20px 16px; margin-top:22px; }.guia-resumo dl { grid-template-columns:1fr; gap:8px; }.guia-resumo dl > div { flex-direction:row; align-items:center; padding:12px 14px; }.guia-resumo dd { font-size:18px; text-align:right; }.guia-resumo dl > div > * { flex:1; }
+.editorial-table--guia table { font-size:14px; }.editorial-table--guia td:nth-child(2) { white-space:normal; }.editorial-table--guia th,.editorial-table--guia td { padding:12px 10px; }.guia-relacionados ul,.guia-lista { grid-template-columns:1fr; }
+.editorial-table--guia tr:has(> :nth-child(3)) { display:grid; grid-template-columns:minmax(0,1fr) auto; }.editorial-table--guia tr > :nth-child(3) { grid-column:1/-1; padding-top:0; }.editorial-table--guia tr:has(> :nth-child(3)) > :nth-child(-n+2) { border-bottom:0; }.editorial-table--guia thead tr > :nth-child(3) { display:none; } }

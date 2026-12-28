@@ -2093,3 +2093,5 @@ body.usp-home .usp-noticia-card__header {
 .current-flag-frame img {
   cursor: zoom-in !important;
 }
+
+html[data-theme="dark"] .usp-breadcrumb { border-color: #22344c; background: #0c1b30; }

@@ -22,6 +22,17 @@
     });
     register();
   });
+  /* Ao escolher uma instituição com guia próprio, mostra o caminho para a página completa. */
+  const atalho = document.createElement('a');
+  atalho.className = 'remu-guia-atual'; atalho.hidden = true;
+  document.getElementById('lista-remuneracao')?.closest('.usp-table-wrap, .remu-table-wrap, table')?.before(atalho);
+  const atualizarAtalho = () => {
+    const inst = document.getElementById('remu-filtro-instituicao')?.value;
+    const guia = inst && /^[a-z]+$/.test(inst) ? document.querySelector(`[data-guia-inst="${inst}"]`) : null;
+    atalho.hidden = !guia;
+    if (guia) { atalho.href = guia.href; atalho.textContent = `${guia.textContent}: tabela completa, dúvidas e concurso →`; }
+  };
+  document.addEventListener('remuneracao:renderizada', atualizarAtalho);
   document.addEventListener('focusin', event => {
     const target = event.target.closest('.remu-revelar');
     if (target) { target.classList.add('remu-revelado'); observer?.unobserve(target); }
@@ -40,5 +51,5 @@
   };
   addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);
-  register(); update();
+  register(); update(); atualizarAtalho();
 })();

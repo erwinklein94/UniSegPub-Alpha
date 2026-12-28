@@ -2,7 +2,7 @@ import fs from 'node:fs';
 export function renderizarGuiaOnepage({instituicoes,base,artigos,conferidas}) {
  const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const home=fs.readFileSync('index.html','utf8').replaceAll('\r\n','\n');let head=home.match(/<head>[\s\S]*?<\/head>/)[0];
- const title='Guia das Instituições: artigos e consultas por estado';const desc='Explore 110 instituições de segurança pública, encontre os 13 guias publicados e acesse tabelas e fontes por sigla, carreira e estado.';
+ const title='Polícias e bombeiros do Brasil: guia de instituições por estado';const desc=`Encontre ${instituicoes.length} instituições de segurança pública por sigla ou estado, com ${artigos.length} guias de salário publicados, tabelas por cargo e fontes oficiais.`;
  head=head.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+' | Universo Segurança Pública</title>').replace(/(<meta name="description" content=")[^"]*/,'$1'+desc).replace(/(<link href=")[^"]*(" rel="canonical")/,'$1https://universosegpub.com.br/guia-instituicoes.html$2');
  for(const prop of ['og:title','twitter:title'])head=head.replace(new RegExp('(<meta (?:property|name)="'+prop+'" content=")[^"]*'),'$1'+title);
  for(const prop of ['og:description','twitter:description'])head=head.replace(new RegExp('(<meta (?:property|name)="'+prop+'" content=")[^"]*'),'$1'+desc);
