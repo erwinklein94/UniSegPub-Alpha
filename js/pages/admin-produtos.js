@@ -1,8 +1,6 @@
 import {categorias,dinheiro,ganho,legendaGanho,listar,linkSeguro,chaveSimulacao,somarSimulacao} from './admin-produtos-modelo.js?v=20261018soma1';
 import { montarSelecaoShopee } from './admin-shopee.js?v=20261020api1';
-const URL_BASE='https://luggjibketdxztvsgzgo.supabase.co';
-const CHAVE='sb_publishable_onaOo8uMyySc3KWf6D6Jfg_OMT6wqcX';
-const SESSAO='usp_admin_sessao_luggjibketdxztvsgzgo';
+import { SUPABASE_URL as URL_BASE, CHAVE, sessaoSalva as sessao, encerrarSessao, entrar } from './admin-sessao.js?v=20261228rev1';
 const $=s=>document.querySelector(s);
 let simulacao={};
 try{simulacao=JSON.parse(sessionStorage.getItem('usp_simulacao_mensal')||'{}');if(!simulacao||typeof simulacao!=='object')simulacao={};}catch{}
@@ -10,9 +8,8 @@ let resultadosVisiveis=[];
 function guardarSimulacao(){try{sessionStorage.setItem('usp_simulacao_mensal',JSON.stringify(simulacao));}catch{}}
 function atualizarSoma(){const t=somarSimulacao(listar(catalogo,comissoes),simulacao);$('#simulacao-total').textContent=dinheiro(t.total);$('#simulacao-resumo').textContent=t.vendas+' vendas/mês simuladas em '+t.produtos+' produtos. '+(t.semComissao?t.semComissao+' venda(s) sem comissão conhecida ficaram fora do total.':'Todos os ganhos simulados têm comissão informada.');}
 let catalogo={},comissoes=[],versao=null,selecionado=null,carregando=false;
-function sessao(){try{const s=JSON.parse(sessionStorage.getItem(SESSAO));return s?.token&&s.email==='erwinklein1994@gmail.com'&&Date.now()<s.expira-30000?s:null;}catch{return null;}}
 function mensagem(texto,erro=false){$('#estado-produtos').textContent=texto;$('#estado-produtos').classList.toggle('login-erro',erro);}
-function sair(){sessionStorage.removeItem(SESSAO);selecaoShopee.limpar();catalogo={};comissoes=[];versao=null;$('#linhas-produtos').replaceChildren();$('#shopee-selecao').value='';$('#shopee-estado').textContent='';$('#editor-produto').hidden=true;$('#tela-dashboard').hidden=true;$('#tela-login').hidden=false;}
+function sair(){encerrarSessao();selecaoShopee.limpar();catalogo={};comissoes=[];versao=null;$('#linhas-produtos').replaceChildren();$('#shopee-selecao').value='';$('#shopee-estado').textContent='';$('#editor-produto').hidden=true;$('#tela-dashboard').hidden=true;$('#tela-login').hidden=false;}
 async function api(caminho,opcoes={}){
   const s=sessao();if(!s){sair();throw Error('Sua sessão expirou. Entre novamente.');}
   const r=await fetch(URL_BASE+'/rest/v1/'+caminho,{...opcoes,cache:'no-store',headers:{apikey:CHAVE,Authorization:'Bearer '+s.token,'Content-Type':'application/json',...opcoes.headers}});
@@ -87,9 +84,7 @@ $('#form-produto').addEventListener('submit',async e=>{
   }catch(e){$('#erro-editor').textContent=e.message;}finally{$('#salvar-produto').disabled=false;}
 });
 $('#form-login').addEventListener('submit',async e=>{e.preventDefault();$('#login-botao').disabled=true;$('#login-erro').textContent='';try{
-  const r=await fetch(URL_BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify({email:$('#login-email').value.trim(),password:$('#login-senha').value})});const d=await r.json();
-  if(!r.ok||d.user?.email!=='erwinklein1994@gmail.com')throw Error('Confira seu e-mail e senha de administrador.');
-  sessionStorage.setItem(SESSAO,JSON.stringify({token:d.access_token,expira:Date.now()+d.expires_in*1000,email:d.user.email}));$('#login-senha').value='';abrir();
+  await entrar($('#login-email').value,$('#login-senha').value);$('#login-senha').value='';abrir();
 }catch(e){$('#login-erro').textContent=e.message;}finally{$('#login-botao').disabled=false;}});
 function abrir(){$('#tela-login').hidden=true;$('#tela-dashboard').hidden=false;try{localStorage.setItem('usp_nao_contar','1');}catch{}carregar();}
 $('#botao-sair').onclick=sair;

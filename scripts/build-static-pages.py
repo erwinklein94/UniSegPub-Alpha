@@ -6,6 +6,11 @@ Uso:
   python scripts/build-static-pages.py --check anuncie
   python scripts/build-static-pages.py --write
   python scripts/build-static-pages.py --write remuneracao
+  python scripts/build-static-pages.py --sync
+
+--write leva os templates para as páginas públicas; --sync faz o caminho inverso,
+quando a página foi editada diretamente. Use --sync antes de --write para não
+reverter a página a uma versão antiga.
 
 O script usa includes no formato:
   <!-- @include caminho/do/partial.html -->
@@ -16,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import re
 import sys
 from pathlib import Path
 
@@ -103,11 +109,40 @@ def write_page(root: Path, template: Path) -> None:
     print(f"OK: {output_path.name} gerado.")
 
 
+def sync_page(root: Path, template: Path) -> None:
+    """Atualiza template e partials para que gerem exatamente a página pública atual."""
+    page = page_name_from_template(template)
+    html = (root / page).read_text(encoding="utf-8")
+    partials = root / "partials" / "pages" / page.removesuffix(".html")
+
+    # Página de redirecionamento não tem <main>: o corpo fica em um único partial.
+    # Linhas em branco antes de <main> ficam com o bloco main, como nos geradores build-*.mjs.
+    body = r"(?P<pre_main>.*?\n)(?P<main>\n*[ \t]*<main\b.*?</main>)(?P<post_main>.*?)" if "<main" in html else r"(?P<body>.*?)"
+    match = re.fullmatch(
+        r"(?P<open>.*?<html[^>]*>\n)(?P<head>.*?</head>\n)" + body + r"(?P<close></body>\n</html>\n?)", html, re.DOTALL)
+    if not match:
+        raise ValueError(f"{page}: estrutura head/main/body não reconhecida")
+
+    includes = ""
+    partials.mkdir(parents=True, exist_ok=True)
+    for group, content in match.groupdict().items():
+        if group in ("open", "close"):
+            continue
+        name = group.replace("_", "-")
+        (partials / f"{name}.html").write_text(content, encoding="utf-8")
+        includes += f"{INCLUDE_PREFIX}partials/pages/{partials.name}/{name}.html{INCLUDE_SUFFIX}\n"
+    template.write_text(match["open"] + includes + match["close"], encoding="utf-8")
+    if render_template(root, template) != html:
+        raise ValueError(f"{page}: a sincronização não reproduziu a página")
+    print(f"OK: templates de {page} sincronizados.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gera/valida HTML estático a partir de templates.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="Valida se os templates geram as páginas públicas atuais.")
     mode.add_argument("--write", action="store_true", help="Regrava páginas públicas a partir dos templates.")
+    mode.add_argument("--sync", action="store_true", help="Atualiza os templates a partir das páginas públicas.")
     parser.add_argument("page", nargs="?", help="Página específica sem .html, por exemplo: remuneracao")
     parser.add_argument("--diff", action="store_true", help="Mostra diff quando --check encontra diferença.")
     args = parser.parse_args()
@@ -126,7 +161,7 @@ def main() -> int:
         return 0 if ok else 1
 
     for template in templates:
-        write_page(root, template)
+        (sync_page if args.sync else write_page)(root, template)
     return 0
 
 

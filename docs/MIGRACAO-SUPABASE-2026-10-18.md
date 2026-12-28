@@ -1,8 +1,8 @@
 # Migração do Supabase — 18/10/2026
 
 Destino autorizado: `luggjibketdxztvsgzgo`, projeto Universo Segurança Publica,
-organização Planejador-Operacional-Fiscalização-Qualidade, conta proprietária
-`sites.erwin.3@gmail.com`. Origem: `yilpmghvcvfceowwuopc`.
+organização Planejador-Operacional-Fiscalização-Qualidade, na conta proprietária
+do portal. Origem: `yilpmghvcvfceowwuopc`.
 
 ## Conteúdo migrado e conferido
 
@@ -23,7 +23,7 @@ Foi ajustada a sequência dos identificadores de linhas salariais para o maior I
 
 ## Acesso e segurança
 
-- Admin existente e confirmado no novo Auth: `erwinklein1994@gmail.com`.
+- Admin existente e confirmado no novo Auth.
   A senha desse usuário não foi lida, recuperada nem alterada. O login usa a
   senha cadastrada pelo proprietário nesse projeto; igualdade com a senha antiga
   depende do cadastro que ele realizou. A sessão autenticada no admin do novo

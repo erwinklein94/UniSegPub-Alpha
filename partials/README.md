@@ -26,7 +26,7 @@ Esta etapa criou um piloto de componentização **somente para `anuncie.html`**.
 Arquivos principais:
 
 - `src/pages/anuncie.template.html`
-- `partials/pilot/anuncie/*.html`
+- `partials/pages/anuncie/*.html`
 - `scripts/build-pilot-anuncie.py`
 
 O HTML público continua estático. Para validar que o template ainda gera a página pública sem diferença:
@@ -52,6 +52,12 @@ Arquivos principais:
 - `src/pages/*.template.html`
 - `partials/pages/<pagina>/*.html`
 - `scripts/build-static-pages.py`
+
+Depois de editar uma página pública diretamente, leve a mudança de volta aos templates:
+
+```bash
+python scripts/build-static-pages.py --sync
+```
 
 Para validar todas as páginas com template:
 

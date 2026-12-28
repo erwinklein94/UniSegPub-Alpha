@@ -113,9 +113,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof montarSeletoresConsultaInstituicao === 'function') montarSeletoresConsultaInstituicao();
 
   // Aplica o cabeçalho inicial do portal; a instituição específica só entra após escolha do usuário.
-  aplicarHeaderInicialPortal();
-  if (typeof prepararSelectInstituicaoHome === 'function') prepararSelectInstituicaoHome();
-  if (typeof limparConsultaInstitucionalInicial === 'function') limparConsultaInstitucionalInicial();
+  // O resumo depende dos dados do Supabase: na primeira visita (sem cache) eles chegam depois deste evento.
+  const aplicarEstadoInicial = () => {
+    aplicarHeaderInicialPortal();
+    if (typeof prepararSelectInstituicaoHome === 'function') prepararSelectInstituicaoHome();
+    if (typeof limparConsultaInstitucionalInicial === 'function') limparConsultaInstitucionalInicial();
+  };
+  if (!window.DADOS_PORTAL_PROMESSA || window.DADOS_PORTAL_PRONTO) aplicarEstadoInicial();
+  else document.addEventListener('portal:legado-pronto', aplicarEstadoInicial, { once: true });
 
   // Direitos: atualizar quando muda cargo/situação/tempo.
   ['cargo_dir', 'situacao_dir', 'tempo_dir'].forEach(id => {

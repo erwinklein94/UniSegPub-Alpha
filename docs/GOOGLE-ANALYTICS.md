@@ -1,6 +1,6 @@
 # Google Analytics do portal
 
-Configuração autorizada em 18/10/2026 na conta `erwinklein1994@gmail.com`.
+Configuração autorizada em 18/10/2026 na conta do administrador.
 
 - Conta Analytics: Simulado soldo sp (`392605521`).
 - Propriedade: Universo Segurança Pública (`534532275`; antes “Erwin Klein”).

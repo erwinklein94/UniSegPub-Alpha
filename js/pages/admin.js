@@ -1,11 +1,8 @@
 import { criarPainelHotmart } from './admin-hotmart.js?v=20261018backend2';
 import { FUSO, DIAS_SEMANA, diaSP, somarDias, criarPeriodo, agregarAcessos, carregarRegistros, tituloPagina, escapar, gerarCSV } from './admin-analytics.js';
 import { simularAdSense } from './admin-adsense.js';
+import { SUPABASE_URL, CHAVE, sessaoSalva, encerrarSessao, entrar } from './admin-sessao.js?v=20261228rev1';
 
-const SUPABASE_URL = 'https://luggjibketdxztvsgzgo.supabase.co';
-const CHAVE = 'sb_publishable_onaOo8uMyySc3KWf6D6Jfg_OMT6wqcX';
-const ADMIN_EMAIL = 'erwinklein1994@gmail.com';
-const SESSAO_KEY = 'usp_admin_sessao_luggjibketdxztvsgzgo';
 const $ = seletor => document.querySelector(seletor);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
 const decimal = n => Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
@@ -15,20 +12,13 @@ let periodo = criarPeriodo(somarDias(diaSP(), -29), diaSP());
 let dadosAtuais = null, dadosAnteriores = null;
 let controle = null, versao = 0, paginaRanking = 0, ordemCrescente = false;
 
-function sessaoSalva() {
-  try {
-    const s = JSON.parse(sessionStorage.getItem(SESSAO_KEY));
-    return s?.token && s.email === ADMIN_EMAIL && Date.now() < s.expira - 30000 ? s : null;
-  } catch { return null; }
-}
-
 const painelHotmart = criarPainelHotmart(sessaoSalva);
 
 function sair(mensagem = '') {
   painelHotmart.limpar();
   controle?.abort();
   versao++;
-  sessionStorage.removeItem(SESSAO_KEY);
+  encerrarSessao();
   dadosAtuais = dadosAnteriores = null;
   $('#tela-dashboard').hidden = true;
   $('#tela-login').hidden = false;
@@ -52,14 +42,7 @@ $('#form-login').addEventListener('submit', async evento => {
   $('#login-erro').textContent = '';
   $('#login-botao').disabled = true;
   try {
-    const resposta = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
-      method: 'POST', headers: { apikey: CHAVE, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('#login-email').value.trim(), password: $('#login-senha').value })
-    });
-    const dados = await resposta.json();
-    if (!resposta.ok) throw new Error('Não foi possível entrar. Verifique seu e-mail e sua senha.');
-    if (dados.user?.email !== ADMIN_EMAIL) throw new Error('Acesso restrito ao administrador.');
-    sessionStorage.setItem(SESSAO_KEY, JSON.stringify({ token: dados.access_token, expira: Date.now() + (dados.expires_in || 3600) * 1000, email: dados.user.email }));
+    await entrar($('#login-email').value, $('#login-senha').value);
     try { localStorage.setItem('usp_nao_contar', '1'); } catch { /* Armazenamento opcional. */ }
     $('#login-senha').value = '';
     if (new URLSearchParams(location.search).get('retorno') === 'analytics') location.assign('admin-google-analytics.html');

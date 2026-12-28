@@ -5043,10 +5043,10 @@ function adicionarBasePercentualPortal(bases, nome, valor) {
 function getBasesPercentualAtualizacaoPortal() {
   const bases = [];
   adicionarBasePercentualPortal(bases, 'resumos institucionais', HEADER_INSTITUICOES_RESUMO);
-  adicionarBasePercentualPortal(bases, 'concursos', CONCURSOS);
-  adicionarBasePercentualPortal(bases, 'ações judiciais', ACOES_JUDICIAIS);
-  adicionarBasePercentualPortal(bases, 'associações e sindicatos', ASSOCIACOES);
-  adicionarBasePercentualPortal(bases, 'polícias penais', POLICIAS_PENAIS_INFO);
+  adicionarBasePercentualPortal(bases, 'concursos', window.CONCURSOS);
+  adicionarBasePercentualPortal(bases, 'ações judiciais', window.ACOES_JUDICIAIS);
+  adicionarBasePercentualPortal(bases, 'associações e sindicatos', window.ASSOCIACOES);
+  adicionarBasePercentualPortal(bases, 'polícias penais', window.POLICIAS_PENAIS_INFO);
   adicionarBasePercentualPortal(bases, 'fontes oficiais de remuneração', REMUNERACAO_FONTES_OFICIAIS);
 
   [
@@ -5227,7 +5227,8 @@ function calcularResumoPortalHeader() {
 
   INSTITUICOES_VALIDAS.forEach(inst => {
     const dados = HEADER_INSTITUICOES_RESUMO[inst] || {};
-    const infoPenal = POLICIAS_PENAIS_INFO?.[inst] || {};
+    // window.*: os datasets podem ainda não ter chegado (ou o Supabase estar fora do ar).
+    const infoPenal = window.POLICIAS_PENAIS_INFO?.[inst] || {};
     ativa += Number(dados.ativa || infoPenal.efetivoAtivo || 0);
     reserva += Number(dados.reserva || 0);
     femininas += Number(dados.femininas || 0);

@@ -1,13 +1,10 @@
 import { diaSP, somarDias, criarPeriodo, escapar } from './admin-analytics.js';
 import { preencherDias, graficoDiario } from './admin-google-analytics-modelo.js';
-const BASE = 'https://luggjibketdxztvsgzgo.supabase.co';
-const CHAVE = 'sb_publishable_onaOo8uMyySc3KWf6D6Jfg_OMT6wqcX';
-const SESSAO = 'usp_admin_sessao_luggjibketdxztvsgzgo';
+import { SUPABASE_URL as BASE, CHAVE, sessaoSalva as sessao, encerrarSessao } from './admin-sessao.js?v=20261228rev1';
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
 const data = d => d.split('-').reverse().join('/');
 let resultado = null, controlador = null, versao = 0;
-function sessao() { try { const s = JSON.parse(sessionStorage.getItem(SESSAO)); return s?.token && s.email === 'erwinklein1994@gmail.com' && Date.now() < s.expira - 30000 ? s : null; } catch { return null; } }
 function exigirLogin() {
   controlador?.abort(); versao++; resultado = null;
   $('#ga-resultados').hidden = true; $('#ga-config').hidden = true;
@@ -66,7 +63,7 @@ async function atualizar(evento) {
     const r = await fetch(BASE + '/functions/v1/google-analytics?' + new URLSearchParams(f), { headers: { apikey: CHAVE, Authorization: 'Bearer ' + s.token }, signal: controlador.signal, cache: 'no-store' });
     const dados = await r.json();
     if (atual !== versao) return;
-    if (r.status === 401) { sessionStorage.removeItem(SESSAO); exigirLogin(); return; }
+    if (r.status === 401) { encerrarSessao(); exigirLogin(); return; }
     if (!r.ok) { $('#ga-config').hidden = dados.codigo !== 'CONFIGURACAO_PENDENTE'; throw Error(dados.erro || 'Não foi possível consultar o Google Analytics.'); }
     if (!sessao()) { exigirLogin(); return; }
     renderizar(dados);
@@ -80,7 +77,7 @@ window.addEventListener('resize', atualizarGrafico);
 document.querySelectorAll('[data-ga-dias]').forEach(b => b.addEventListener('click', () => periodoRapido(Number(b.dataset.gaDias))));
 for (const id of ['inicio', 'fim']) $('#ga-' + id).addEventListener('input', () => document.querySelectorAll('[data-ga-dias]').forEach(b => b.setAttribute('aria-pressed', 'false')));
 $('#ga-limpar').addEventListener('click', () => { periodoRapido(30); for (const id of ['dispositivo', 'pais', 'canal', 'pagina']) $('#ga-' + id).value = ''; });
-$('#ga-sair').addEventListener('click', () => { sessionStorage.removeItem(SESSAO); exigirLogin(); });
+$('#ga-sair').addEventListener('click', () => { encerrarSessao(); exigirLogin(); });
 function tema(t) { document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t; }
 $('#ga-tema').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; tema(t); try { localStorage.setItem('theme', t); } catch {} });
 try { tema(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'); } catch {}

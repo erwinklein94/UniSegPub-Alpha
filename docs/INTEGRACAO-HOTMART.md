@@ -2,7 +2,7 @@
 
 ## Estado real
 
-Integração ativa no projeto **luggjibketdxztvsgzgo**, conta proprietária sites.erwin.3@gmail.com. Função `hotmart-integration` publicada, Hottok e credenciais OAuth armazenados exclusivamente em Secrets, webhook v2 ativo na Hotmart e consulta real de comissões validada no admin autenticado. O período consultado não retornou registros de comissão. Ausência de histórico não é falha de conexão.
+Integração ativa no projeto **luggjibketdxztvsgzgo**, na conta proprietária do portal. Função `hotmart-integration` publicada, Hottok e credenciais OAuth armazenados exclusivamente em Secrets, webhook v2 ativo na Hotmart e consulta real de comissões validada no admin autenticado. O período consultado não retornou registros de comissão. Ausência de histórico não é falha de conexão.
 
 Webhook `Universo Seg Pub — vendas e comissões` (identificador 6c168220-53f7-45f4-b22a-bc97402dbe98), para todos os produtos abrangidos pela opção da Hotmart, incluindo futuros. Eventos: compra aprovada, completa, cancelada, reembolsada, expirada, atrasada e chargeback. Escopo e Termo de Tratamento de Dados Pessoais foram confirmados expressamente pelo proprietário antes da ativação.
 
@@ -10,7 +10,7 @@ Os sete eventos sintéticos da Hotmart foram processados com HTTP 200. Estão pr
 
 A credencial `Universo Seg Pub — consulta de comissões` foi criada após autorização adicional do alcance da credencial padrão da API. A tela não oferecia restrição de escopo; o código usa somente a consulta de comissões como afiliado. Nenhum segredo foi versionado, colocado na página ou incluído na documentação.
 
-O projeto novo está acessível pelo navegador. As conexões MCP/CLI anteriores ainda pertencem a outras contas e não devem ser usadas para implantar em outro projeto. O admin do site continua sendo erwinklein1994@gmail.com, já cadastrado e confirmado no Auth do projeto novo.
+O projeto novo está acessível pelo navegador. As conexões MCP/CLI anteriores ainda pertencem a outras contas e não devem ser usadas para implantar em outro projeto. O admin do site continua o mesmo, já cadastrado e confirmado no Auth do projeto novo.
 
 ## Arquitetura
 

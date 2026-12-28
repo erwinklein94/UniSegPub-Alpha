@@ -1,0 +1,98 @@
+
+
+  <section class="usp-sugerir-correcao" aria-label="Sugerir correção desta página">
+    <a class="usp-sugerir-correcao__botao" href="mailto:universosegpub@gmail.com?subject=Sugest%C3%A3o%20de%20corre%C3%A7%C3%A3o%20-%20Universo%20Seguran%C3%A7a%20P%C3%BAblica&amp;body=Ol%C3%A1%2C%20equipe%20do%20Universo%20Seguran%C3%A7a%20P%C3%BAblica.%0A%0AGostaria%20de%20sugerir%20uma%20corre%C3%A7%C3%A3o%20ou%20atualiza%C3%A7%C3%A3o%20nesta%20p%C3%A1gina%3A%0Ahttps%3A//universosegpub.com.br/anuncie.html%0A%0AMinha%20sugest%C3%A3o%3A%0A%0AFonte%20ou%20refer%C3%AAncia%2C%20se%20houver%3A%0A%0AObrigado%28a%29." title="Sugerir correção ou atualização desta página">Sugerir correção</a>
+  </section>
+
+  <footer class="usp-footer" role="contentinfo">
+    <div class="usp-container usp-footer__grid">
+      <div class="usp-footer__brand">
+        <a class="usp-brand" href="index.html" aria-label="Universo Segurança Pública">
+          <span class="usp-brand__mark"><img class="usp-brand__logo" src="img/LOGO/logoleao.webp" alt="Logo Universo Segurança Pública" width="56" height="56" loading="eager" decoding="async" /></span>
+          <span class="usp-brand__text"><strong>Universo Seg Pub</strong><small>Portal de Segurança Pública</small></span>
+        </a>
+        <p>Portal informativo independente e não governamental, criado para organizar consultas sobre instituições de segurança pública a partir de fontes públicas, legislações, editais e canais oficiais.</p>
+        <small>Desenvolvido por <strong>LOCKSTAGE</strong></small>
+      </div>
+      <nav aria-label="Consultas no rodapé"><strong>Consultas</strong><a href="remuneracao.html">Remuneração</a><a href="direitos.html">Direitos e Vantagens</a><a href="brasoes.html">Brasões e história</a><a href="comparar-carreiras.html">Comparar carreiras</a></nav>
+      <nav aria-label="Concursos no rodapé"><strong>Concursos</strong><a href="concursos.html">Editais abertos</a><a href="concursos.html">Editais previstos</a><a href="guia-instituicoes.html">Guia de instituições</a><a href="noticias.html">Notícias</a></nav>
+      <nav aria-label="Institucional no rodapé"><strong>Institucional</strong><a href="anuncie.html" aria-current="page">Anuncie aqui</a><a href="anuncie.html#parcerias">Parcerias</a><a href="anuncie.html#contato">Contato</a><a href="https://www.instagram.com/universosegpub" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+    </div>
+    <div class="usp-container usp-footer__bottom"><span>© 2026 Universo Seg Pub. Todos os direitos reservados.</span><nav><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="cookies.html">Cookies</a></nav></div>
+  <nav aria-label="Sobre o portal" style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:16px;font-size:14px"><a href="/sobre.html">Sobre e política editorial</a><a href="/metodologia.html">Fontes e metodologia</a><a href="/contato.html">Contato</a></nav></footer>
+  <script defer src="js/brasao-lightbox.js?v=20260516lightbox3"></script>
+  <script>
+    (function () {
+      const areaLabels = {
+        home_topo: 'Topo da página principal',
+        home_meio_consultas: 'Meio da página principal, após consultas principais',
+        home_meio_produtos: 'Página principal, antes de conteúdos e produtos',
+        menu_lateral: 'Menu superior',
+        remuneracao_antes_tabela: 'Página de remuneração, antes da tabela',
+        direitos_entre_formulario_parecer: 'Página de direitos, entre formulário e parecer',
+        concursos_antes_lista: 'Página de concursos, antes da lista',
+        comparador_antes_resultado: 'Página de comparação, antes dos resultados',
+        produtos_topo: 'Topo da página de produtos',
+        acoes_antes_lista: 'Página de ações judiciais, antes da lista',
+        associacoes_antes_lista: 'Página de associações, antes da lista',
+        rodape_geral: 'Antes do rodapé'
+      };
+
+      const mensagemPadrao = area => `Olá, tenho interesse em anunciar no Universo Segurança Pública.\n\nÁrea de interesse: ${areaLabels[area] || 'Espaço de anúncio do portal'}.\n\nGostaria de receber informações sobre disponibilidade, valores, formatos e próximos passos.`;
+
+      function atualizarContador() {
+        const textarea = document.getElementById('contato_mensagem');
+        const counter = document.getElementById('char-counter');
+        if (!textarea || !counter) return;
+        counter.textContent = `${textarea.value.length} / 2000 caracteres`;
+        counter.classList.toggle('over', textarea.value.length > 1900);
+      }
+
+      function preencherContato(area) {
+        const assunto = document.getElementById('contato_assunto');
+        const mensagem = document.getElementById('contato_mensagem');
+        const nome = document.getElementById('contato_nome');
+        if (assunto) assunto.value = 'Parceria Comercial / Anúncio';
+        if (mensagem && !mensagem.value.trim()) mensagem.value = mensagemPadrao(area);
+        atualizarContador();
+        document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.setTimeout(() => nome?.focus({ preventScroll: true }), 350);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const textarea = document.getElementById('contato_mensagem');
+        textarea?.addEventListener('input', atualizarContador);
+        atualizarContador();
+
+        document.querySelectorAll('.js-area-contact').forEach(link => {
+          link.addEventListener('click', event => {
+            const area = event.currentTarget.closest('[data-ad-area]')?.dataset.adArea || '';
+            if (!area) return;
+            event.preventDefault();
+            preencherContato(area);
+          });
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const area = params.get('area');
+        if (area) window.setTimeout(() => preencherContato(area), 200);
+
+        const form = document.querySelector('form[data-form="contato"]');
+        form?.addEventListener('submit', event => {
+          event.preventDefault();
+          const nome = document.getElementById('contato_nome')?.value.trim();
+          const email = document.getElementById('contato_email')?.value.trim();
+          const assunto = document.getElementById('contato_assunto')?.value;
+          const msg = document.getElementById('contato_mensagem')?.value.trim();
+          if (!nome || !email || !assunto || !msg || msg.length < 10) {
+            alert('Preencha nome, e-mail, assunto e uma mensagem com pelo menos 10 caracteres.');
+            return;
+          }
+          const body = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\nMensagem:\n${msg}\n\n---\nEnviado via Universo Segurança Pública`);
+          const subject = encodeURIComponent(`[CONTATO] ${assunto}`);
+          window.location.href = `mailto:universosegpub@gmail.com?subject=${subject}&body=${body}`;
+        });
+      });
+    })();
+  </script>
+  <script defer src="js/ui/theme-toggle.js?v=20260517"></script>
