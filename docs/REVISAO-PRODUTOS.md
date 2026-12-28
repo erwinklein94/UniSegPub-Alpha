@@ -1,7 +1,8 @@
 # Revisão dos produtos
 
 O que é automático, como pôr um produto no site sem passar pelo painel e o que
-conferir a cada duas semanas, junto com a revisão dos concursos.
+conferir duas vezes por mês. A revisão dos concursos é outra tarefa, com roteiro
+próprio (`REVISAO-CONCURSOS.md`).
 
 ## O que roda sozinho
 
@@ -45,7 +46,7 @@ Para tirar: `node scripts/incluir-produtos.mjs --retirar CODIGO`.
 O painel vence. Se o mesmo link for salvo em Produtos, vale o que está lá,
 inclusive a pausa. No painel, esses itens aparecem como "incluído pela revisão".
 
-## A cada duas semanas
+## Duas vezes por mês
 
 1. `node scripts/conferir-produtos.mjs` mostra a situação de todos.
 2. `gh run list -R erwinklein94/UniSegPub-Alpha --workflow conferir-produtos.yml -L 14`
