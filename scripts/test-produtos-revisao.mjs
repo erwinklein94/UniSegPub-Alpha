@@ -1,0 +1,139 @@
+/* Conferência diária, inclusão sem painel e candidatos: docs/REVISAO-PRODUTOS.md. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { consultar, interpretar, linkAfiliado } from './lib/hotmart.mjs';
+import { lerDados, vitrine } from './lib/catalogo.mjs';
+import { decidir } from './conferir-produtos.mjs';
+import { montar, nomeDeArquivo } from './incluir-produtos.mjs';
+import { criarCliente, linhaOferta, melhores } from './shopee-produtos.mjs';
+
+const CATEGORIAS = ['cursosPcsp', 'cursosPmesp', 'cursosGerais', 'livrosEbooks', 'produtosFisicos'];
+const { candidatos } = JSON.parse(fs.readFileSync('data/produtos/candidatos.json', 'utf8'));
+const { relevancia: R } = vitrine();
+/* O arquivo do site com outros dados, para testar a regra sem depender do que está publicado. */
+function comDados(dados) {
+  const codigo = fs.readFileSync('js/services/produtos-disponibilidade.js', 'utf8').replace(/(\/\*<dados>\*\/)[\s\S]*?(\/\*<\/dados>\*\/)/, (_, a, b) => a + JSON.stringify({ fora: [], notas: {}, incluidos: [], ...dados }) + b);
+  const janela = { URL }; janela.window = janela; vm.createContext(janela);
+  vm.runInContext(codigo, janela); vm.runInContext(fs.readFileSync('js/services/produtos-relevancia.js', 'utf8'), janela);
+  return { links: janela.UNISEGPUB_LINKS_PRODUTOS, R: janela.UNISEGPUB_RELEVANCIA };
+}
+const novo = (extra = {}) => ({ categoria: 'cursosGerais', referencia: 'L1E', titulo: 'Curso PMMG', descricao: 'Preparatório', href: 'https://go.hotmart.com/A100000001B?dp=1', imagem: { src: 'img/a.webp', alt: '' }, ficha: { motivo: 'Motivo', fatos: ['10 aulas'], cuidado: 'Cuidado' }, ...extra });
+const titulos = lista => [...lista].map(p => p.titulo);
+
+test('produto incluído entra no catálogo com ficha e nota, sem mexer no original', () => {
+  const { links, R } = comDados({ incluidos: [novo()], notas: { a100000001b: [4.6, 122] } });
+  const painel = { cursosGerais: [{ titulo: 'Hiper', href: 'https://go.hotmart.com/B2C' }], produtosFisicos: [] }, completo = links.completar(painel);
+  assert.deepEqual(titulos(completo.cursosGerais), ['Hiper', 'Curso PMMG']); assert.equal(painel.cursosGerais.length, 1);
+  assert.equal(completo.cursosGerais[1].incluido, true); assert.equal(completo.cursosGerais[1].ficha, undefined);
+  assert.deepEqual([...R.apresentar(completo.cursosGerais[1], 'cursosGerais').fatos], ['10 aulas', 'Nota 4,6 em 122 avaliações na Hotmart']);
+});
+test('o painel vence: mesmo link salvo lá, inclusive pausado, não aparece duas vezes', () => {
+  const { links } = comDados({ incluidos: [novo()] });
+  const painel = { livrosEbooks: [{ titulo: 'Editado no painel', ativo: false, href: 'https://go.hotmart.com/A100000001B' }] };
+  assert.deepEqual(Object.values(links.completar(painel)).flatMap(titulos), ['Editado no painel']);
+  assert.equal(links.completar(null), null);
+});
+test('curso feito para uma prova sai do site depois do dia dela', () => {
+  const dia = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), mostra = ate => comDados({ incluidos: [novo({ ate })] }).links.completar({}).cursosGerais?.length || 0;
+  assert.equal(mostra(dia(-2)), 0); assert.equal(mostra(dia(0)), 1); assert.equal(mostra(dia(30)), 1);
+});
+test('produto criado no painel vai para a página da instituição escrita no nome', () => {
+  const { links } = comDados({}), item = (titulo, filtro) => ({ titulo, href: 'https://go.hotmart.com/' + titulo.length, imagem: { src: 'img/a.webp' }, filtro });
+  const pmmg = item('Curso Soldado PMMG', { geral: true }), mochila = item('Mochila', { geral: true }), fixo = item('Curso PMMG de brinde', { instituicoes: ['pmsc'] });
+  assert.deepEqual([...R.classificar(pmmg).instituicoes], ['pmmg']); assert.equal(R.classificar(pmmg).geral, false);
+  assert.equal(R.classificar(mochila).geral, true); assert.deepEqual([...R.classificar(fixo).instituicoes], ['pmsc']);
+  assert.equal(R.selecionar({ cursosGerais: [mochila, pmmg] }, { inst: 'pmmg', permitido: links.permitido })[0].titulo, pmmg.titulo);
+  assert.ok(!titulos(R.selecionar({ cursosGerais: [mochila, pmmg] }, { inst: 'pmsc', permitido: links.permitido })).includes(pmmg.titulo));
+});
+
+const resposta = (n, situacao, nota) => ({ endereco: 'https://go.hotmart.com/X' + n, situacao, nota });
+test('conferência tira o que parou, devolve o que voltou e guarda nota com 5 avaliações ou mais', () => {
+  const antes = { fora: ['https://go.hotmart.com/X1'], notas: { x3: [4.5, 100] }, incluidos: [] };
+  const d = decidir(antes, [resposta(1, 'à venda'), resposta(2, 'venda desligada'), resposta(3, 'à venda', [4.5, 105]), resposta(4, 'à venda', [4.8, 12]), resposta(5, 'à venda', [5, 4]), resposta(6, 'sem página')]);
+  assert.deepEqual(d.dados.fora, ['https://go.hotmart.com/X2', 'https://go.hotmart.com/X6']); assert.equal(d.mudou, true);
+  assert.deepEqual(d.dados.notas, { x3: [4.5, 100], x4: [4.8, 12] }, 'cinco avaliações a mais não justificam publicar o site');
+  assert.deepEqual(decidir(antes, [resposta(3, 'à venda', [4.4, 105])]).dados.notas.x3, [4.4, 105]);
+  assert.deepEqual(antes.fora, ['https://go.hotmart.com/X1']);
+});
+test('na dúvida a conferência não muda nada', () => {
+  const dados = { fora: [], notas: {}, incluidos: [] }, varios = (n, situacao, de = 0) => Array.from({ length: n }, (_, i) => resposta(de + i, situacao));
+  assert.equal(decidir(dados, varios(5, 'desconhecida')).mudou, false);
+  const muitos = decidir(dados, [...varios(6, 'sem página'), ...varios(20, 'à venda', 50)]); assert.equal(muitos.travou, true); assert.equal(muitos.mudou, false);
+  assert.equal(decidir(dados, [...varios(6, 'sem página'), ...varios(20, 'à venda', 50)], true).dados.fora.length, 6, 'só com --forcar');
+  assert.equal(decidir(dados, [...varios(6, 'desconhecida'), ...varios(5, 'à venda', 50)]).travou, true);
+  assert.equal(decidir(dados, [...varios(5, 'sem página'), ...varios(20, 'à venda', 50)]).travou, false);
+});
+test('leitura da página da Hotmart distingue à venda, desligada, inexistente e dúvida', async () => {
+  const pagina = perfil => `<html><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { profile: perfil } } })}</script></html>`;
+  const produto = { producerReferenceCode: 'L9628302E', name: 'Curso <b>PMMG</b>', hotmarter: { name: 'Produtor' }, avatar: 'https://hotmart.s3.amazonaws.com/a.jpg' };
+  const ler = async (corpo, status = 200) => (await consultar('https://go.hotmart.com/A1B', async () => new Response(corpo, { status })));
+  const venda = await ler(pagina({ salesEnabled: true, product: produto, customerReview: { rating: 4.557, totalReviews: 122 } }));
+  assert.deepEqual([venda.situacao, venda.referencia, venda.nome, venda.nota], ['à venda', 'L9628302E', 'Curso PMMG', [4.6, 122]]);
+  assert.equal((await ler(pagina({ salesEnabled: false, product: produto }))).situacao, 'venda desligada');
+  assert.equal((await ler('', 404)).situacao, 'sem página');
+  for (const [corpo, status] of [['<html>manutenção</html>', 200], [pagina({ product: produto }), 200], ['', 503], ['', 403]]) assert.equal((await ler(corpo, status)).situacao, 'desconhecida');
+  assert.equal((await consultar('https://go.hotmart.com/A1B', async () => { throw Error('sem rede'); })).situacao, 'desconhecida');
+  assert.equal(interpretar('<html></html>'), null);
+});
+
+test('link de afiliado é aceito nos formatos da Hotmart e vira sempre o mesmo endereço', () => {
+  for (const certo of ['https://go.hotmart.com/P105806761U', ' https://go.hotmart.com/p105806761u?dp=1&src=x ', 'https://hotmart.com/pt-br/marketplace/produtos/curso/L9628302E?ref=P105806761U']) assert.equal(linkAfiliado(certo), 'https://go.hotmart.com/P105806761U?dp=1');
+  for (const errado of ['', 'P105806761U', 'http://go.hotmart.com/P105806761U', 'https://hotmart.com/pt-br/marketplace/produtos/curso/L9628302E', 'https://go.hotmart.com.evil.test/P105806761U', 'https://go.hotmart.com/P105806761U/outro', 'javascript:alert(1)']) assert.equal(linkAfiliado(errado), null, errado);
+});
+test('inclusão recusa link do produtor, produto repetido, parado ou sem texto pronto', () => {
+  const link = 'https://go.hotmart.com/P105806761U?dp=1', pagina = { situacao: 'à venda', referencia: 'L9628302E', nome: 'Curso', produtor: 'Produtor' };
+  const motivo = extra => montar({ link, pagina, candidatos, ...extra }).recusado;
+  assert.match(motivo({ link: null }), /não é um link de afiliado/); assert.match(motivo({ link: 'https://go.hotmart.com/L9628302E?dp=1' }), /não rende comissão/);
+  assert.match(motivo({ pagina: { ...pagina, situacao: 'venda desligada' } }), /venda desligada/); assert.match(motivo({ noPainel: new Map([['L9628302E', 'Já existe']]) }), /já está no painel/);
+  assert.match(motivo({ pagina: { ...pagina, referencia: 'Z1Z' } }), /falta o texto/);
+  const { produto } = montar({ link, pagina, candidatos });
+  assert.equal(produto.href, link); assert.equal(produto.imagem.src, 'img/HOTMART/curso-completo-pmmg-instituto-oliver.webp'); assert.equal(nomeDeArquivo('Ação & Reação: 2ª'), 'acao-reacao-2');
+});
+
+/* Vale para o que está à espera de link e para o que já entrou. */
+function conferirTexto(p, nome) {
+  assert.ok(CATEGORIAS.includes(p.categoria), nome); assert.ok(p.titulo.length <= 70, nome + ': título longo'); assert.ok(p.descricao, nome);
+  assert.ok(p.ficha.motivo && p.ficha.cuidado, nome); assert.ok(p.ficha.fatos.length >= 3 && p.ficha.fatos.length <= 5 && p.ficha.fatos.every(f => f.length <= 75), nome);
+  assert.ok(!/garant(e|imos|ia de) aprova|100%|melhor curso/i.test(JSON.stringify(p)), nome + ': promessa'); assert.match(p.ate || '2027-01-01', /^20\d\d-\d\d-\d\d$/);
+}
+test('cada candidato tem texto completo e aparece como principal na página da instituição dele', () => {
+  const destino = { L9628302E: 'pmmg', H104234291A: 'pcmg', B72544234K: 'pmesp', L39257253W: 'pmerj', N52138468G: 'pmpr', I106704164G: 'pppe', L72102401J: 'pcsp', V53100178C: '' };
+  assert.deepEqual(Object.keys(candidatos).sort(), Object.keys(destino).sort());
+  const incluidos = Object.entries(candidatos).map(([referencia, c], i) => montar({ link: `https://go.hotmart.com/T${100000 + i}A?dp=1`, pagina: { situacao: 'à venda', referencia }, candidatos }).produto);
+  const { links, R } = comDados({ incluidos }), item = (titulo, href, extra) => ({ titulo, href, imagem: { src: 'img/a.webp' }, ...extra });
+  const completo = links.completar({ cursosGerais: [item('PC MG (Polícia Civil de Minas Gerais) - Investigador', 'https://go.hotmart.com/K105806643Y'), item('PM RJ (Polícia Militar do Rio de Janeiro) - Soldado', 'https://go.hotmart.com/A105806523R'), item('Hiper-Estudo', 'https://go.hotmart.com/Q108086691J', { destaque: true })], cursosPcsp: [item('PCSP - Curso de Informática', 'https://go.hotmart.com/K105562579S')], produtosFisicos: [item('Barra fixa para porta', 'https://s.shopee.com.br/9fHIyi0uae')] });
+  for (const p of incluidos) {
+    conferirTexto(p, p.referencia);
+    const inst = destino[p.referencia]; assert.deepEqual([...R.classificar(p).instituicoes], inst ? [inst] : [], p.titulo);
+    if (inst) assert.equal(R.selecionar(completo, { inst, permitido: links.permitido })[0].titulo, p.titulo);
+    else assert.deepEqual(titulos(R.selecionar(completo, { tema: 'taf', limite: 2, permitido: links.permitido })), ['Barra fixa para porta', p.titulo]);
+  }
+});
+test('produtos já incluídos no site têm texto, foto no repositório e link de afiliado', () => {
+  const { incluidos } = lerDados();
+  assert.equal(new Set(incluidos.map(p => p.referencia)).size, incluidos.length);
+  for (const p of incluidos) {
+    conferirTexto(p, p.titulo); assert.ok(fs.existsSync(p.imagem.src), p.imagem.src);
+    assert.match(p.href, /^https:\/\/(go\.hotmart\.com\/[A-Z]\d+[A-Z]\?dp=1|s\.shopee\.com\.br\/[A-Za-z0-9]+|shope\.ee\/[A-Za-z0-9]+)$/); assert.ok(!p.href.includes(p.referencia), 'link do produtor não rende comissão');
+  }
+});
+
+test('Shopee: pedido assinado, erro sem vazar segredo e comissão fora do registro público', async () => {
+  const pedidos = [], no = { itemId: 22, shopId: 11, productName: 'Mochila', imageUrl: 'https://down-br.img.susercontent.com/a.webp', sales: 900, ratingStar: '4.8', priceMin: '99.90', priceMax: '99.90', commissionRate: '0.08', commission: '7.99', shopName: 'Loja' };
+  const cliente = dados => criarCliente({ appId: '123', segredo: 'segredo-privado', buscar: async (url, opcoes) => { pedidos.push({ url, opcoes }); return Response.json(dados); } });
+  const [oferta] = await cliente({ data: { productOfferV2: { nodes: [no] } } }).procurar('mochila "50 L"');
+  assert.match(pedidos[0].opcoes.headers.Authorization, /^SHA256 Credential=123, Timestamp=\d+, Signature=[0-9a-f]{64}$/); assert.ok(JSON.parse(pedidos[0].opcoes.body).query.includes('keyword:"mochila \\"50 L\\""'));
+  assert.ok(!/7[.,]99|8 ?%|0[.,]08|comiss/i.test(linhaOferta(oferta))); assert.equal(oferta.comissao, 7.99);
+  assert.equal((await cliente({ data: { productOfferV2: { nodes: [no] } } }).item(['11', '22'])).titulo, 'Mochila'); assert.equal(await cliente({ data: { productOfferV2: { nodes: [] } } }).item(['11', '22']), null);
+  assert.equal(await cliente({ data: { generateShortLink: { shortLink: 'https://s.shopee.com.br/AbC1' } } }).link('https://shopee.com.br/product/11/22'), 'https://s.shopee.com.br/AbC1');
+  await assert.rejects(cliente({ data: { generateShortLink: { shortLink: 'https://evil.test/x' } } }).link('https://shopee.com.br/product/11/22'), /inesperado/);
+  await assert.rejects(cliente({ errors: [{ message: 'segredo-privado', extensions: { code: 10020 } }] }).procurar('x'), erro => /10020/.test(erro.message) && !erro.message.includes('segredo'));
+  assert.deepEqual(melhores([oferta, { ...oferta, vendas: 5 }, { ...oferta, avaliacao: 4 }, { ...oferta, vendas: 5000 }]).map(o => o.vendas), [5000, 900]);
+});
+test('rotina diária só publica da main, depois dos testes, e sem escrever os segredos', () => {
+  const rotina = fs.readFileSync('.github/workflows/conferir-produtos.yml', 'utf8');
+  assert.match(rotina, /if: github\.ref == 'refs\/heads\/main'/); assert.match(rotina, /steps\.testes\.outcome == 'success'/);
+  assert.equal((rotina.match(/secrets\./g) || []).length, 2); assert.ok(!/echo[^\n]*SHOPEE|pull_request/.test(rotina));
+});

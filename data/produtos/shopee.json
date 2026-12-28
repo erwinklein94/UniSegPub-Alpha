@@ -1,0 +1,5 @@
+{
+  "sobre": "Pedidos para scripts/shopee-produtos.mjs, que roda no GitHub quando este arquivo muda na main. 'procurar': buscas a fazer. 'incluir': itens escolhidos, com o endereço https://shopee.com.br/product/LOJA/ITEM, titulo, descricao, categoria e ficha. Passo a passo em docs/REVISAO-PRODUTOS.md.",
+  "procurar": ["mochila tática 50 litros", "cinto tático militar nylon", "apostila polícia penal", "luva para barra fixa", "corda de pular treino"],
+  "incluir": []
+}

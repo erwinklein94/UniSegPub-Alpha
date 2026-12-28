@@ -59,6 +59,9 @@ concluiu que essa pendência seja a causa da falta de acesso à API.
 Quando o portal exibir as credenciais, guardar o AppID como `SHOPEE_APP_ID`
 e o Secret como `SHOPEE_APP_SECRET` nos Secrets do Supabase do projeto
 `luggjibketdxztvsgzgo`, nunca no HTML, JavaScript público, Git ou mensagens.
+Isso liga a busca do admin. Para a conferência diária e a inclusão de itens pela
+revisão, guardar os mesmos dois nomes também nos segredos do repositório no GitHub
+(`docs/REVISAO-PRODUTOS.md`).
 A função de servidor já está publicada. Não há necessidade de nova migração.
 No admin, usar “Verificar conexão”; confirmar uma busca real, ordenar e
 paginar, gerar um link e revisar o destino. Só então salvar os anúncios

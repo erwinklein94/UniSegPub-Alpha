@@ -47,7 +47,8 @@ async function carregar() {
   try {
     const [dados, privados, contagem] = await Promise.all([api('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo,updated_at'), api('produtos_comissoes?select=*&limit=5000'), carregarCliques()]);
     if (!dados[0]) throw Error('Catálogo não encontrado.');
-    catalogo = dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados; cliques = contagem;
+    // Entram também os produtos que a revisão pôs no site sem passar pelo painel.
+    catalogo = window.UNISEGPUB_LINKS_PRODUTOS?.completar(dados[0].conteudo) || dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados; cliques = contagem;
     renderizar(); mensagem(''); $('#novo-produto').disabled = false;
     $('#produtos-ultima').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   } catch (e) { mensagem(e.message, true); }
@@ -91,7 +92,7 @@ function renderizarLista(todos = todosOsItens()) {
 
 function linha(item) {
   const { produto: p, comissao: c } = item, li = document.createElement('li');
-  const nome = criar('div', '', 'produto-nome'), complemento = criar('small', categorias[item.categoria] + (p.destaque ? ' · com prioridade' : '') + ' · ');
+  const nome = criar('div', '', 'produto-nome'), complemento = criar('small', categorias[item.categoria] + (p.destaque ? ' · com prioridade' : '') + (p.incluido ? ' · incluído pela revisão' : '') + ' · ');
   if (linkSeguro(p.href)) {
     const host = new URL(p.href).hostname, a = criar('a', ({ 'go.hotmart.com': 'Hotmart', 's.shopee.com.br': 'Shopee', 'shope.ee': 'Shopee' }[host] || host) + ' ↗');
     a.href = p.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', 'Abrir a loja: ' + p.titulo); complemento.append(a);
@@ -141,7 +142,7 @@ function renderizarSimulacao() {
 function editar(item = null) {
   selecionado = item; $('#form-produto').reset(); $('#categoria-produto').disabled = !!item;
   const p = item?.produto || {}, c = item?.comissao || {};
-  $('#editor-titulo').textContent = item ? 'Editar produto' : 'Novo produto';
+  $('#editor-titulo').textContent = item ? 'Editar produto' : 'Novo produto'; $('#aviso-incluido').hidden = !p.incluido;
   for (const [id, valor] of Object.entries({ 'categoria-produto': item?.categoria || 'cursosGerais', 'titulo-produto': p.titulo || '', 'descricao-produto': p.descricao || '', 'href-produto': p.href || '', 'imagem-produto': p.imagem?.src || '', 'preco-produto': c.preco ?? '', 'comissao-produto': c.comissao ?? '', 'percentual-produto': c.percentual ?? '', 'tipo-comissao': c.tipo || 'maxima', 'data-comissao': c.conferido_em || '', 'fonte-comissao': c.fonte || '', 'notas-comissao': c.observacoes || '' })) $('#' + id).value = valor;
   $('#ativo-produto').checked = p.ativo !== false; $('#destaque-produto').checked = !!p.destaque;
   $('#erro-editor').textContent = ''; $('#editor-produto').hidden = false;
@@ -178,7 +179,7 @@ $('#form-produto').addEventListener('submit', async e => {
   const c = {}; for (const [campo, id] of Object.entries({ preco: 'preco-produto', comissao: 'comissao-produto', percentual: 'percentual-produto', tipo: 'tipo-comissao', conferido_em: 'data-comissao', fonte: 'fonte-comissao', observacoes: 'notas-comissao' })) c[campo] = $('#' + id).value || null;
   $('#salvar-produto').disabled = true; $('#erro-editor').textContent = '';
   try {
-    await api('rpc/admin_salvar_produto', { method: 'POST', body: JSON.stringify({ p_categoria: $('#categoria-produto').value, p_href_original: selecionado?.produto.href || '', p_produto: p, p_comissao: c, p_versao: versao }) });
+    await api('rpc/admin_salvar_produto', { method: 'POST', body: JSON.stringify({ p_categoria: $('#categoria-produto').value, p_href_original: selecionado && !selecionado.produto.incluido ? selecionado.produto.href : '', p_produto: p, p_comissao: c, p_versao: versao }) });
     await carregar(); fecharEditor();
     if (!$('#estado-produtos').classList.contains('erro')) mensagem('Produto salvo. O site mostra a mudança quando a página for aberta de novo.');
   } catch (e) { $('#erro-editor').textContent = e.message; } finally { $('#salvar-produto').disabled = false; }

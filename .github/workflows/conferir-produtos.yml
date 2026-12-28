@@ -1,0 +1,61 @@
+name: Conferir produtos da loja
+
+# Todo dia: tira do site o curso que parou de vender na Hotmart, devolve o que voltou e atualiza as notas.
+# Roteiro em docs/REVISAO-PRODUTOS.md.
+on:
+  schedule:
+    - cron: '23 9 * * *' # 6h23 de Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/produtos/shopee.json', '.github/workflows/conferir-produtos.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: conferir-produtos
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Hotmart
+        run: node scripts/conferir-produtos.mjs --gravar
+      - name: Shopee
+        if: ${{ !cancelled() }}
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+        run: |
+          [ -z "$SHOPEE_APP_ID" ] || python3 -m pip install --quiet pillow
+          node scripts/shopee-produtos.mjs --gravar
+      - name: Testar antes de publicar
+        id: testes
+        if: ${{ !cancelled() }}
+        run: npm run test:produtos
+      - name: Publicar o que mudou
+        if: ${{ !cancelled() && steps.testes.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add js/services/produtos-disponibilidade.js img/SHOPEE
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "Produtos da loja conferidos"; echo; cat "$RUNNER_TEMP/resumo.txt" 2>/dev/null || true; } | git commit -F -
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Commit feito por robô não publica o site sozinho: pede a publicação.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

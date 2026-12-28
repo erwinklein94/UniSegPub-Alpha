@@ -135,7 +135,7 @@
   /* Assuntos das páginas sem instituição e da parte "já está na carreira". Cada padrão rende um item. */
   const BOTA = /^(?!.*motociclista).*(?:coturno|\bbota\b)/;
   const TEMAS = {
-    taf: [/barra fixa|paralelas/, /cronometro/, /corrida/, /cantil/, /smartwatch/],
+    taf: [/barra fixa|paralelas/, /\btaf\b/, /cronometro/, /corrida/, /cantil/, /smartwatch/],
     calcado: [BOTA, /meia militar/, /palmilha/],
     enxoval: [BOTA, /meia militar/, /cinto.*fivela/, /organizador/, /mochila/, /lanterna/],
     militar: [BOTA, /meia militar/, /palmilha/, /lanterna/],
@@ -150,7 +150,11 @@
   }
   /* Código do link, igual ao que a Hotmart e a Shopee mostram no fim do endereço. */
   const codigo = href => String(href || '').split(/[?#]/)[0].split('/').filter(Boolean).pop()?.toLowerCase() || '';
-  const ficha = produto => FICHAS[codigo(produto?.href)] || null;
+  /* Produto incluído pela revisão traz a própria ficha; a nota mais recente vem da conferência diária. */
+  function ficha(produto) {
+    const id = codigo(produto?.href), links = root.UNISEGPUB_LINKS_PRODUTOS, dados = FICHAS[id] || links?.ficha?.(id), nota = links?.nota?.(id);
+    return dados ? (nota ? { ...dados, nota } : dados) : null;
+  }
   function uf(inst) {
     const valor = String(inst || '').toLowerCase().trim();
     if (FEDERAIS.has(valor)) return 'br';
@@ -158,9 +162,12 @@
     return UFS.has(valor.slice(-2)) ? valor.slice(-2) : '';
   }
   const classificados = new Map();
+  /* O painel marca todo produto novo só com {geral: true}. Essa marca não vence a sigla escrita no nome:
+     "Curso PMMG" é da PMMG. Filtro com instituição, estado ou escopo continua valendo como está. */
+  const soGeral = filtro => filtro.geral === true && Object.keys(filtro).length === 1;
   function classificar(produto) {
     const filtro = produto?.filtro || produto?.filter;
-    if (filtro) {
+    if (filtro && !soGeral(filtro)) {
       const instituicoes = lista(filtro.instituicoes || filtro.insts || filtro.inst), ufs = lista(filtro.ufs || filtro.uf);
       const geral = filtro.geral === true || filtro.escopo === 'geral' || filtro.scope === 'general';
       return { geral: geral || (!instituicoes.length && !ufs.length), instituicoes, ufs };
@@ -192,7 +199,7 @@
     const cta = produto.cta && !/^(ver na loja|conhecer o produto)/i.test(produto.cta) ? produto.cta
       : nomeLoja === 'Shopee' ? 'Ver preço na Shopee' : grupo === 'curso' ? 'Ver aulas e preço'
       : nomeLoja === 'Hotmart' || ['livro', 'apostila'].includes(grupo) ? 'Ver conteúdo e preço' : 'Ver preço na loja';
-    const nota = f?.nota && f.nota[1] >= 5 ? [`Nota ${f.nota[0].toLocaleString('pt-BR', { minimumFractionDigits: 1 })} em ${f.nota[1]} avaliações na Hotmart`] : [];
+    const nota = f?.nota && f.nota[1] >= 5 ? [`Nota ${f.nota[0].toLocaleString('pt-BR', { minimumFractionDigits: 1 })} em ${f.nota[1].toLocaleString('pt-BR')} avaliações na Hotmart`] : [];
     return { tipo: grupo, rotulo: ROTULOS[grupo], loja: nomeLoja, titulo: NOMES[produto.titulo] || produto.titulo || 'Produto', cta,
       chamada: f?.chamada || '', motivo: f?.motivo || '', fatos: f ? [...f.fatos.slice(0, 1), ...nota, ...f.fatos.slice(1)] : [], cuidado: f?.cuidado || '', alerta: f?.baixa ? f.cuidado : '' };
   }

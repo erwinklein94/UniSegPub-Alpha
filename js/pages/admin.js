@@ -145,7 +145,10 @@ async function atualizar() {
 /* Sem o catálogo o painel continua: os produtos aparecem pelo código. */
 async function carregarNomes(buscar) {
   if (nomes.size) return;
-  try { nomes = identificarProdutos((await (await buscar('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo')).json())[0]?.conteudo); } catch { /* Nome é complemento. */ }
+  try {
+    const catalogo = (await (await buscar('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo')).json())[0]?.conteudo;
+    nomes = identificarProdutos(window.UNISEGPUB_LINKS_PRODUTOS?.completar(catalogo) || catalogo);
+  } catch { /* Nome é complemento. */ }
 }
 
 async function mostrarConcursos() {

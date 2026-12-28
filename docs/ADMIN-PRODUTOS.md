@@ -11,7 +11,11 @@ mesma sessão do administrador. Visão geral do painel: `docs/PAINEL-ADMIN.md`.
   30 dias” e “Sem comissão anotada”. Ordem por cliques, ganho ou nome.
 - Permite cadastrar, editar e pausar anúncios sem apagar o cadastro. Edita
   nome, descrição, imagem, Hotlink e prioridade. Categorias e filtros
-  institucionais existentes são preservados; novos anúncios têm escopo geral.
+  institucionais existentes são preservados. Anúncio novo vai para a página da
+  sigla escrita no nome; sem sigla, serve para todas.
+- Mostra também os produtos que a revisão pôs no site sem passar pelo painel
+  (`docs/REVISAO-PRODUTOS.md`), com a marca “incluído pela revisão”. Ao salvar um
+  deles aqui, passa a valer o que está no painel, inclusive a pausa.
 - Comissão, preço de referência, percentual, natureza do valor, fonte, data
   de conferência e observações ficam em `produtos_comissoes`, com RLS restrita
   aos usuários de `hotmart_admins`. Não são incorporados ao catálogo público.
@@ -64,8 +68,8 @@ Nos guias, o SRC da Hotmart usa a sigla: `usp|pmerj|art1|produto`.
 Hotlinks preservam o código do afiliado e recebem SRC por página/posição.
 
 Anúncios com `ativo: false` não aparecem na vitrine, nos espaços novos ou
-nas laterais legadas. Links previamente confirmados como inválidos continuam
-bloqueados. Alterações chegam quando o visitante abre/recarrega uma página:
+nas laterais legadas. Links que pararam de vender ficam bloqueados, e uma rotina
+diária tira e devolve os da Hotmart (`docs/REVISAO-PRODUTOS.md`). Alterações chegam quando o visitante abre/recarrega uma página:
 o cache acelera a primeira renderização e é revalidado no servidor em seguida.
 O JSON local de livros é apenas fallback quando a categoria não existe no banco.
 

@@ -1,0 +1,94 @@
+# Revisão dos produtos
+
+O que é automático, como pôr um produto no site sem passar pelo painel e o que
+conferir a cada duas semanas, junto com a revisão dos concursos.
+
+## O que roda sozinho
+
+`.github/workflows/conferir-produtos.yml` abre todo dia, às 6h23 de Brasília, a
+página de cada curso da Hotmart:
+
+- parou de vender ou a página sumiu: o curso sai do site no mesmo dia. Antes de
+  tirar, a rotina pergunta de novo;
+- voltou a vender: volta ao site. Se estiver pausado no painel, continua pausado;
+- nota nova na Hotmart: o cartão passa a mostrar (só com cinco avaliações ou mais);
+- resposta duvidosa: nada muda.
+
+Se mais de cinco cursos caírem no mesmo dia, ou se metade não responder, a rotina
+não mexe em nada e termina com erro, porque o mais provável é um defeito da
+consulta. Confira alguns à mão. Se for verdade, rode
+`node scripts/conferir-produtos.mjs --gravar --forcar` e publique.
+
+Os dados ficam em `js/services/produtos-disponibilidade.js`, entre as marcas
+`<dados>`: `fora` (parados), `notas` e `incluidos`. Só os programas escrevem ali.
+
+Na nuvem do Claude, use `export NODE_USE_ENV_PROXY=1` antes dos comandos abaixo.
+
+## Pôr um curso da Hotmart no site
+
+É preciso o link de afiliado de quem é dono do site. Sem ele, a venda não rende
+comissão, então o curso não entra.
+
+1. O texto do anúncio precisa estar em `data/produtos/candidatos.json`, na chave
+   do código do produto (o fim do endereço da página de venda). Escreva só o que a
+   página de venda informa, inclusive o que falta. A sigla no `titulo` decide em
+   qual página o curso aparece. Curso feito para uma prova recebe `ate`, a data
+   dela: depois disso ele sai sozinho.
+2. `node scripts/incluir-produtos.mjs LINK [LINK...]`. O programa descobre qual
+   curso é cada link, confere se está à venda, baixa a foto e diz em quais páginas
+   o curso vai aparecer. Ele recusa o link do próprio produtor, que não renderia
+   comissão.
+3. `npm test` e publicação, como em `REVISAO-CONCURSOS.md`.
+
+Para tirar: `node scripts/incluir-produtos.mjs --retirar CODIGO`.
+
+O painel vence. Se o mesmo link for salvo em Produtos, vale o que está lá,
+inclusive a pausa. No painel, esses itens aparecem como "incluído pela revisão".
+
+## A cada duas semanas
+
+1. `node scripts/conferir-produtos.mjs` mostra a situação de todos.
+2. `gh run list -R erwinklein94/UniSegPub-Alpha --workflow conferir-produtos.yml -L 14`
+   mostra se a rotina diária está rodando. Falhou? `gh run view ID --log-failed`.
+3. Para cada página de concurso e para os editais que saíram desde a última vez,
+   procure algo melhor do que o que está no ar:
+
+   ```sh
+   node scripts/procurar-cursos.mjs pmmg pm-mg -- pcmg simulado
+   ```
+
+   As palavras antes de `--` são procuradas no endereço do produto; as de depois
+   são evitadas. A ordem leva em conta nota, número de avaliações e alunos.
+4. Abra a página de venda do que parecer melhor e compare os módulos com as
+   matérias do edital. Atualize `candidatos.json`, inclusive `conferido_em`.
+5. Confira se o que as fichas dizem continua na página de venda: aulas, prazo de
+   acesso, promessa de atualização. As fichas dos cursos do painel ficam em
+   `js/services/produtos-relevancia.js`.
+6. No relatório, peça o link de afiliado só do que valer a troca, com o nome exato
+   do curso e o motivo em uma linha.
+
+### O que não entra
+
+- Curso com nota abaixo de 4 ou que promete aprovação sem mostrar o conteúdo.
+- Curso que ensina a responder testes psicológicos usados na seleção.
+- Produto sem relação com concurso, treino ou serviço policial.
+- Número de comissão, venda ou acesso: o repositório é público.
+
+## Shopee
+
+Depende da API oficial de afiliados. Com o AppID e a senha guardados no GitHub
+(Settings → Secrets and variables → Actions) como `SHOPEE_APP_ID` e
+`SHOPEE_APP_SECRET`, a mesma rotina diária confere os itens do site. Sem os dois,
+ela só avisa.
+
+Os pedidos ficam em `data/produtos/shopee.json`:
+
+- `procurar`: buscas a fazer. O resultado, sem comissão, sai no registro da
+  execução: `gh run view ID --log`.
+- `incluir`: itens escolhidos, com `produto`
+  (`https://shopee.com.br/product/LOJA/ITEM`), `titulo`, `descricao`, `categoria`
+  e `ficha`. A rotina gera o link de afiliado, baixa a foto e publica.
+
+Mudar esse arquivo na `main` já dispara a rotina. Item que não aparece na API só é
+avisado: ele pode apenas ter saído do programa de afiliados. Para tirar do site,
+acrescente o link em `fora`.

@@ -14,7 +14,7 @@
     "test:adsense": "node --test scripts/test-adsense-consent.mjs scripts/test-analytics.mjs",
     "test:remuneracao": "node --test scripts/test-remuneracao-revisao.mjs",
     "test:admin": "node --test scripts/test-admin-*.mjs scripts/test-analytics.mjs scripts/test-google-analytics.mjs scripts/test-shopee-integration.mjs",
-    "test:produtos": "node --test scripts/test-produtos-disponibilidade.mjs",
+    "test:produtos": "node --test scripts/test-produtos-*.mjs scripts/test-guias-vendas.mjs",
     "build:home": "node scripts/build-home.mjs",
     "test:home": "node --test scripts/test-inicio.mjs && node scripts/build-home.mjs --check",
     "import:supabase": "node scripts/import-json-to-supabase.mjs",

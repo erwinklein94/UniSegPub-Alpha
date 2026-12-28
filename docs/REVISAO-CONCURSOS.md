@@ -112,7 +112,11 @@ for f in index.html concursos.html data/concursos/destaques.json; do
 done
 ```
 
-## 6. Relatório
+## 6. Produtos
+
+Na mesma visita, faça a parte "A cada duas semanas" de `docs/REVISAO-PRODUTOS.md`.
+
+## 7. Relatório
 
 Em português simples e curto: o que mudou no site, o que não deu para confirmar em
 fonte oficial, concursos novos que valem uma página e o que depende da pessoa dona

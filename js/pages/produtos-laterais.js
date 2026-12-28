@@ -45,24 +45,6 @@
     'pa', 'pb', 'pe', 'pi', 'pr', 'rj', 'rn', 'ro', 'rr', 'rs', 'sc', 'se', 'sp', 'to'
   ]);
 
-  const REGRAS_CLASSIFICACAO_PRODUTOS = [
-    { instituicoes: ['pf'], ufs: ['br'], termos: ['policia federal', 'delegado de policia federal', 'agente pf', 'escrivao pf', 'papiloscopista pf', 'concurso da pf', ' pf '] },
-    { instituicoes: ['prf'], ufs: ['br'], termos: ['policia rodoviaria federal', 'policial rodoviario federal', 'concurso da prf', ' prf '] },
-    { instituicoes: ['pmesp'], ufs: ['sp'], termos: ['pmesp', 'pm sp', 'policia militar sp', 'policia militar de sao paulo', 'policia militar do estado de sao paulo', 'padrao policia militar sp', 'soldado 2 classe'] },
-    { instituicoes: ['bmsp'], ufs: ['sp'], termos: ['bmsp', 'cbmsp', 'bombeiros sp', 'corpo de bombeiros da pmesp', 'corpo de bombeiros militar de sao paulo'] },
-    { instituicoes: ['pcsp'], ufs: ['sp'], termos: ['pcsp', 'pc sp', 'policia civil de sao paulo', 'policia civil do estado de sao paulo'] },
-    { instituicoes: ['ppsp'], ufs: ['sp'], termos: ['ppsp', 'policia penal de sao paulo', 'policia penal do estado de sao paulo'] },
-    { instituicoes: ['pmto'], ufs: ['to'], termos: ['pmto', 'pm to', 'policia militar de tocantins', 'policia militar do tocantins'] },
-    { instituicoes: ['pmerj'], ufs: ['rj'], termos: ['pmerj', 'pm rj', 'pmrj', 'policia militar do rio de janeiro', 'policia militar do estado do rio de janeiro'] },
-    { instituicoes: ['bmrj'], ufs: ['rj'], termos: ['cbmerj', 'cbm rj', 'bombeiro rj', 'bombeiros rj', 'corpo de bombeiros militar do rio de janeiro', 'corpo de bombeiros militar do estado do rio de janeiro'] },
-    { instituicoes: ['pcerj'], ufs: ['rj'], termos: ['pcerj', 'pc rj', 'pcrj', 'policia civil do rio de janeiro', 'policia civil do estado do rio de janeiro'] },
-    { instituicoes: ['pprj'], ufs: ['rj'], termos: ['pprj', 'policia penal do rio de janeiro', 'policia penal do estado do rio de janeiro'] },
-    { instituicoes: ['pcal'], ufs: ['al'], termos: ['pcal', 'pc al', 'policia civil de alagoas'] },
-    { instituicoes: ['pcmg'], ufs: ['mg'], termos: ['pcmg', 'pc mg', 'policia civil de minas gerais'] },
-    { instituicoes: ['ppdf'], ufs: ['df'], termos: ['ppdf', 'policia penal do distrito federal', 'policia penal df'] },
-    { instituicoes: ['pcdf'], ufs: ['df'], termos: ['pcdf', 'pc df', 'policia civil do distrito federal'] }
-  ];
-
   const PRODUTOS_FALLBACK = [
     {
       titulo: 'Mochila Coban Tática Militar 24 L',
@@ -104,83 +86,9 @@
     return `${normalizado.slice(0, limite - 1).trim()}…`;
   }
 
-  function getTextoProduto(produto) {
-    const partes = [
-      produto && produto.__grupoProduto,
-      produto && produto.titulo,
-      produto && produto.descricao,
-      Array.isArray(produto && produto.meta) ? produto.meta.join(' ') : '',
-      Array.isArray(produto && produto.badges) ? produto.badges.join(' ') : '',
-      produto && produto.imagem && produto.imagem.alt,
-      produto && produto.ariaLabel
-    ];
-    return ` ${normalizarTexto(partes.filter(Boolean).join(' '))} `;
-  }
-
-  function termoExiste(texto, termo) {
-    const termoNormalizado = normalizarTexto(termo);
-    if (!termoNormalizado) return false;
-    if (/^[a-z]{2,6}$/.test(termoNormalizado.trim())) {
-      return new RegExp(`(^|\\s)${termoNormalizado.trim()}(\\s|$)`).test(texto);
-    }
-    return texto.includes(termoNormalizado);
-  }
-
-  function normalizarListaFiltro(valor) {
-    if (!valor) return [];
-    if (Array.isArray(valor)) return valor.map(item => normalizarInst(item)).filter(Boolean);
-    return String(valor).split(',').map(item => normalizarInst(item)).filter(Boolean);
-  }
-
-  function normalizarFiltroProdutoExplicito(produto) {
-    const filtro = produto && (produto.filtro || produto.filter);
-    if (!filtro) return null;
-
-    const instituicoes = normalizarListaFiltro(filtro.instituicoes || filtro.insts || filtro.inst);
-    const ufs = normalizarListaFiltro(filtro.ufs || filtro.uf);
-    const geral = filtro.geral === true || filtro.escopo === 'geral' || filtro.scope === 'general';
-
-    return {
-      geral: geral || (!instituicoes.length && !ufs.length),
-      instituicoes,
-      ufs
-    };
-  }
-
-  function instDoGrupoProduto(grupo) {
-    const normalizado = normalizarInst(grupo);
-    const matchCursos = normalizado.match(/^cursos([a-z0-9]+)$/);
-    if (!matchCursos) return '';
-    const possivelInst = matchCursos[1];
-    return possivelInst && possivelInst !== 'gerais' ? possivelInst : '';
-  }
-
+  /* Mesma regra das demais ofertas: a sigla escrita no nome diz de qual instituição é o produto. */
   function classificarProduto(produto) {
-    const filtroExplicito = normalizarFiltroProdutoExplicito(produto);
-    if (filtroExplicito) return filtroExplicito;
-
-    const texto = getTextoProduto(produto);
-    const instituicoes = new Set();
-    const ufs = new Set();
-    const instGrupo = instDoGrupoProduto(produto && produto.__grupoProduto);
-
-    if (instGrupo) {
-      instituicoes.add(instGrupo);
-      const ufGrupo = getUfInstituicao(instGrupo);
-      if (ufGrupo) ufs.add(ufGrupo);
-    }
-
-    REGRAS_CLASSIFICACAO_PRODUTOS.forEach(regra => {
-      if (!regra.termos.some(termo => termoExiste(texto, termo))) return;
-      (regra.instituicoes || []).forEach(inst => instituicoes.add(normalizarInst(inst)));
-      (regra.ufs || []).forEach(uf => ufs.add(normalizarInst(uf)));
-    });
-
-    return {
-      geral: instituicoes.size === 0 && ufs.size === 0,
-      instituicoes: Array.from(instituicoes),
-      ufs: Array.from(ufs)
-    };
+    return window.UNISEGPUB_RELEVANCIA.classificar(produto);
   }
 
   function getUfInstituicao(inst) {
@@ -223,12 +131,7 @@
 
   function coletarProdutos() {
     const base = window.UNISEGPUB_PRODUTOS || {};
-    const produtos = Object.keys(base)
-      .map(chave => Array.isArray(base[chave])
-        ? base[chave].map((produto, index) => Object.assign({ __grupoProduto: chave, __ordemProduto: index }, produto))
-        : [])
-      .flat()
-      .filter(produtoValido);
+    const produtos = Object.values(base).filter(Array.isArray).flat().filter(produtoValido);
 
     return produtos.length ? deduplicarProdutos(produtos) : Object.keys(base).length ? [] : PRODUTOS_FALLBACK;
   }
