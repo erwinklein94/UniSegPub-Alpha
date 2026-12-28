@@ -6,6 +6,7 @@
 .usp-acoes .usp-section { padding: 64px 0; }
 .usp-acoes .acao-fundo { background: var(--usp-soft); }
 .usp-acoes .ad-slot { margin: 26px 0 0; background: var(--usp-bg); }
+.usp-acoes .ad-slot :is(small, .ad-label) { color: var(--usp-muted); }
 
 /* Abertura e escolha da corporação */
 .usp-acoes .acao-hero { padding: 50px 0 34px; background: linear-gradient(120deg, var(--usp-bg) 55%, var(--usp-soft)); }
@@ -138,28 +139,34 @@
 .acao-avisos li { padding-top: 16px; border-top: 1px solid #ffffff33; color: #ccd7e4; font-size: 15.5px; line-height: 1.7; }
 
 html[data-theme="dark"] .usp-acoes { --acao-ouro: #f1d36b; }
-html[data-theme="dark"] .acao-filtro button[aria-pressed="true"] { color: #06101f; border-color: var(--usp-gold); background: var(--usp-gold); }
+/* O tema escuro do site pinta todo <button> com !important; estes dois precisam continuar dourados. */
+html[data-theme="dark"] :is(#acoes-escolha .usp-btn--gold, #acoes-filtro button[aria-pressed="true"]) { color: #06101f !important; border-color: var(--usp-gold) !important; background: var(--usp-gold) !important; }
 html[data-theme="dark"] .acao-etiqueta { color: #bed3f4; background: #213c61; }
 html[data-theme="dark"] .acao-etiqueta--decidido { color: #a5ebc3; background: #173a2e; }
 html[data-theme="dark"] :is(.acao-etiqueta--parte, .acao-etiqueta--provisorio) { color: #eacf8c; background: #40351d; }
 html[data-theme="dark"] .acao-etiqueta--pendente { color: #f6bda5; background: #412e27; }
 html[data-theme="dark"] .acao-etiqueta--local { color: #d3dbe7; background: #2a394d; }
 
+/* Abaixo de 1280 px o menu do site usa duas linhas; abaixo de 760 px ele deixa de acompanhar a rolagem. */
+@media (max-width: 1279px) { .usp-desktop-acoes { scroll-padding-top: 225px; } }
+@media (max-width: 1180px) { .usp-acoes .acao-numeros { width: calc(100% - 48px); } }
 @media (max-width: 1050px) {
   .usp-acoes .usp-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: 32px; }
   .acao-gerais, .acao-serie, .acao-estados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .acao-avisos ul { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 760px) {
+  .usp-desktop-acoes { scroll-padding-top: 20px; }
   .usp-acoes .usp-section { padding: 46px 0; }
   .usp-acoes .acao-hero { padding: 32px 0 24px; }
   .usp-acoes .usp-hero__grid, .acao-novidades, .acao-legenda dl, .acao-grade, .acao-passos { grid-template-columns: minmax(0, 1fr); }
-  .usp-acoes .acao-numeros { width: calc(100% - 48px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .usp-acoes .acao-numeros { width: calc(100% - 32px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .usp-acoes .acao-numeros .usp-stat:nth-child(3) { border-left: 0; }
   .usp-acoes .acao-numeros .usp-stat:nth-child(n + 3) { border-top: 1px solid var(--usp-line); }
   .acao-cabeca { display: block; }
   .acao-cabeca > p { max-width: 600px; margin-top: 12px; }
   .acao-minha__topo { flex-wrap: wrap; gap: 16px; }
+  .acao-minha__topo .usp-btn { flex: 1 0 100%; }
   .acao-minha__topo img { width: 66px; height: 76px; }
   .acao-assunto > summary { grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 18px 56px 19px 18px; }
   .acao-assunto > summary :is(.acao-etiqueta, h4) { grid-area: auto; }
@@ -167,7 +174,6 @@ html[data-theme="dark"] .acao-etiqueta--local { color: #d3dbe7; background: #2a3
   .acao-assunto__corpo, .acao-uf__corpo { padding: 18px; }
 }
 @media (max-width: 560px) {
-  .usp-acoes .acao-numeros { width: calc(100% - 32px); }
   .usp-acoes .acao-numeros .usp-stat { padding: 16px; }
   .acao-escolha { padding: 24px 20px; }
   .acao-gerais, .acao-serie, .acao-estados { grid-template-columns: minmax(0, 1fr); }

@@ -33,7 +33,7 @@
         "prf"
       ],
       "situacao": "parte",
-      "resposta": "Quem completou os requisitos da lei antiga pode ter o valor integral. Já o reajuste igual ao de quem está na ativa depende da lei do estado.",
+      "resposta": "Quem completou os requisitos da lei antiga pode ter o valor integral. O reajuste igual ao de quem está na ativa depende da lei do estado. Para policiais da União, há um parecer federal de 2020.",
       "decisoes": [
         {
           "tipo": "tema",
@@ -86,9 +86,21 @@
           "titulo": "O que mudou com a reforma de 2019",
           "texto": "Na PF, na PRF e na Polícia Civil do DF, quem já estava na carreira precisa também de 55 anos de idade. Quem trabalhar o dobro do tempo que faltava pode sair com 53 anos (homens) ou 52 (mulheres). Para as mulheres, uma decisão provisória do STF reduz as exigências em três anos. Nos estados, a regra antiga vale até a lei local mudar.",
           "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm"
+        },
+        {
+          "id": "parecer-jl-04",
+          "tipo": "lei",
+          "norma": "Parecer JL-04/2020 da AGU",
+          "titulo": "Policiais da União que entraram até a reforma",
+          "texto": "Para a Advocacia-Geral da União (AGU), policiais civis da União, como os da PF, que entraram até 12 de novembro de 2019 têm valor integral e reajuste igual ao da ativa, quando cumprem os requisitos. Quem entrou depois recebe pela média. O presidente da República aprovou o parecer em 17 de junho de 2020.",
+          "publicos": [
+            "pf",
+            "prf"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/AGU/Pareceres/2019-2022/PRC-JL-04-2020.htm"
         }
       ],
-      "cuidado": "A Lei Complementar 51/1985, a Lei Complementar 144/2014 e a Emenda 103/2019 levam a resultados diferentes conforme a data de entrada, o tempo de contribuição e a regra de transição. As decisões citam a Polícia Civil: na PF e na PRF, confirme com o sindicato como elas são aplicadas.",
+      "cuidado": "A Lei Complementar 51/1985, a Lei Complementar 144/2014 e a Emenda 103/2019 levam a resultados diferentes conforme a data de entrada, o tempo de contribuição e a regra de transição. As decisões do STF citam a Polícia Civil, e o parecer de 2020 não cita a PRF pelo nome. Na PF e na PRF, confirme com o RH ou com o sindicato o que é aplicado hoje.",
       "conferir": [
         "Data de entrada na carreira e tempo total de contribuição",
         "Tempo em atividade policial",
@@ -176,7 +188,7 @@
           "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
         }
       ],
-      "cuidado": "Emenda 103/2019 e leis locais mudam o resultado conforme a data de entrada, o tempo de contribuição e a regra de transição.",
+      "cuidado": "A Emenda 103/2019 e as leis dos estados mudam o resultado conforme a data de entrada, o tempo de contribuição e a regra de transição.",
       "conferir": [
         "Data de entrada e nome do cargo em que você entrou",
         "Tempo de trabalho dentro do sistema prisional",
@@ -251,7 +263,7 @@
         "prf"
       ],
       "situacao": "decidido",
-      "resposta": "Quem já pode se aposentar e continua trabalhando pode pedir o abono, nas regras da lei do estado.",
+      "resposta": "Quem já pode se aposentar e continua trabalhando pode pedir o abono. A lei do estado define os critérios; para servidores federais, vale a reforma de 2019.",
       "decisoes": [
         {
           "tipo": "tema",
@@ -280,7 +292,7 @@
           "tipo": "lei",
           "norma": "Constituição, art. 40, § 19",
           "titulo": "O valor tem limite",
-          "texto": "Desde a reforma de 2019, a lei de cada estado define os critérios do abono. O valor é, no máximo, igual ao da contribuição para a previdência.",
+          "texto": "Desde a reforma de 2019, a lei de cada estado define os critérios do abono. O valor é, no máximo, igual ao da contribuição para a previdência. Para servidores federais, ele é igual à contribuição até sair uma lei própria (art. 8º da Emenda 103).",
           "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
         }
       ],
@@ -444,7 +456,7 @@
         "prf"
       ],
       "situacao": "lei",
-      "resposta": "O período voltou a contar para quem é da segurança pública. O pagamento dos atrasados depende de lei do estado.",
+      "resposta": "O período voltou a contar para quem é da segurança pública. O pagamento dos atrasados depende de lei do estado ou da União.",
       "decisoes": [
         {
           "tipo": "tema",
@@ -468,7 +480,7 @@
           "tipo": "lei",
           "norma": "Lei Complementar 226/2026",
           "titulo": "O estado pode pagar os atrasados",
-          "texto": "Desde 12 de janeiro de 2026, cada estado pode aprovar lei para pagar o que ficou para trás entre 28 de maio de 2020 e 31 de dezembro de 2021, se houver orçamento.",
+          "texto": "Desde 12 de janeiro de 2026, cada estado e a União podem aprovar lei para pagar o que ficou para trás entre 28 de maio de 2020 e 31 de dezembro de 2021, se houver orçamento.",
           "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp226.htm",
           "novidade": {
             "em": "2026-01-12",
@@ -494,7 +506,7 @@
         "prf"
       ],
       "situacao": "local",
-      "resposta": "Esses adicionais só existem onde a lei do estado prevê. E um adicional não pode ser calculado em cima de outro.",
+      "resposta": "Esses adicionais só existem onde a lei prevê. E um adicional não pode ser calculado em cima de outro.",
       "decisoes": [
         {
           "tipo": "tema",
@@ -516,7 +528,7 @@
         }
       ],
       "conferir": [
-        "Qual lei do estado cria o adicional",
+        "Qual lei cria o adicional",
         "Data em que você completou cada período",
         "Quais verbas entram na conta no seu holerite"
       ],
@@ -589,7 +601,7 @@
       "cuidado": "Não basta a lei prever. É preciso provar a escala, a ordem de serviço, a designação e o trabalho cumprido.",
       "conferir": [
         "Escalas e ordens de serviço",
-        "O que a lei do estado diz sobre plantão e jornada extra",
+        "O que a lei da carreira diz sobre plantão e jornada extra",
         "Holerites do mesmo período das escalas"
       ],
       "vejaTambem": [
@@ -611,7 +623,7 @@
         "prf"
       ],
       "situacao": "local",
-      "resposta": "O direito e o valor dependem da lei do estado e de laudo. Trabalhar na corporação, por si só, não garante o adicional.",
+      "resposta": "O direito e o valor dependem da lei da carreira e de laudo. Trabalhar na corporação, por si só, não garante o adicional.",
       "decisoes": [
         {
           "tipo": "tema",
@@ -637,7 +649,7 @@
       "cuidado": "O adicional exige laudo técnico, com o grau e a data de início. Ele não decorre só do local em que a pessoa está lotada.",
       "conferir": [
         "Laudo do seu local de trabalho",
-        "Lei do estado que cria o adicional e define o percentual",
+        "Lei que cria o adicional e define o percentual",
         "Data em que a exposição começou"
       ],
       "vejaTambem": [
@@ -749,7 +761,7 @@
         "prf"
       ],
       "situacao": "local",
-      "resposta": "Cada auxílio depende da lei do estado. O auxílio-alimentação não se estende a quem está aposentado.",
+      "resposta": "Cada auxílio depende da lei do estado ou, na PF e na PRF, de lei federal. O auxílio-alimentação não se estende a quem está aposentado.",
       "decisoes": [
         {
           "tipo": "tema",

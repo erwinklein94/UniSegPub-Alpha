@@ -103,6 +103,7 @@ Search Console, por página e consulta.
 | Páginas de concurso, teste físico, prova e enxoval | `scripts/lib/paginas-concurso.mjs` |
 | Prazos da página Concursos e da faixa nos guias | `data/concursos/destaques.json` |
 | Cinco destaques da página inicial | `data/inicio/concursos.json` |
+| Ações judiciais (decisões, assuntos e leis) | `data/acoes-judiciais.json`; veja `ACOES-JUDICIAIS-2026-12-28.md` |
 
 Um prazo que mudou costuma aparecer nos três últimos. Atualize também
 `revisadoEm`: depois de 14 dias sem revisão, o site troca "inscrições abertas"

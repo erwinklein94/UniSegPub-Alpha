@@ -13,10 +13,11 @@
     no.append(...filhos);
     return no;
   }
-  /* Cópia para o painel: sem id, para não repetir âncora na página. */
+  /* Cópia para o painel: sem id, para não repetir âncora, e sem o efeito de entrada, que só vale para o original. */
   function copiar(no) {
     const copia = no.cloneNode(true);
     copia.removeAttribute('id');
+    copia.classList.remove('usp-revelar', 'usp-revelado');
     return copia;
   }
   const contar = (total, um, varios) => `${total} ${total === 1 ? um : varios}`;
@@ -58,7 +59,7 @@
     $('#txt-inst-acoes').textContent = sigla;
     $('#acoes-nome').textContent = nome;
     $('#acoes-brasao').replaceChildren(criar('img', { src: brasao, alt: '', width: 88, height: 100 }));
-    aviso.textContent = `${sigla}: ${contar(decisoes.length, 'decisão própria', 'decisões próprias')} e ${gerais.length} assuntos gerais.`;
+    aviso.textContent = `${sigla}: ${decisoes.length ? contar(decisoes.length, 'decisão própria', 'decisões próprias') : 'nenhuma decisão própria'} e ${gerais.length} assuntos gerais.`;
     lista.append(
       criar('h3', { textContent: `Decisões que citam a ${sigla}` }),
       decisoes.length
