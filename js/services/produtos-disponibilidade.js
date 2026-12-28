@@ -29,7 +29,12 @@
     "https://go.hotmart.com/W105806928K",
     "https://go.hotmart.com/M105563187S"
   ],
-  "notas": {},
+  "notas": {
+    "q108086691j": [
+      5,
+      16
+    ]
+  },
   "incluidos": []
 }/*</dados>*/;
 
