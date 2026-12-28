@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { consultar, interpretar, linkAfiliado } from './lib/hotmart.mjs';
 import { lerDados, vitrine } from './lib/catalogo.mjs';
-import { decidir } from './conferir-produtos.mjs';
+import { decidir, ligarFichas } from './conferir-produtos.mjs';
 import { montar, nomeDeArquivo } from './incluir-produtos.mjs';
 import { criarCliente, linhaOferta, melhores } from './shopee-produtos.mjs';
 
@@ -38,6 +38,24 @@ test('o painel vence: mesmo link salvo lá, inclusive pausado, não aparece duas
 test('curso feito para uma prova sai do site depois do dia dela', () => {
   const dia = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), mostra = ate => comDados({ incluidos: [novo({ ate })] }).links.completar({}).cursosGerais?.length || 0;
   assert.equal(mostra(dia(-2)), 0); assert.equal(mostra(dia(0)), 1); assert.equal(mostra(dia(30)), 1);
+  // Vale também quando o link foi salvo no painel: ele deixa de ser permitido em todas as páginas.
+  const { links } = comDados({ incluidos: [novo({ ate: dia(-2) }), novo({ ate: dia(5), referencia: 'M2E', href: 'https://go.hotmart.com/B100000002C?dp=1' })] });
+  assert.deepEqual(['https://go.hotmart.com/A100000001B', 'https://go.hotmart.com/B100000002C?src=x'].map(h => [links.vencido(h), links.permitido(h), links.referencia(h)]), [[true, false, 'L1E'], [false, true, 'M2E']]);
+  assert.equal(links.referencia('https://go.hotmart.com/Z1Z'), null); assert.equal(links.referencia(''), null);
+});
+test('link salvo no painel ganha o texto próprio do curso, e link trocado só gera aviso', () => {
+  const [codigo, outro] = Object.keys(candidatos), salvo = (titulo, referencia, n, extra) => ({ endereco: `https://go.hotmart.com/T10000${n}A`, titulo, referencia, nome: 'Nome na Hotmart', situacao: 'à venda', noPainel: true, ...extra });
+  const dados = { fora: [], notas: {}, incluidos: [novo()] }, certo = salvo('Nome mudado no painel', codigo, 1);
+  const { dados: novos, ligados, trocados } = ligarFichas(dados, [certo, salvo(candidatos[outro].titulo, codigo, 2), salvo('Hiper-Estudo', 'Z1Z', 3), salvo('x', outro, 4, { noPainel: false }), salvo('x', outro, 5, { situacao: 'venda desligada' })], candidatos);
+  assert.deepEqual(ligados.map(p => [p.referencia, p.href]), [[codigo, 'https://go.hotmart.com/T100001A?dp=1']]); assert.deepEqual(trocados.map(r => r.titulo), [candidatos[outro].titulo]);
+  assert.equal(novos.incluidos.length, 2); assert.equal(dados.incluidos.length, 1);
+  assert.equal(ligarFichas(novos, [certo], candidatos).ligados.length, 0, 'não repete no dia seguinte');
+  // Se a pessoa troca o link no painel, a ficha acompanha o link novo e o antigo sai.
+  const depois = ligarFichas(novos, [salvo('x', codigo, 9)], candidatos).dados.incluidos.filter(p => p.referencia === codigo);
+  assert.deepEqual(depois.map(p => p.href), ['https://go.hotmart.com/T100009A?dp=1']);
+  // No site: nome e pausa do painel, ficha do repositório, sem repetir o curso.
+  const { links, R } = comDados({ incluidos: novos.incluidos }), completo = links.completar({ cursosGerais: [{ titulo: 'Nome mudado no painel', href: 'https://go.hotmart.com/T100001A?dp=1' }] });
+  assert.deepEqual(titulos(completo.cursosGerais), ['Nome mudado no painel', 'Curso PMMG']); assert.equal(R.apresentar(completo.cursosGerais[0], 'cursosGerais').motivo, candidatos[codigo].ficha.motivo);
 });
 test('produto criado no painel vai para a página da instituição escrita no nome', () => {
   const { links } = comDados({}), item = (titulo, filtro) => ({ titulo, href: 'https://go.hotmart.com/' + titulo.length, imagem: { src: 'img/a.webp' }, filtro });
@@ -86,7 +104,9 @@ test('inclusão recusa link do produtor, produto repetido, parado ou sem texto p
   const link = 'https://go.hotmart.com/P105806761U?dp=1', pagina = { situacao: 'à venda', referencia: 'L9628302E', nome: 'Curso', produtor: 'Produtor' };
   const motivo = extra => montar({ link, pagina, candidatos, ...extra }).recusado;
   assert.match(motivo({ link: null }), /não é um link de afiliado/); assert.match(motivo({ link: 'https://go.hotmart.com/L9628302E?dp=1' }), /não rende comissão/);
-  assert.match(motivo({ pagina: { ...pagina, situacao: 'venda desligada' } }), /venda desligada/); assert.match(motivo({ noPainel: new Map([['L9628302E', 'Já existe']]) }), /já está no painel/);
+  assert.match(motivo({ pagina: { ...pagina, situacao: 'venda desligada' } }), /venda desligada/);
+  const salvo = href => ({ noPainel: new Map([['L9628302E', { titulo: 'Já existe', href }]]) });
+  assert.match(motivo(salvo('https://go.hotmart.com/B2C')), /já está no painel.*outro link/); assert.equal(motivo(salvo(link)), undefined, 'o mesmo link salvo no painel só recebe o texto');
   assert.match(motivo({ pagina: { ...pagina, referencia: 'Z1Z' } }), /falta o texto/);
   const { produto } = montar({ link, pagina, candidatos });
   assert.equal(produto.href, link); assert.equal(produto.imagem.src, 'img/HOTMART/curso-completo-pmmg-instituto-oliver.webp'); assert.equal(nomeDeArquivo('Ação & Reação: 2ª'), 'acao-reacao-2');
@@ -98,17 +118,19 @@ function conferirTexto(p, nome) {
   assert.ok(p.ficha.motivo && p.ficha.cuidado, nome); assert.ok(p.ficha.fatos.length >= 3 && p.ficha.fatos.length <= 5 && p.ficha.fatos.every(f => f.length <= 75), nome);
   assert.ok(!/garant(e|imos|ia de) aprova|100%|melhor curso/i.test(JSON.stringify(p)), nome + ': promessa'); assert.match(p.ate || '2027-01-01', /^20\d\d-\d\d-\d\d$/);
 }
-test('cada candidato tem texto completo e aparece como principal na página da instituição dele', () => {
-  const destino = { L9628302E: 'pmmg', H104234291A: 'pcmg', B72544234K: 'pmesp', L39257253W: 'pmerj', N52138468G: 'pmpr', I106704164G: 'pppe', L72102401J: 'pcsp', V53100178C: '' };
+test('cada candidato tem texto completo e aparece entre as primeiras ofertas da página da instituição dele', () => {
+  // Página de cada curso, com o lugar dele entre as ofertas. O treino do TAF não é de uma instituição só.
+  const destino = { L9628302E: { pmmg: 1 }, H104234291A: { pcmg: 1 }, B72544234K: { pmesp: 1 }, L39257253W: { pmerj: 1 }, N52138468G: { pmpr: 1 }, I106704164G: { pppe: 1 }, L72102401J: { pcsp: 1 },
+    H107334219D: { pmpe: 1 }, N107940877B: { bmpe: 1, pmpe: 2 }, R96102902Q: { pcto: 1 }, B10824889G: { ppmg: 1 }, V53100178C: {} };
   assert.deepEqual(Object.keys(candidatos).sort(), Object.keys(destino).sort());
   const incluidos = Object.entries(candidatos).map(([referencia, c], i) => montar({ link: `https://go.hotmart.com/T${100000 + i}A?dp=1`, pagina: { situacao: 'à venda', referencia }, candidatos }).produto);
   const { links, R } = comDados({ incluidos }), item = (titulo, href, extra) => ({ titulo, href, imagem: { src: 'img/a.webp' }, ...extra });
   const completo = links.completar({ cursosGerais: [item('PC MG (Polícia Civil de Minas Gerais) - Investigador', 'https://go.hotmart.com/K105806643Y'), item('PM RJ (Polícia Militar do Rio de Janeiro) - Soldado', 'https://go.hotmart.com/A105806523R'), item('Hiper-Estudo', 'https://go.hotmart.com/Q108086691J', { destaque: true })], cursosPcsp: [item('PCSP - Curso de Informática', 'https://go.hotmart.com/K105562579S')], produtosFisicos: [item('Barra fixa para porta', 'https://s.shopee.com.br/9fHIyi0uae')] });
   for (const p of incluidos) {
     conferirTexto(p, p.referencia);
-    const inst = destino[p.referencia]; assert.deepEqual([...R.classificar(p).instituicoes], inst ? [inst] : [], p.titulo);
-    if (inst) assert.equal(R.selecionar(completo, { inst, permitido: links.permitido })[0].titulo, p.titulo);
-    else assert.deepEqual(titulos(R.selecionar(completo, { tema: 'taf', limite: 2, permitido: links.permitido })), ['Barra fixa para porta', p.titulo]);
+    const lugares = destino[p.referencia]; assert.deepEqual([...R.classificar(p).instituicoes].sort(), Object.keys(lugares).sort(), p.titulo);
+    for (const [inst, lugar] of Object.entries(lugares)) assert.equal(titulos(R.selecionar(completo, { inst, permitido: links.permitido }))[lugar - 1], p.titulo, inst);
+    if (!Object.keys(lugares).length) assert.deepEqual(titulos(R.selecionar(completo, { tema: 'taf', limite: 2, permitido: links.permitido })), ['Barra fixa para porta', p.titulo]);
   }
 });
 test('produtos já incluídos no site têm texto, foto no repositório e link de afiliado', () => {

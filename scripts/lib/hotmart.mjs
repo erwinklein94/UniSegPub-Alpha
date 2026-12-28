@@ -3,15 +3,8 @@
 const CABECALHOS = { 'User-Agent': 'Mozilla/5.0 (compatible; verificacao-de-links)', 'Accept-Language': 'pt-BR' };
 const texto = valor => String(valor || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-/* Aceita o link curto de afiliado ou o endereço do produto com ?ref=. O dp=1 abre a página do produto na
-   própria Hotmart: sem ele, alguns cursos levam ao site do produtor, que não diz se a venda está ligada. */
-export function linkAfiliado(valor) {
-  let url;
-  try { url = new URL(String(valor).trim()); } catch { return null; }
-  const codigo = url.hostname === 'go.hotmart.com' ? url.pathname.slice(1).replace(/\/+$/, '')
-    : /(^|\.)hotmart\.com$/.test(url.hostname) ? url.searchParams.get('ref') : '';
-  return url.protocol === 'https:' && /^[A-Z]\d{5,12}[A-Z]$/i.test(codigo || '') ? `https://go.hotmart.com/${codigo.toUpperCase()}?dp=1` : null;
-}
+// O painel usa a mesma regra para aceitar um link.
+export { linkAfiliado } from '../../js/pages/admin-aprovados-modelo.js';
 
 export function interpretar(html) {
   let perfil;

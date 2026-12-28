@@ -2,8 +2,8 @@
    - fora: links que pararam de vender ou não existem mais. Somem de todas as páginas, mesmo de cópias
      antigas do catálogo no banco ou no cache.
    - notas: [média, avaliações] na Hotmart, pelo código do link.
-   - incluidos: produtos somados ao catálogo do painel. Link que também está no painel segue o painel, e
-     curso feito para uma prova sai sozinho depois do dia dela (`ate`).
+   - incluidos: cursos com texto próprio. Somam-se ao catálogo do painel; se o link também está lá, o nome e a
+     pausa seguem o painel. Curso feito para uma prova sai sozinho depois do dia dela (`ate`), nos dois casos.
    Entre as marcas <dados> só escrevem os scripts de docs/REVISAO-PRODUTOS.md: não edite à mão. */
 (function () {
   'use strict';
@@ -49,11 +49,13 @@
   const codigo = href => (chave(href) || '').split('/').pop().toLowerCase();
   const fora = new Set(DADOS.fora), hoje = new Date().toISOString().slice(0, 10);
   const incluidos = DADOS.incluidos.filter(p => !p.ate || hoje <= p.ate);
-  const fichas = new Map(incluidos.map(p => [codigo(p.href), p.ficha]));
+  const fichas = new Map(incluidos.map(p => [codigo(p.href), p.ficha])), referencias = new Map(DADOS.incluidos.map(p => [codigo(p.href), p.referencia]));
+  const vencidos = new Set(DADOS.incluidos.filter(p => !incluidos.includes(p)).map(p => chave(p.href)));
 
+  const vencido = href => vencidos.has(chave(href));
   function permitido(href) {
     const endereco = chave(href);
-    return Boolean(endereco) && !fora.has(endereco);
+    return Boolean(endereco) && !fora.has(endereco) && !vencidos.has(endereco);
   }
   /* Devolve uma cópia do catálogo com os incluídos no fim de cada categoria. */
   function completar(catalogo) {
@@ -66,6 +68,6 @@
     return completo;
   }
 
-  window.UNISEGPUB_LINKS_PRODUTOS = Object.freeze({ permitido, completar,
+  window.UNISEGPUB_LINKS_PRODUTOS = Object.freeze({ permitido, vencido, completar, referencia: href => referencias.get(codigo(href)) || null,
     ficha: codigoDoLink => fichas.get(codigoDoLink) || null, nota: codigoDoLink => DADOS.notas[codigoDoLink] || null });
 })();

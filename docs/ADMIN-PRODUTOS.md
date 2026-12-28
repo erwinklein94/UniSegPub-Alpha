@@ -28,6 +28,30 @@ mesma sessão do administrador. Visão geral do painel: `docs/PAINEL-ADMIN.md`.
   O percentual não substitui o teto informado e não garante ganho mínimo.
   Outros produtos aguardam conferência; não foram inventadas comissões.
 
+## Cursos novos que você aprovou
+
+Primeira parte da aba Produtos. Reúne os cursos de `data/produtos/candidatos.json`
+que têm `aprovado` (a data em que a pessoa dona do site disse sim) e ainda não têm o link
+de afiliado ou o ganho por venda. Com os dois, o curso sai dali e segue na lista
+comum. Esses cursos não contam em “Produtos no site” enquanto não têm link.
+
+1. “Copiar instrução” leva um texto pronto para o Claude no Chrome, que pede a
+   afiliação na conta da Hotmart já aberta e devolve uma lista.
+2. A lista colada em “Lista da Hotmart” é lida por
+   `js/pages/admin-aprovados-modelo.js`. “Conferir lista” mostra os valores em cada
+   curso sem gravar nada; “Salvar” grava um por um, com a função do painel.
+3. Com link, o curso entra no site. Sem link, fica guardado como pausado, com a
+   página de venda no lugar do link e a situação do pedido nas anotações.
+
+O link do próprio produtor e a página de venda não rendem comissão: o painel recusa
+os dois quando “Mostrar no site” está marcado. O ganho por venda vai só para
+`produtos_comissoes`. Nunca escreva esse valor em `candidatos.json` nem em outro
+arquivo do repositório, que é público.
+
+O texto do anúncio e o prazo da prova vêm de `candidatos.json`. A rotina diária
+(`docs/REVISAO-PRODUTOS.md`) os liga ao link salvo aqui e avisa, no resumo da
+execução, quando o link abre um curso diferente do nome.
+
 ## Publicidade no portal
 
 Nos guias de salário e de concurso, a indicação principal aparece antes da tabela
@@ -86,7 +110,8 @@ feita em outra aba. A comissão do link anterior permanece registrada ao trocar
 o link; não há exclusão irreversível no gerenciador.
 
 Verificações: `node --test scripts/test-admin-produtos.mjs
-scripts/test-campanhas-hotmart.mjs scripts/test-produtos-disponibilidade.mjs`.
+scripts/test-admin-aprovados.mjs scripts/test-campanhas-hotmart.mjs
+scripts/test-produtos-disponibilidade.mjs`.
 `scripts/test-admin-produtos.sql` testa salvamento, pausa, conflito de versão,
 RLS e bloqueio de anônimo em transação revertida no projeto indicado.
 Interface testada em Chrome local com catálogo real e gravações simuladas;

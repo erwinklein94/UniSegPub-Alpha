@@ -13,6 +13,9 @@ página de cada curso da Hotmart:
   tirar, a rotina pergunta de novo;
 - voltou a vender: volta ao site. Se estiver pausado no painel, continua pausado;
 - nota nova na Hotmart: o cartão passa a mostrar (só com cinco avaliações ou mais);
+- link novo salvo no painel, de um curso que tem texto em `candidatos.json`: o curso
+  ganha esse texto e o prazo da prova. Se o link abre outro curso, a rotina só avisa,
+  com “CONFIRA NO PAINEL”;
 - resposta duvidosa: nada muda.
 
 Se mais de cinco cursos caírem no mesmo dia, ou se metade não responder, a rotina
@@ -27,8 +30,15 @@ Na nuvem do Claude, use `export NODE_USE_ENV_PROXY=1` antes dos comandos abaixo.
 
 ## Pôr um curso da Hotmart no site
 
-É preciso o link de afiliado de quem é dono do site. Sem ele, a venda não rende
-comissão, então o curso não entra.
+São duas condições: a pessoa dona do site aprovar aquele curso, pelo nome, antes de
+qualquer pedido de afiliação, e existir o link de afiliado dela. Sem o link, a venda
+não rende comissão, então o curso não entra.
+
+Curso aprovado recebe em `candidatos.json` os campos `aprovado` (data do sim),
+`numero` (número do produto na Hotmart) e `foto`, já guardada em `img/HOTMART/`. Ele
+passa a aparecer no painel, em “Cursos novos que você aprovou”
+(`ADMIN-PRODUTOS.md`), onde a pessoa dona do site pode colar todos os links de uma vez. Se
+os links chegarem por aqui:
 
 1. O texto do anúncio precisa estar em `data/produtos/candidatos.json`, na chave
    do código do produto (o fim do endereço da página de venda). Escreva só o que a
@@ -65,8 +75,8 @@ inclusive a pausa. No painel, esses itens aparecem como "incluído pela revisão
 5. Confira se o que as fichas dizem continua na página de venda: aulas, prazo de
    acesso, promessa de atualização. As fichas dos cursos do painel ficam em
    `js/services/produtos-relevancia.js`.
-6. No relatório, peça o link de afiliado só do que valer a troca, com o nome exato
-   do curso e o motivo em uma linha.
+6. No relatório, pergunte sobre cada curso que valer a troca, com o nome exato e o
+   motivo em uma linha. Só depois do sim ele recebe `aprovado`.
 
 ### O que não entra
 

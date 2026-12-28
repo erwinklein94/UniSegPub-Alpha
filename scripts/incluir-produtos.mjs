@@ -1,4 +1,5 @@
-/* Põe na loja os cursos da Hotmart dos links de afiliado recebidos, sem passar pelo painel.
+/* Põe na loja os cursos da Hotmart dos links de afiliado recebidos, sem passar pelo painel. Se o mesmo link já
+   estiver no painel, só junta a ele o texto próprio e o prazo do curso.
      node scripts/incluir-produtos.mjs LINK [LINK...]        inclui, ou troca o link de um já incluído
      node scripts/incluir-produtos.mjs --retirar CODIGO...   tira um produto que entrou por aqui
    O programa descobre qual curso é cada link. O texto do anúncio precisa estar em data/produtos/candidatos.json.
@@ -15,7 +16,8 @@ export function montar({ link, pagina, candidatos, noPainel = new Map() }) {
   if (!link) return { recusado: 'não é um link de afiliado da Hotmart (precisa ser go.hotmart.com/CÓDIGO)' };
   if (pagina.situacao !== 'à venda') return { recusado: `${pagina.situacao}${pagina.motivo ? ` (${pagina.motivo})` : ''}` };
   if (codigoDe(link) === pagina.referencia.toLowerCase()) return { recusado: `é o link do próprio produtor de "${pagina.nome}": não rende comissão. Peça a afiliação e copie o seu link` };
-  if (noPainel.has(pagina.referencia)) return { recusado: `"${pagina.nome}" já está no painel como "${noPainel.get(pagina.referencia)}"` };
+  const salvo = noPainel.get(pagina.referencia);
+  if (salvo && codigoDe(salvo.href) !== codigoDe(link)) return { recusado: `"${pagina.nome}" já está no painel como "${salvo.titulo}", com outro link` };
   const pronto = candidatos[pagina.referencia];
   if (!pronto) return { recusado: `falta o texto do anúncio de "${pagina.nome}" (${pagina.produtor}) em data/produtos/candidatos.json, na chave ${pagina.referencia}` };
   const { categoria, titulo, descricao, ficha, destaque, ate } = pronto;
@@ -47,7 +49,7 @@ async function principal([opcao, ...resto]) {
   }
   const catalogo = await lerCatalogo(), { candidatos } = JSON.parse(fs.readFileSync('data/produtos/candidatos.json', 'utf8'));
   const doPainel = produtosDe('go.hotmart.com', catalogo, { incluidos: [] });
-  const noPainel = new Map((await porPartes(doPainel, async p => [(await consultar(linkAfiliado(p.href) || p.href)).referencia, p.titulo])).filter(([referencia]) => referencia));
+  const noPainel = new Map((await porPartes(doPainel, async p => [(await consultar(linkAfiliado(p.href) || p.href)).referencia, p])).filter(([referencia]) => referencia));
   const prontos = [];
   for (const valor of [opcao, ...resto].filter(Boolean)) {
     const link = linkAfiliado(valor), { produto, recusado } = montar({ link, pagina: link && await consultar(link), candidatos, noPainel });

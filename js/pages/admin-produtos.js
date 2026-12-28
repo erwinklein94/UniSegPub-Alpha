@@ -1,13 +1,15 @@
 import { categorias, dinheiro, ganho, legendaGanho, listar, linkSeguro, chaveSimulacao, somarSimulacao, filtrarProdutos } from './admin-produtos-modelo.js?v=20261228painel1';
 import { agregarCliques, carregarRegistros, diaSP, idProduto, somarDias, tituloPagina, INICIO_CLIQUES, SO_CLIQUES } from './admin-analytics.js?v=20261228painel1';
 import { montarSelecaoShopee } from './admin-shopee.js?v=20261228painel1';
+import { montarAprovados } from './admin-aprovados.js?v=20261228aprovados1';
+import { fonteDoCurso, linkAfiliado, problemaDoLink, semLinkDeAfiliado, separar } from './admin-aprovados-modelo.js?v=20261228aprovados1';
 import { SUPABASE_URL as URL_BASE, CHAVE, sessaoSalva as sessao, encerrarSessao, entrar } from './admin-sessao.js?v=20261228rev1';
 
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
 const data = d => d.split('-').reverse().join('/');
 const POR_VEZ = 15;
-let catalogo = {}, comissoes = [], versao = null, cliques = null;
+let catalogo = {}, comissoes = [], aprovados = [], versao = null, cliques = null;
 let selecionado = null, carregando = false, mostrando = POR_VEZ;
 let simulacao = {};
 try { simulacao = JSON.parse(sessionStorage.getItem('usp_simulacao_mensal') || '{}'); if (!simulacao || typeof simulacao !== 'object') simulacao = {}; } catch { /* Simulação é opcional. */ }
@@ -16,7 +18,7 @@ function mensagem(texto, erro = false) { $('#estado-produtos').hidden = !texto; 
 function criar(tag, texto = '', classe = '') { const e = document.createElement(tag); e.textContent = texto; e.className = classe; return e; }
 
 function sair() {
-  encerrarSessao(); selecaoShopee.limpar();
+  encerrarSessao(); selecaoShopee.limpar(); secaoAprovados.limpar();
   catalogo = {}; comissoes = []; versao = null; cliques = null; selecionado = null;
   $('#linhas-produtos').replaceChildren(); $('#simulacao-linhas').replaceChildren();
   $('#form-produto').reset(); $('#editor-produto').hidden = true;
@@ -40,15 +42,21 @@ async function carregarCliques() {
   catch { return null; }
 }
 
+/* Cursos já aprovados pela pessoa dona do site. Sem o arquivo, só a seção deles some. */
+async function carregarAprovados() {
+  try { return Object.entries((await (await fetch('data/produtos/candidatos.json', { cache: 'no-cache' })).json()).candidatos).filter(([, c]) => c.aprovado).map(([codigo, c]) => ({ codigo, ...c })); }
+  catch { return []; }
+}
+
 async function carregar() {
   if (carregando) return;
   carregando = true; $('#atualizar-produtos').disabled = true; $('#novo-produto').disabled = true;
   mensagem('Carregando os produtos…');
   try {
-    const [dados, privados, contagem] = await Promise.all([api('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo,updated_at'), api('produtos_comissoes?select=*&limit=5000'), carregarCliques()]);
+    const [dados, privados, contagem, escolhidos] = await Promise.all([api('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo,updated_at'), api('produtos_comissoes?select=*&limit=5000'), carregarCliques(), carregarAprovados()]);
     if (!dados[0]) throw Error('Catálogo não encontrado.');
     // Entram também os produtos que a revisão pôs no site sem passar pelo painel.
-    catalogo = window.UNISEGPUB_LINKS_PRODUTOS?.completar(dados[0].conteudo) || dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados; cliques = contagem;
+    catalogo = window.UNISEGPUB_LINKS_PRODUTOS?.completar(dados[0].conteudo) || dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados; cliques = contagem; aprovados = escolhidos;
     renderizar(); mensagem(''); $('#novo-produto').disabled = false;
     $('#produtos-ultima').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   } catch (e) { mensagem(e.message, true); }
@@ -56,11 +64,12 @@ async function carregar() {
 }
 
 function bloqueado(p) { return !window.UNISEGPUB_LINKS_PRODUTOS?.permitido(p.href); }
-function situacao(p) { return bloqueado(p) ? 'Link indisponível' : p.ativo === false ? 'Pausado' : 'Publicado'; }
-const NOMES_SITUACAO = { Publicado: ['No site', 'bom'], Pausado: ['Pausado', 'neutra'], 'Link indisponível': ['Link fora do ar', 'atencao'] };
+function situacao(p) { return window.UNISEGPUB_LINKS_PRODUTOS?.vencido(p.href) ? 'Prova encerrada' : bloqueado(p) ? 'Link indisponível' : p.ativo === false ? 'Pausado' : 'Publicado'; }
+const NOMES_SITUACAO = { Publicado: ['No site', 'bom'], Pausado: ['Pausado', 'neutra'], 'Link indisponível': ['Link fora do ar', 'atencao'], 'Prova encerrada': ['A prova já passou', 'neutra'] };
+const separados = () => separar(aprovados, listar(catalogo, comissoes), comissoes, window.UNISEGPUB_LINKS_PRODUTOS?.referencia);
 function todosOsItens() {
   const porProduto = new Map(cliques?.produtos.map(p => [p.chave, p]));
-  return listar(catalogo, comissoes).map(i => {
+  return separados().catalogo.map(i => {
     const contagem = porProduto.get(idProduto(i.produto));
     return { ...i, situacao: situacao(i.produto), cliques: cliques ? contagem?.total || 0 : null, pagina: contagem?.pagina };
   });
@@ -77,7 +86,7 @@ function renderizar() {
   $('#total-abertos').textContent = cliques ? fmt(noSite.filter(i => i.cliques).length) : '—';
   $('#abertos-detalhe').textContent = `Dos ${fmt(noSite.length)} no site, com ao menos um clique`;
   $('#sem-comissao').textContent = fmt(noSite.filter(i => ganho(i.comissao) == null).length);
-  renderizarLista(todos); renderizarSimulacao();
+  renderizarLista(todos); renderizarSimulacao(); secaoAprovados.renderizar(separados().pendentes, aprovados);
 }
 
 function renderizarLista(todos = todosOsItens()) {
@@ -141,12 +150,13 @@ function renderizarSimulacao() {
 
 function editar(item = null) {
   selecionado = item; $('#form-produto').reset(); $('#categoria-produto').disabled = !!item;
-  const p = item?.produto || {}, c = item?.comissao || {};
-  $('#editor-titulo').textContent = item ? 'Editar produto' : 'Novo produto'; $('#aviso-incluido').hidden = !p.incluido;
-  for (const [id, valor] of Object.entries({ 'categoria-produto': item?.categoria || 'cursosGerais', 'titulo-produto': p.titulo || '', 'descricao-produto': p.descricao || '', 'href-produto': p.href || '', 'imagem-produto': p.imagem?.src || '', 'preco-produto': c.preco ?? '', 'comissao-produto': c.comissao ?? '', 'percentual-produto': c.percentual ?? '', 'tipo-comissao': c.tipo || 'maxima', 'data-comissao': c.conferido_em || '', 'fonte-comissao': c.fonte || '', 'notas-comissao': c.observacoes || '' })) $('#' + id).value = valor;
-  $('#ativo-produto').checked = p.ativo !== false; $('#destaque-produto').checked = !!p.destaque;
+  const p = item?.produto || {}, c = item?.comissao || {}, esperando = semLinkDeAfiliado(p.href);
+  $('#editor-titulo').textContent = esperando ? 'Pôr o seu link de afiliado' : item ? 'Editar produto' : 'Novo produto'; $('#aviso-incluido').hidden = !p.incluido;
+  for (const [id, valor] of Object.entries({ 'categoria-produto': item?.categoria || 'cursosGerais', 'titulo-produto': p.titulo || '', 'descricao-produto': p.descricao || '', 'href-produto': p.href || '', 'imagem-produto': p.imagem?.src || '', 'preco-produto': c.preco ?? '', 'comissao-produto': c.comissao ?? '', 'percentual-produto': c.percentual ?? '', 'tipo-comissao': c.tipo || 'maxima', 'data-comissao': c.conferido_em || '', 'fonte-comissao': c.fonte || (item?.curso ? fonteDoCurso(item.curso) : ''), 'notas-comissao': c.observacoes || '' })) $('#' + id).value = valor;
+  $('#ativo-produto').checked = p.ativo !== false || esperando; $('#destaque-produto').checked = !!p.destaque;
   $('#erro-editor').textContent = ''; $('#editor-produto').hidden = false;
-  $('#editor-produto').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#titulo-produto').focus({ preventScroll: true });
+  $('#editor-produto').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const campo = $(esperando ? '#href-produto' : item?.curso ? '#comissao-produto' : '#titulo-produto'); campo.focus({ preventScroll: true }); if (esperando) campo.select();
 }
 /* Ao fechar, a tela volta para a linha de onde a edição saiu. */
 function fecharEditor() {
@@ -160,6 +170,15 @@ function conferirEditorShopee() {
   if (carregando || !versao) throw Error('Aguarde o carregamento do catálogo antes de preparar o anúncio.');
   if (!$('#editor-produto').hidden) throw Error('Feche ou salve o editor atual antes de abrir outra seleção.');
 }
+/* Grava um produto e guarda a nova versão do catálogo, que o banco exige no salvamento seguinte. */
+async function salvarProduto(item, categoria, produto, comissao) {
+  const original = item && !item.produto.incluido && !item.produto.novo ? item.produto.href : '';
+  versao = await api('rpc/admin_salvar_produto', { method: 'POST', body: JSON.stringify({ p_categoria: categoria, p_href_original: original, p_produto: produto, p_comissao: comissao, p_versao: versao }) });
+}
+const secaoAprovados = montarAprovados({ editar, editorAberto: () => !$('#editor-produto').hidden,
+  salvar: (item, { produto, comissao }) => salvarProduto(item, item.categoria, produto, comissao),
+  recarregar: async (texto, erro) => { await carregar(); if (!$('#estado-produtos').classList.contains('erro')) mensagem(texto, erro); }
+});
 const selecaoShopee = montarSelecaoShopee({ sessao, aoExpirar: sair, listarAtuais: () => listar(catalogo, comissoes),
   revisar: item => { conferirEditorShopee(); editar(item); },
   preparar: item => {
@@ -174,12 +193,16 @@ const selecaoShopee = montarSelecaoShopee({ sessao, aoExpirar: sair, listarAtuai
 $('#form-produto').addEventListener('submit', async e => {
   e.preventDefault(); if (!$('#form-produto').reportValidity()) return;
   const p = { titulo: $('#titulo-produto').value.trim(), descricao: $('#descricao-produto').value.trim(), href: $('#href-produto').value.trim(), imagem: $('#imagem-produto').value.trim(), ativo: $('#ativo-produto').checked, destaque: $('#destaque-produto').checked };
+  // Curso novo da Hotmart: grava o link curto, que abre a página do produto na própria Hotmart.
+  if (selecionado?.curso) p.href = linkAfiliado(p.href) || p.href;
+  const problema = p.ativo && problemaDoLink(p.href, selecionado?.curso);
+  if (problema) { $('#erro-editor').textContent = problema; return; }
   if (!linkSeguro(p.href) || !linkSeguro(p.imagem, true)) { $('#erro-editor').textContent = 'Use um link HTTPS e uma imagem HTTPS ou em img/.'; return; }
-  if (p.ativo && bloqueado(p)) { $('#erro-editor').textContent = 'Este link foi confirmado como indisponível. Troque o link ou desmarque “Mostrar no site”.'; return; }
+  if (p.ativo && bloqueado(p)) { $('#erro-editor').textContent = (situacao(p) === 'Prova encerrada' ? 'A prova deste curso já passou.' : 'Este link foi confirmado como indisponível.') + ' Troque o link ou desmarque “Mostrar no site”.'; return; }
   const c = {}; for (const [campo, id] of Object.entries({ preco: 'preco-produto', comissao: 'comissao-produto', percentual: 'percentual-produto', tipo: 'tipo-comissao', conferido_em: 'data-comissao', fonte: 'fonte-comissao', observacoes: 'notas-comissao' })) c[campo] = $('#' + id).value || null;
   $('#salvar-produto').disabled = true; $('#erro-editor').textContent = '';
   try {
-    await api('rpc/admin_salvar_produto', { method: 'POST', body: JSON.stringify({ p_categoria: $('#categoria-produto').value, p_href_original: selecionado && !selecionado.produto.incluido ? selecionado.produto.href : '', p_produto: p, p_comissao: c, p_versao: versao }) });
+    await salvarProduto(selecionado, $('#categoria-produto').value, p, c);
     await carregar(); fecharEditor();
     if (!$('#estado-produtos').classList.contains('erro')) mensagem('Produto salvo. O site mostra a mudança quando a página for aberta de novo.');
   } catch (e) { $('#erro-editor').textContent = e.message; } finally { $('#salvar-produto').disabled = false; }

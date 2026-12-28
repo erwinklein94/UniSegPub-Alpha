@@ -1,120 +1,291 @@
 {
-  "sobre": "Cursos escolhidos para entrar na loja assim que houver o link de afiliado. Textos escritos só com o que a página de venda informava em 'conferido_em'. A chave é o código do produto na Hotmart. Uso: scripts/incluir-produtos.mjs e docs/REVISAO-PRODUTOS.md.",
+  "sobre": "Cursos escolhidos para a loja. `aprovado` é o dia em que a dona do site aprovou: só esses aparecem no painel, em Produtos, para receber o link de afiliado. A ordem é a do pedido de afiliação. Textos escritos só com o que a página de venda informava em 'conferido_em'. A chave é o código do produto na Hotmart e `numero` é o número dele no mercado de afiliação. Uso: docs/REVISAO-PRODUTOS.md.",
   "conferido_em": "2026-12-28",
   "candidatos": {
-    "L9628302E": {
-      "nome": "Preparatório Completo POLÍCIA MILITAR de Minas Gerais - PM-MG - Instituto Óliver",
-      "produtor": "Instituto Óliver",
-      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-completo-online-2-em-1-pmmg-pcmg-2020-de-r-300-por-r-79-90/L9628302E",
-      "reservas": ["K94138706P", "Y88233184G"],
-      "categoria": "cursosGerais",
-      "titulo": "Curso completo PMMG (Instituto Óliver)",
-      "descricao": "Preparatório para Soldado da PMMG, da prova objetiva ao teste físico.",
-      "ficha": {
-        "motivo": "Para Soldado da PMMG, com as cinco matérias da última prova: Português, Direitos Humanos, Raciocínio Lógico, Literatura e Inglês.",
-        "fatos": ["109 aulas em vídeo, com apostilas em PDF", "Simulados, últimas provas e aulas sobre o TAF", "Promete atualização depois do edital", "1 ano de acesso, certificado e 7 dias de garantia"],
-        "cuidado": "Direitos Humanos valeu 10 das 50 questões e tem só 2 aulas próprias. Os livros de Literatura podem mudar no novo edital."
-      }
-    },
-    "H104234291A": {
-      "nome": "Curso Investigador de Polícia 2027 - PCMG",
-      "produtor": "Victor Martins",
-      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/curso-investigador-de-policia-2027-pcmg/H104234291A",
-      "reservas": ["L107944066N", "M56869462K"],
-      "categoria": "cursosGerais",
-      "destaque": true,
-      "titulo": "Curso PCMG para Investigador 2027 (Victor Martins)",
-      "descricao": "Preparatório para Investigador da PCMG, com aulas ao vivo e gravadas.",
-      "ficha": {
-        "motivo": "Lista as 12 matérias da última prova de Investigador, com Raciocínio Lógico e legislação extravagante.",
-        "fatos": ["Aulas ao vivo e gravadas, com PDFs", "Simulados e aplicativo com questões comentadas", "Promete atualização depois do edital, sem custo extra", "Acesso até a data da prova e 7 dias de garantia"],
-        "cuidado": "Ainda tem poucas avaliações na Hotmart. O novo edital pode mudar as matérias."
-      }
-    },
-    "B72544234K": {
-      "nome": "Método Concurso PM - Assinatura | por Leandro Fajan",
-      "produtor": "Concurso PM | Leandro Fajan",
-      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/curso-soldado-pm-sp-2-0-por-leandro-fajan/B72544234K",
-      "reservas": ["D88155083L", "H8682838B"],
-      "categoria": "cursosPmesp",
-      "titulo": "Método Concurso PM: Soldado PMESP (Leandro Fajan)",
-      "descricao": "Preparatório para a prova de Soldado da PMESP.",
-      "ficha": {
-        "tambem": ["bmsp"],
-        "motivo": "Para a prova de Soldado da PMESP, com Português, Matemática, História, Geografia, Informática e Redação.",
-        "fatos": ["120 aulas, 21 delas de redação", "Slides das aulas em PDF e plano de estudos", "12 meses de acesso e 7 dias de garantia"],
-        "cuidado": "Na lista de aulas não vimos Administração Pública, que caiu na última prova. É uma assinatura: confira se ela se renova sozinha."
-      }
-    },
-    "L39257253W": {
-      "nome": "Preparatório Completo POLÍCIA MILITAR do Rio de Janeiro - PMRJ - Instituto Óliver",
-      "produtor": "Instituto Óliver",
-      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-on-line-completo-pm-rj/L39257253W",
-      "reservas": ["J99691940B"],
-      "categoria": "cursosGerais",
-      "titulo": "Curso completo PMERJ (Instituto Óliver)",
-      "descricao": "Preparatório para Soldado da PMERJ, da prova objetiva ao teste físico.",
-      "ficha": {
-        "motivo": "Para Soldado da PMERJ, com todas as matérias da última prova, redação e a legislação da corporação.",
-        "fatos": ["181 aulas em vídeo, com apostilas em PDF", "10 aulas de redação e simulados por matéria", "Promete atualização depois do edital", "1 ano de acesso, certificado e 7 dias de garantia"],
-        "cuidado": "É para Soldado. Não serve para o concurso de oficial (CFO), que cobra só matérias de Direito."
-      }
-    },
-    "N52138468G": {
-      "nome": "Preparatório Completo POLÍCIA MILITAR do Paraná - PMPR - Instituto Óliver",
-      "produtor": "Instituto Óliver",
-      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-on-line-completo-pm-pr/N52138468G",
-      "reservas": ["X105193593Q"],
-      "categoria": "cursosGerais",
-      "titulo": "Curso completo PMPR (Instituto Óliver)",
-      "descricao": "Preparatório para Soldado da PMPR, da prova objetiva ao teste físico.",
-      "ficha": {
-        "motivo": "Cobre as matérias gerais e as específicas da última prova, com História e Geografia do Paraná e as normas da PMPR.",
-        "fatos": ["160 aulas em vídeo, com apostilas em PDF", "Simulados por matéria e aulas sobre o TAF", "Promete atualização depois do edital", "1 ano de acesso, certificado e 7 dias de garantia"],
-        "cuidado": "Não vimos aulas de redação, que vale nota no concurso. Ainda não tem avaliações na Hotmart."
-      }
-    },
     "I106704164G": {
+      "aprovado": "2026-12-28",
+      "numero": 8109357,
       "nome": "Combo PP PE - Policial Penal (Polícia Penal do Estado de Pernambuco) - Curso Pós-Edital",
       "produtor": "Direito Simples e Objetivo",
       "pagina": "https://hotmart.com/pt-br/marketplace/produtos/hagsxd-combo-pp-pe-c69aq/I106704164G",
-      "reservas": ["U64294221E", "V102130500E"],
+      "reservas": [
+        "U64294221E",
+        "V102130500E"
+      ],
       "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-pppe-pos-edital-para-policial-penal-direito-simples-e.webp",
       "ate": "2027-03-21",
       "titulo": "Curso PPPE pós-edital para Policial Penal (Direito Simples e Objetivo)",
       "descricao": "Preparatório para a prova de Policial Penal de Pernambuco de 21/03/2027.",
       "ficha": {
         "motivo": "Feito para o edital aberto, com as matérias da prova de 21/03/2027 e redação.",
-        "fatos": ["Teoria, exercícios e revisão por questões", "3 simulados, cronogramas e edital verticalizado", "Acesso até a data da prova, no máximo 1 ano", "7 dias de garantia"],
+        "fatos": [
+          "Teoria, exercícios e revisão por questões",
+          "3 simulados, cronogramas e edital verticalizado",
+          "Acesso até a data da prova, no máximo 1 ano",
+          "7 dias de garantia"
+        ],
         "cuidado": "São muitas aulas para pouco tempo: siga o cronograma do curso. Ainda não tem avaliações na Hotmart."
       }
     },
+    "H107334219D": {
+      "aprovado": "2026-12-28",
+      "numero": 8393338,
+      "nome": "MENTORIA COLETIVA PMPE",
+      "produtor": "Em Busca da Nomeação",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/mentoria-coletiva-pmpe/H107334219D",
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/mentoria-coletiva-pmpe-em-busca-da-nomeacao.webp",
+      "destaque": true,
+      "ate": "2027-02-21",
+      "titulo": "Mentoria Coletiva PMPE (Em Busca da Nomeação)",
+      "descricao": "Orientação e cronograma de estudo em grupo para a prova da PMPE de 21/02/2027.",
+      "ficha": {
+        "motivo": "Diz o que estudar a cada dia até a prova, com foco na banca e nos assuntos que mais caíram na última seleção.",
+        "fatos": [
+          "Planilha e cronograma com sugestão diária",
+          "Revisões semanais e vídeos de reta final",
+          "Grupo de alunos no WhatsApp",
+          "7 dias de garantia"
+        ],
+        "cuidado": "É orientação: não inclui apostila em PDF nem simulados. Você precisa já ter o material de estudo."
+      }
+    },
+    "N107940877B": {
+      "aprovado": "2026-12-28",
+      "numero": 8684806,
+      "nome": "PMPE E CBMPE – CURSO DE REDAÇÃO PARA POLÍCIA MILITAR E CORPO DE BOMBEIROS MILITAR DE PERNAMBUCO (SOLDADOS E OFICIAIS – AOCP 2027)",
+      "produtor": "Prof. Pascoal",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/pmpe-curso-de-redacao-para-policia-militar-de-pernambuco-somente-soldados-instituto-aocp/N107940877B",
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-de-redacao-pmpe-e-cbmpe-2027-prof-pascoal.webp",
+      "ate": "2027-02-28",
+      "titulo": "Curso de redação PMPE e CBMPE 2027 (Prof. Pascoal)",
+      "descricao": "Redação para as provas da PMPE e do CBMPE, no formato da banca AOCP.",
+      "ficha": {
+        "motivo": "Treina só a redação, de até 20 linhas, para as provas da PM e dos Bombeiros de Pernambuco feitas pela AOCP.",
+        "fatos": [
+          "25 propostas de redação e provas antigas",
+          "Modelos de introdução, desenvolvimento e conclusão",
+          "Análise do que a banca exige na correção",
+          "7 dias de garantia"
+        ],
+        "cuidado": "Não traz as outras matérias. A página não diz se o professor corrige os seus textos: pergunte antes."
+      }
+    },
+    "L9628302E": {
+      "aprovado": "2026-12-28",
+      "numero": 287175,
+      "nome": "Preparatório Completo POLÍCIA MILITAR de Minas Gerais - PM-MG - Instituto Óliver",
+      "produtor": "Instituto Óliver",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-completo-online-2-em-1-pmmg-pcmg-2020-de-r-300-por-r-79-90/L9628302E",
+      "reservas": [
+        "K94138706P",
+        "Y88233184G"
+      ],
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-completo-pmmg-instituto-oliver.webp",
+      "titulo": "Curso completo PMMG (Instituto Óliver)",
+      "descricao": "Preparatório para Soldado da PMMG, da prova objetiva ao teste físico.",
+      "ficha": {
+        "motivo": "Para Soldado da PMMG, com as cinco matérias da última prova: Português, Direitos Humanos, Raciocínio Lógico, Literatura e Inglês.",
+        "fatos": [
+          "109 aulas em vídeo, com apostilas em PDF",
+          "Simulados, últimas provas e aulas sobre o TAF",
+          "Promete atualização depois do edital",
+          "1 ano de acesso, certificado e 7 dias de garantia"
+        ],
+        "cuidado": "Direitos Humanos valeu 10 das 50 questões e tem só 2 aulas próprias. Os livros de Literatura podem mudar no novo edital."
+      }
+    },
+    "B72544234K": {
+      "aprovado": "2026-12-28",
+      "numero": 2197630,
+      "nome": "Método Concurso PM - Assinatura | por Leandro Fajan",
+      "produtor": "Concurso PM | Leandro Fajan",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/curso-soldado-pm-sp-2-0-por-leandro-fajan/B72544234K",
+      "reservas": [
+        "D88155083L",
+        "H8682838B"
+      ],
+      "categoria": "cursosPmesp",
+      "foto": "img/HOTMART/metodo-concurso-pm-soldado-pmesp-leandro-fajan.webp",
+      "titulo": "Método Concurso PM: Soldado PMESP (Leandro Fajan)",
+      "descricao": "Preparatório para a prova de Soldado da PMESP.",
+      "ficha": {
+        "tambem": [
+          "bmsp"
+        ],
+        "motivo": "Para a prova de Soldado da PMESP, com Português, Matemática, História, Geografia, Informática e Redação.",
+        "fatos": [
+          "120 aulas, 21 delas de redação",
+          "Slides das aulas em PDF e plano de estudos",
+          "12 meses de acesso e 7 dias de garantia"
+        ],
+        "cuidado": "Na lista de aulas não vimos Administração Pública, que caiu na última prova. É uma assinatura: confira se ela se renova sozinha."
+      }
+    },
+    "R96102902Q": {
+      "aprovado": "2026-12-28",
+      "numero": 4634208,
+      "nome": "Combo PC TO - Oficial Investigador de Polícia - (OIP) (Polícia Civil do Tocantins) - Curso Pós-Edital",
+      "produtor": "Direito Simples e Objetivo",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/combo-pc-to-agente-e-escrivao-policia-civil-do-tocantins-curso-pre-edital/R96102902Q",
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-pcto-para-oficial-investigador-direito-simples-e-objet.webp",
+      "ate": "2027-04-25",
+      "titulo": "Curso PCTO para Oficial Investigador (Direito Simples e Objetivo)",
+      "descricao": "Preparatório para a prova de Oficial Investigador da PCTO de 25/04/2027.",
+      "ficha": {
+        "motivo": "Para a prova de Oficial Investigador de 25/04/2027, com Direito, Português, Informática, Contabilidade e História do Tocantins.",
+        "fatos": [
+          "Teoria, exercícios e revisão por questões",
+          "3 simulados, cronogramas e edital verticalizado",
+          "Acesso até a data da prova, no máximo 1 ano",
+          "7 dias de garantia"
+        ],
+        "cuidado": "Matemática, Estatística e Redação são prometidas, mas não estavam na lista de aulas em 28/12/2026. Pergunte quando entram."
+      }
+    },
+    "N52138468G": {
+      "aprovado": "2026-12-28",
+      "numero": 1413471,
+      "nome": "Preparatório Completo POLÍCIA MILITAR do Paraná - PMPR - Instituto Óliver",
+      "produtor": "Instituto Óliver",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-on-line-completo-pm-pr/N52138468G",
+      "reservas": [
+        "X105193593Q"
+      ],
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-completo-pmpr-instituto-oliver.webp",
+      "titulo": "Curso completo PMPR (Instituto Óliver)",
+      "descricao": "Preparatório para Soldado da PMPR, da prova objetiva ao teste físico.",
+      "ficha": {
+        "motivo": "Cobre as matérias gerais e as específicas da última prova, com História e Geografia do Paraná e as normas da PMPR.",
+        "fatos": [
+          "160 aulas em vídeo, com apostilas em PDF",
+          "Simulados por matéria e aulas sobre o TAF",
+          "Promete atualização depois do edital",
+          "1 ano de acesso, certificado e 7 dias de garantia"
+        ],
+        "cuidado": "Não vimos aulas de redação, que vale nota no concurso. Ainda não tem avaliações na Hotmart."
+      }
+    },
+    "H104234291A": {
+      "aprovado": "2026-12-28",
+      "numero": 7130663,
+      "nome": "Curso Investigador de Polícia 2027 - PCMG",
+      "produtor": "Victor Martins",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/curso-investigador-de-policia-2027-pcmg/H104234291A",
+      "reservas": [
+        "L107944066N",
+        "M56869462K"
+      ],
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-pcmg-para-investigador-2027-victor-martins.webp",
+      "destaque": true,
+      "titulo": "Curso PCMG para Investigador 2027 (Victor Martins)",
+      "descricao": "Preparatório para Investigador da PCMG, com aulas ao vivo e gravadas.",
+      "ficha": {
+        "motivo": "Lista as 12 matérias da última prova de Investigador, com Raciocínio Lógico e legislação extravagante.",
+        "fatos": [
+          "Aulas ao vivo e gravadas, com PDFs",
+          "Simulados e aplicativo com questões comentadas",
+          "Promete atualização depois do edital, sem custo extra",
+          "Acesso até a data da prova e 7 dias de garantia"
+        ],
+        "cuidado": "Ainda tem poucas avaliações na Hotmart. O novo edital pode mudar as matérias."
+      }
+    },
+    "L39257253W": {
+      "aprovado": "2026-12-28",
+      "numero": 974806,
+      "nome": "Preparatório Completo POLÍCIA MILITAR do Rio de Janeiro - PMRJ - Instituto Óliver",
+      "produtor": "Instituto Óliver",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-on-line-completo-pm-rj/L39257253W",
+      "reservas": [
+        "J99691940B"
+      ],
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-completo-pmerj-instituto-oliver.webp",
+      "titulo": "Curso completo PMERJ (Instituto Óliver)",
+      "descricao": "Preparatório para Soldado da PMERJ, da prova objetiva ao teste físico.",
+      "ficha": {
+        "motivo": "Para Soldado da PMERJ, com todas as matérias da última prova, redação e a legislação da corporação.",
+        "fatos": [
+          "181 aulas em vídeo, com apostilas em PDF",
+          "10 aulas de redação e simulados por matéria",
+          "Promete atualização depois do edital",
+          "1 ano de acesso, certificado e 7 dias de garantia"
+        ],
+        "cuidado": "É para Soldado. Não serve para o concurso de oficial (CFO), que cobra só matérias de Direito."
+      }
+    },
     "L72102401J": {
+      "aprovado": "2026-12-28",
+      "numero": 2173782,
       "nome": "CURSO POLÍCIA CIVIL 3.0 - 100% Online - plano anual",
       "produtor": "QG Concursos",
       "pagina": "https://hotmart.com/pt-br/marketplace/produtos/assinatura-curso-pcsp-2-0-100-online/L72102401J",
-      "reservas": ["N39258151U"],
+      "reservas": [
+        "N39258151U"
+      ],
       "categoria": "cursosPcsp",
+      "foto": "img/HOTMART/curso-policia-civil-3-0-para-a-pcsp-qg-concursos.webp",
       "destaque": true,
       "titulo": "Curso Polícia Civil 3.0 para a PCSP (QG Concursos)",
       "descricao": "Preparatório para cargos de nível médio e superior da PCSP.",
       "ficha": {
         "motivo": "Reúne as matérias da PCSP para cargos de nível médio e superior, com simulados separados por cargo.",
-        "fatos": ["187 aulas gravadas, com materiais em PDF", "16 simulados e uma apostila com 2.000 questões", "1 ano de acesso e 7 dias de garantia"],
+        "fatos": [
+          "187 aulas gravadas, com materiais em PDF",
+          "16 simulados e uma apostila com 2.000 questões",
+          "1 ano de acesso e 7 dias de garantia"
+        ],
         "cuidado": "Os simulados e cronogramas são de 2022 e 2023: compare com o próximo edital. É um plano anual: confira se ele se renova sozinho."
       }
     },
+    "B10824889G": {
+      "aprovado": "2026-12-28",
+      "numero": 316626,
+      "nome": "Preparatório Completo POLÍCIA PENAL de Minas Gerais - PPMG - Instituto Óliver",
+      "produtor": "Instituto Óliver",
+      "pagina": "https://hotmart.com/pt-br/marketplace/produtos/preparatorio-completo-guarda-municipal-de-bh-2019-de-r-199-00-por-r-69-90/B10824889G",
+      "categoria": "cursosGerais",
+      "foto": "img/HOTMART/curso-completo-ppmg-instituto-oliver.webp",
+      "titulo": "Curso completo PPMG (Instituto Óliver)",
+      "descricao": "Preparatório para Policial Penal de Minas Gerais, da prova objetiva ao teste físico.",
+      "ficha": {
+        "motivo": "Para Policial Penal de Minas, com Português, redação, Raciocínio Lógico, Informática, Direito, Direitos Humanos e Legislação Especial.",
+        "fatos": [
+          "166 aulas das matérias, com apostilas em PDF",
+          "Simulados, últimas provas e aulas sobre o TAF",
+          "Promete atualização depois do edital",
+          "1 ano de acesso, certificado e 7 dias de garantia"
+        ],
+        "cuidado": "O último edital é de 2025 e o acesso dura 1 ano: confirme se combina com a data do próximo concurso."
+      }
+    },
     "V53100178C": {
+      "aprovado": "2026-12-28",
+      "numero": 1442261,
       "nome": "MÉTODO DEFINITIVO PRO TAF",
       "produtor": "Método CB de Treinamentos Digitais",
       "pagina": "https://hotmart.com/pt-br/marketplace/produtos/metodo-definitivo-pro-taf/V53100178C",
-      "reservas": ["K77162623U"],
+      "reservas": [
+        "K77162623U"
+      ],
       "categoria": "cursosGerais",
+      "foto": "img/HOTMART/metodo-definitivo-pro-taf-treino-para-o-teste-fisico.webp",
       "titulo": "Método Definitivo pro TAF: treino para o teste físico",
       "descricao": "Programa de treino em vídeo e PDF para o teste físico de concursos policiais e militares.",
       "ficha": {
         "motivo": "Programa de treino para o teste físico, do iniciante ao avançado, para homens e mulheres.",
-        "fatos": ["Treinos em vídeo e PDF, montados por personal trainer", "Orientações de alimentação e dúvidas por e-mail", "7 dias de garantia"],
+        "fatos": [
+          "Treinos em vídeo e PDF, montados por personal trainer",
+          "Orientações de alimentação e dúvidas por e-mail",
+          "7 dias de garantia"
+        ],
         "cuidado": "Compare os exercícios com os do seu edital e faça uma avaliação médica antes de começar."
       }
     }

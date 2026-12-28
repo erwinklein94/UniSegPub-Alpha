@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 /* As telas do painel só abrem com login, então um id trocado passaria despercebido até alguém entrar. */
 const raiz = new URL('../', import.meta.url), ler = caminho => fs.readFileSync(new URL(caminho, raiz), 'utf8');
-const TELAS = { 'admin.html': ['admin', 'admin-hotmart'], 'admin-google-analytics.html': ['admin-google-analytics'], 'admin-produtos.html': ['admin-produtos', 'admin-shopee'] };
+const TELAS = { 'admin.html': ['admin', 'admin-hotmart'], 'admin-google-analytics.html': ['admin-google-analytics'], 'admin-produtos.html': ['admin-produtos', 'admin-shopee', 'admin-aprovados'] };
 const modulos = fs.readdirSync(new URL('js/pages/', raiz)).filter(f => /^admin.*\.js$/.test(f));
 
 test('todo id que o código do painel procura existe na tela, uma vez só', () => {

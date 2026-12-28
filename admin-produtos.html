@@ -14,8 +14,8 @@
     })();
   </script>
   <link rel="stylesheet" href="css/pages/admin.css?v=20261228painel1" />
-  <link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261228painel1" />
-  <script defer src="js/services/produtos-disponibilidade.js?v=20261228produtos1"></script>
+  <link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261228aprovados1" />
+  <script defer src="js/services/produtos-disponibilidade.js?v=20261228aprovados1"></script>
   <script defer src="js/ui/scroll-reveal.js?v=20261018geral1"></script>
 </head>
 <body>
@@ -46,6 +46,26 @@
         <article class="indicador"><h2>Cliques em 30 dias</h2><strong id="total-cliques">—</strong><p id="cliques-detalhe"></p></article>
         <article class="indicador"><h2>Produtos abertos</h2><strong id="total-abertos">—</strong><p id="abertos-detalhe"></p></article>
         <article class="indicador"><h2>Sem comissão anotada</h2><strong id="sem-comissao">—</strong><p>Falta escrever quanto cada venda rende</p></article>
+      </section>
+      <section class="cartao" id="aprovados-secao" aria-labelledby="aprovados-titulo" hidden>
+        <h2 id="aprovados-titulo">Cursos novos que você aprovou</h2><p class="subtitulo" id="aprovados-resumo"></p>
+        <div class="aprovados-corpo">
+          <ul id="aprovados-lista" class="lista-aprovados"></ul>
+          <div class="aprovados-passos" id="aprovados-passos">
+            <h3>Como conseguir os links, no computador</h3>
+            <ol>
+              <li>No Chrome, entre na sua conta da <a href="https://app.hotmart.com/market" target="_blank" rel="noopener noreferrer">Hotmart ↗</a>. Se ainda não tiver o Claude no Chrome, <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener noreferrer">instale aqui ↗</a>.</li>
+              <li>Copie a instrução e cole no Claude do Chrome. Ele pede a afiliação e anota quanto cada curso paga.
+                <button type="button" class="btn-primario" id="aprovados-copiar">Copiar instrução</button>
+                <details class="tabela-dados" id="aprovados-ver"><summary>Ler a instrução antes</summary><textarea id="aprovados-instrucao" rows="8" readonly aria-label="Instrução para o Claude do Chrome"></textarea></details></li>
+              <li><label for="aprovados-texto">Lista da Hotmart</label><textarea id="aprovados-texto" rows="5" maxlength="50000" spellcheck="false" placeholder="Cole aqui a lista que o Claude escrever"></textarea>
+                <button type="button" class="btn-suave" id="aprovados-conferir">Conferir lista</button></li>
+            </ol>
+            <ul id="aprovados-avisos" class="aprovados-avisos"></ul>
+            <p id="aprovados-estado" class="texto-ajuda" role="status" aria-live="polite"></p>
+            <button type="button" class="btn-primario" id="aprovados-salvar" hidden>Salvar</button>
+          </div>
+        </div>
       </section>
       <section id="editor-produto" class="cartao" aria-labelledby="editor-titulo" hidden>
         <h2 id="editor-titulo">Editar produto</h2>
@@ -107,6 +127,6 @@
       <footer class="rodape-admin"><span>Comissões e anotações aparecem só aqui, nunca no site.</span><span id="produtos-ultima"></span></footer>
     </main>
   </div>
-  <script type="module" src="js/pages/admin-produtos.js?v=20261228produtos1"></script>
+  <script type="module" src="js/pages/admin-produtos.js?v=20261228aprovados1"></script>
 </body>
 </html>

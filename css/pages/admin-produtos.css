@@ -16,6 +16,28 @@
 .opcoes-produto input { width: 20px; height: 20px; }
 #editor-produto { scroll-margin-top: 14px; border-color: var(--serie-1); }
 
+/* Cursos aprovados que esperam o link: lista de um lado, passo a passo do outro */
+#aprovados-secao { border-color: var(--serie-1); }
+.aprovados-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 18px 30px; align-items: start; margin-top: 14px; }
+.lista-aprovados li { display: grid; grid-template-columns: 52px minmax(0, 1fr) 132px auto; align-items: center; gap: 8px 14px; padding: 12px 0; border-top: 1px solid var(--grade); }
+.lista-aprovados img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; background: var(--plano); }
+.lista-aprovados li.conferido { margin: 0 -10px; padding-inline: 10px; background: var(--azul-suave); }
+.lista-aprovados .etiqueta { display: inline-block; margin-top: 6px; }
+.lista-aprovados .conferido .etiqueta:not(.bom, .atencao) { background: var(--superficie); }
+.aprovado-ganho { font-variant-numeric: tabular-nums; }
+.aprovado-ganho strong { font-weight: 650; }
+.aprovado-ganho small { display: block; color: var(--tinta-3); font-size: 13px; }
+.aprovados-passos { padding: 16px 18px; border-radius: 12px; background: var(--plano); min-width: 0; }
+.aprovados-passos h3 { font-size: 16px; }
+.aprovados-passos ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 16px; font-size: 14px; color: var(--tinta-2); }
+.aprovados-passos ol label { display: block; font-weight: 600; color: var(--tinta-1); }
+.aprovados-passos ol > li > button { display: flex; margin-top: 10px; }
+.aprovados-passos .tabela-dados { margin-top: 8px; border: 0; }
+.aprovados-passos textarea { display: block; width: 100%; margin-top: 6px; padding: 9px 11px; border: 1px solid var(--borda); border-radius: 9px; background: var(--superficie); color: var(--tinta-1); font-size: 16px; }
+#aprovados-instrucao { font-size: 14px; }
+.aprovados-avisos li { margin-top: 10px; padding-left: 12px; border-left: 4px solid var(--critico); font-size: 14px; overflow-wrap: anywhere; }
+#aprovados-salvar { width: 100%; margin-top: 14px; }
+
 /* Lista de produtos */
 .lista-catalogo li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 22px; padding: 13px 0; border-top: 1px solid var(--grade); }
 .produto-nome strong { font-weight: 650; overflow-wrap: anywhere; }
@@ -47,6 +69,7 @@
 .shopee-item p { font-size: 13px; color: var(--tinta-2); margin: 8px 0; }
 .shopee-item a { font-size: 14px; margin: auto 0 12px; }
 
+@media (max-width: 1000px) { .aprovados-corpo { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) {
   .filtros-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lista-catalogo li { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
@@ -54,6 +77,9 @@
   .produto-dados > div { display: flex; align-items: baseline; gap: 5px; }
 }
 @media (max-width: 600px) {
+  .lista-aprovados li { grid-template-columns: 52px minmax(0, 1fr) auto; }
+  .lista-aprovados .produto-nome { grid-column: 2 / -1; }
+  .lista-aprovados .aprovado-ganho { grid-column: 2; }
   .admin-abas { width: 100%; gap: 2px; margin-bottom: 16px; }
   .admin-abas a { flex: 1 1 auto; text-align: center; padding: 10px 6px; font-size: 14px; white-space: nowrap; }
   .editor-produtos, .shopee-filtros { grid-template-columns: minmax(0, 1fr); }
