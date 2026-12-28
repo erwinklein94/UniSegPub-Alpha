@@ -124,7 +124,7 @@ DATA_SCRIPT_ORDER = [
 ]
 
 # Páginas que só usam o catálogo não devem baixar todos os datasets.
-PRODUCT_ONLY_PAGES = ["index.html", "comparar-carreiras.html", "noticias.html", "concursos.html", "brasoes.html", "produtos.html"]
+PRODUCT_ONLY_PAGES = ["index.html", "comparar-carreiras.html", "noticias.html", "concursos.html", "brasoes.html", "produtos.html", "acoes-judiciais.html"]
 
 STATIC_DATA_CONTRACTS = {
     "js/data/portal-config.js": ["const HEADER_BRASIL_FLAG", "const INSTITUICOES_VALIDAS"],

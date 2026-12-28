@@ -1,0 +1,3062 @@
+{
+  "revisadoEm": "2026-12-28",
+  "familias": [
+    {
+      "id": "aposentadoria",
+      "titulo": "Aposentadoria e pensão",
+      "resumo": "Valor integral, reajuste, reserva, abono e pensão da família."
+    },
+    {
+      "id": "salario",
+      "titulo": "Salário e adicionais",
+      "resumo": "O que entra, o que é descontado e o que pode faltar no contracheque."
+    },
+    {
+      "id": "carreira",
+      "titulo": "Carreira e disciplina",
+      "resumo": "Promoção, punição, greve e ação coletiva."
+    },
+    {
+      "id": "concurso",
+      "titulo": "Concurso público",
+      "resumo": "Da prova até a posse."
+    }
+  ],
+  "assuntos": [
+    {
+      "id": "aposentadoria-policia-civil",
+      "familia": "aposentadoria",
+      "titulo": "Aposentadoria na Polícia Civil, na PF e na PRF",
+      "publicos": [
+        "pc",
+        "pf",
+        "prf"
+      ],
+      "situacao": "parte",
+      "resposta": "Quem completou os requisitos da lei antiga pode ter o valor integral. Já o reajuste igual ao de quem está na ativa depende da lei do estado.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 1019,
+          "titulo": "Valor integral para policial civil",
+          "texto": "O policial civil que cumpriu os requisitos da Lei Complementar 51/1985 pode se aposentar com o valor integral (integralidade), sem passar pela regra de transição da Emenda 47. O reajuste igual ao da ativa (paridade) só vale se também estiver em lei complementar. A decisão trata das regras anteriores à reforma de 2019.",
+          "processo": "RE 1.162.672/SP",
+          "julgado": "2023-09-01",
+          "encerrado": "2024-02-20"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1307,
+          "titulo": "A paridade precisa estar na lei do estado",
+          "texto": "O tribunal não pode conceder paridade a policial civil sem examinar a lei local. A decisão que faz isso é nula.",
+          "situacao": "local",
+          "processo": "RE 1.486.392/SP",
+          "julgado": "2024-06-29",
+          "encerrado": "2024-09-10"
+        },
+        {
+          "tipo": "tema",
+          "numero": 26,
+          "titulo": "A aposentadoria especial do policial é válida",
+          "texto": "O STF confirmou que a Constituição aceita a regra da Lei Complementar 51/1985, que dá ao policial uma aposentadoria com menos tempo de contribuição.",
+          "processo": "RE 567.110",
+          "encerrado": "2011-05-11"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1207,
+          "titulo": "Subir de classe não zera os cinco anos no cargo",
+          "texto": "A aposentadoria exige tempo mínimo no cargo. Mudar de classe dentro da mesma carreira não faz esse tempo começar de novo.",
+          "processo": "RE 1.322.195",
+          "julgado": "2022-04-01",
+          "encerrado": "2022-05-04"
+        },
+        {
+          "id": "lc-51-1985",
+          "tipo": "lei",
+          "norma": "Lei Complementar 51/1985",
+          "titulo": "Tempo pedido pela lei antiga",
+          "texto": "Homens: 30 anos de contribuição, com pelo menos 20 de atividade policial. Mulheres: 25 anos, com pelo menos 15 de atividade policial.",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp51.htm"
+        },
+        {
+          "id": "ec-103-policiais",
+          "tipo": "lei",
+          "norma": "Emenda Constitucional 103/2019, art. 5º",
+          "titulo": "O que mudou com a reforma de 2019",
+          "texto": "Na PF, na PRF e na Polícia Civil do DF, quem já estava na carreira precisa também de 55 anos de idade. Quem trabalhar o dobro do tempo que faltava pode sair com 53 anos (homens) ou 52 (mulheres). Para as mulheres, uma decisão provisória do STF reduz as exigências em três anos. Nos estados, a regra antiga vale até a lei local mudar.",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm"
+        }
+      ],
+      "cuidado": "A Lei Complementar 51/1985, a Lei Complementar 144/2014 e a Emenda 103/2019 levam a resultados diferentes conforme a data de entrada, o tempo de contribuição e a regra de transição. As decisões citam a Polícia Civil: na PF e na PRF, confirme com o sindicato como elas são aplicadas.",
+      "conferir": [
+        "Data de entrada na carreira e tempo total de contribuição",
+        "Tempo em atividade policial",
+        "Se o seu estado já fez a própria reforma e em que data",
+        "Se existe lei complementar que garanta a paridade"
+      ],
+      "vejaTambem": [
+        "aposentadoria-mulheres-policiais",
+        "tema-139"
+      ]
+    },
+    {
+      "id": "aposentadoria-mulheres-policiais",
+      "familia": "aposentadoria",
+      "titulo": "Mulheres policiais: três anos a menos",
+      "publicos": [
+        "pc",
+        "pf",
+        "prf"
+      ],
+      "situacao": "provisorio",
+      "resposta": "Por decisão provisória do STF, mulheres da Polícia Civil e da Polícia Federal podem se aposentar três anos antes dos homens.",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7727,
+          "titulo": "Regra igual para homens e mulheres foi suspensa",
+          "texto": "O STF suspendeu o trecho da reforma de 2019 que exigia a mesma idade de homens e mulheres. Até o Congresso aprovar outra regra, vale uma redução de três anos para as mulheres. O plenário confirmou a decisão provisória por unanimidade; falta o julgamento definitivo.",
+          "situacao": "provisorio",
+          "julgado": "2025-04-24",
+          "noticia": "stf-confirma-decisao-que-garante-aposentadoria-diferenciada-a-mulheres-policiais-civis-e-federais"
+        }
+      ],
+      "cuidado": "A decisão cita policiais civis e federais. Se você é da PRF, confirme com o RH ou com o sindicato se a redução está sendo aplicada.",
+      "conferir": [
+        "Qual regra de aposentadoria está sendo usada no seu caso",
+        "Se o seu estado já mudou a própria lei",
+        "Se o RH já aplica a redução de três anos"
+      ],
+      "vejaTambem": [
+        "adi-8068",
+        "adi-7857"
+      ]
+    },
+    {
+      "id": "aposentadoria-policia-penal",
+      "familia": "aposentadoria",
+      "titulo": "Aposentadoria na Polícia Penal",
+      "publicos": [
+        "pp"
+      ],
+      "situacao": "pendente",
+      "resposta": "O STF ainda vai decidir se quem entrou no sistema prisional até o fim de 2003 tem valor integral e reajuste igual ao da ativa.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 1469,
+          "titulo": "Valor integral e paridade para quem entrou até 2003",
+          "texto": "O caso é de São Paulo, mas a resposta vai valer para todo o país. A dúvida é se agentes penitenciários, hoje policiais penais, que entraram antes da Emenda 41, de dezembro de 2003, têm aposentadoria especial com valor integral e paridade. Ainda não há data para o julgamento.",
+          "situacao": "pendente",
+          "processo": "ARE 1.602.968/SP",
+          "aceitoEm": "2026-08-06",
+          "noticia": "stf-vai-decidir-se-agentes-penitenciarios-tem-direito-a-aposentadoria-integral-e-reajuste-igual-aos-da-ativa",
+          "novidade": {
+            "em": "2026-08-06",
+            "texto": "O STF aceitou decidir se policiais penais que entraram até 2003 têm aposentadoria com valor integral e paridade."
+          }
+        },
+        {
+          "tipo": "tema",
+          "numero": 139,
+          "titulo": "Servidor que entrou antes da Emenda 41",
+          "texto": "Quem entrou no serviço público antes da Emenda 41/2003 e se aposentou depois dela pode ter valor integral e paridade, se cumprir as regras de transição da Emenda 47/2005 (arts. 2º e 3º). Vale para servidores civis em geral.",
+          "processo": "RE 590.260/SP",
+          "julgado": "2009-06-24",
+          "encerrado": "2009-11-04"
+        },
+        {
+          "id": "cf-art-40-4b",
+          "tipo": "lei",
+          "norma": "Constituição, art. 40, § 4º-B",
+          "titulo": "Cada estado pode ter regra própria",
+          "texto": "O estado pode criar, por lei complementar, idade e tempo de contribuição diferentes para agentes penitenciários e policiais.",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        }
+      ],
+      "cuidado": "Emenda 103/2019 e leis locais mudam o resultado conforme a data de entrada, o tempo de contribuição e a regra de transição.",
+      "conferir": [
+        "Data de entrada e nome do cargo em que você entrou",
+        "Tempo de trabalho dentro do sistema prisional",
+        "Se o seu estado tem lei complementar com regra própria"
+      ],
+      "vejaTambem": [
+        "adi-5403"
+      ]
+    },
+    {
+      "id": "reserva-pm-bombeiro",
+      "familia": "aposentadoria",
+      "titulo": "Reserva e reforma de PM e bombeiro",
+      "publicos": [
+        "pm",
+        "bm"
+      ],
+      "situacao": "lei",
+      "resposta": "Para o valor integral, a regra geral pede 35 anos de serviço. Quem completou os requisitos até o fim de 2019 mantém a regra antiga.",
+      "decisoes": [
+        {
+          "id": "dl-667-valor",
+          "tipo": "lei",
+          "norma": "Decreto-Lei 667/1969, art. 24-A",
+          "titulo": "Valor integral ou proporcional",
+          "texto": "Quem pede a reserva recebe o valor integral com 35 anos de serviço, dos quais pelo menos 30 de atividade militar. Com menos tempo, o valor é proporcional. Na invalidez causada pelo serviço, é integral. O valor acompanha o reajuste da ativa, na mesma data.",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0667.htm"
+        },
+        {
+          "id": "dl-667-direito-adquirido",
+          "tipo": "lei",
+          "norma": "Decreto-Lei 667/1969, art. 24-F",
+          "titulo": "Quem já tinha completado tudo",
+          "texto": "Quem cumpriu até 31 de dezembro de 2019 o que a lei do estado pedia mantém as regras daquela época. O governo do estado podia adiar essa data para até 31 de dezembro de 2021.",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0667.htm"
+        },
+        {
+          "id": "dl-667-transicao",
+          "tipo": "lei",
+          "norma": "Decreto-Lei 667/1969, art. 24-G",
+          "titulo": "Quem ainda estava no caminho",
+          "texto": "Onde a lei pedia 30 anos ou menos, é preciso cumprir o tempo que faltava mais 17%. Também são exigidos 25 anos de atividade militar, com aumento de quatro meses para cada ano que faltava a partir de 2022, até o limite de cinco anos.",
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0667.htm"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 687,
+          "texto": "receber na reserva pelo posto ou pela graduação acima"
+        }
+      ],
+      "cuidado": "A lei do estado pode ter regras próprias para idade-limite, reserva obrigatória e promoção. O resultado depende da data de entrada, do tempo e da regra de transição.",
+      "conferir": [
+        "Tempo de serviço e tempo de atividade militar, separados",
+        "Quanto tempo faltava em 31 de dezembro de 2019",
+        "Se o seu estado adiou essa data"
+      ],
+      "vejaTambem": [
+        "adi-7777",
+        "adi-5531",
+        "adi-3663"
+      ]
+    },
+    {
+      "id": "abono-permanencia",
+      "familia": "aposentadoria",
+      "titulo": "Abono de permanência",
+      "publicos": [
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "Quem já pode se aposentar e continua trabalhando pode pedir o abono, nas regras da lei do estado.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 888,
+          "titulo": "Vale também para a aposentadoria especial",
+          "texto": "É legítimo pagar o abono a quem completou os requisitos da aposentadoria especial e escolheu continuar na ativa.",
+          "processo": "ARE 954.408/RS",
+          "julgado": "2016-04-15",
+          "encerrado": "2016-05-17"
+        },
+        {
+          "tipo": "stj",
+          "numero": 1233,
+          "titulo": "O abono entra no 13º e nas férias",
+          "texto": "O abono de permanência entra na conta do 13º salário e do adicional de férias. Os casos julgados eram de servidores federais.",
+          "processo": "REsp 1.993.530/RS",
+          "julgado": "2025-06-11",
+          "encerrado": "2026-02-10",
+          "novidade": {
+            "em": "2026-02-10",
+            "texto": "Ficou definitiva a decisão do STJ que inclui o abono de permanência no 13º e no adicional de férias de servidores federais."
+          }
+        },
+        {
+          "id": "cf-art-40-19",
+          "tipo": "lei",
+          "norma": "Constituição, art. 40, § 19",
+          "titulo": "O valor tem limite",
+          "texto": "Desde a reforma de 2019, a lei de cada estado define os critérios do abono. O valor é, no máximo, igual ao da contribuição para a previdência.",
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        }
+      ],
+      "conferir": [
+        "Data em que você completou os requisitos",
+        "Se fez o pedido ao RH e quando",
+        "O que a lei do seu estado diz sobre o valor"
+      ]
+    },
+    {
+      "id": "pensao-por-morte",
+      "familia": "aposentadoria",
+      "titulo": "Pensão por morte",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "parte",
+      "resposta": "A regra muda conforme a carreira, a data da morte e a data em que a pessoa entrou no serviço público.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 396,
+          "titulo": "Morte depois da Emenda 41, de 2003",
+          "texto": "A família tem direito ao reajuste igual ao da ativa (paridade) se a pessoa que faleceu se enquadrava na transição do art. 3º da Emenda 47/2005. O STF não reconheceu o direito ao valor integral (integralidade).",
+          "publicos": [
+            "pc",
+            "pp",
+            "pf",
+            "prf"
+          ],
+          "processo": "RE 603.580",
+          "encerrado": "2016-10-05"
+        },
+        {
+          "id": "dl-667-pensao",
+          "tipo": "lei",
+          "norma": "Decreto-Lei 667/1969, art. 24-B",
+          "titulo": "Pensão de PM e bombeiro militar",
+          "texto": "A pensão é igual à remuneração do militar e é reajustada na mesma data de quem está na ativa.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0667.htm"
+        },
+        {
+          "id": "ec-103-pensao",
+          "tipo": "lei",
+          "norma": "Emenda Constitucional 103/2019, art. 10, § 6º",
+          "titulo": "Morte por agressão em razão da função",
+          "texto": "Na PF, na PRF e na Polícia Civil do DF, a pensão é igual à remuneração do cargo e vitalícia para cônjuge ou companheiro.",
+          "publicos": [
+            "pc",
+            "pf",
+            "prf"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm"
+        },
+        {
+          "id": "lei-14735-pensao",
+          "tipo": "lei",
+          "norma": "Lei 14.735/2023, art. 30, § 9º",
+          "titulo": "Lei Orgânica das Polícias Civis",
+          "texto": "Prevê pensão igual à remuneração da classe mais alta do cargo quando a morte vem de agressão, de doença contraída no trabalho ou da função policial. A aplicação depende da lei de cada estado.",
+          "publicos": [
+            "pc"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm"
+        }
+      ],
+      "conferir": [
+        "Data da morte e data de entrada no serviço público",
+        "Causa da morte e registro do acidente em serviço",
+        "Lei de pensão que valia no estado na data da morte"
+      ],
+      "vejaTambem": [
+        "adi-4507"
+      ]
+    },
+    {
+      "id": "licenca-premio-ferias",
+      "familia": "salario",
+      "titulo": "Licença-prêmio e férias que não foram tiradas",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "parte",
+      "resposta": "Quem já se aposentou pode pedir em dinheiro o que não tirou. Para quem está na ativa, o STF ainda não decidiu.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 635,
+          "titulo": "Aposentados podem receber em dinheiro",
+          "texto": "Quem se aposentou ou saiu do serviço sem tirar férias, ou sem usar outro direito que vale dinheiro, pode receber o valor. Para quem continua na ativa, o julgamento não terminou: em setembro de 2025, o caso foi mandado para o plenário presencial.",
+          "situacao": "parte",
+          "processo": "ARE 721.001/RJ",
+          "julgado": "2013-03-01"
+        },
+        {
+          "tipo": "stj",
+          "numero": 516,
+          "titulo": "O prazo conta da aposentadoria",
+          "texto": "O prazo de cinco anos para pedir na Justiça a licença-prêmio em dinheiro começa na data da aposentadoria.",
+          "processo": "REsp 1.254.456/PE",
+          "julgado": "2012-04-25",
+          "encerrado": "2012-06-04"
+        },
+        {
+          "tipo": "stj",
+          "numero": 1086,
+          "titulo": "Servidor federal aposentado",
+          "texto": "Pode receber em dinheiro a licença-prêmio que não tirou nem usou para contar tempo. Não precisa provar que deixou de tirar por necessidade do serviço, nem ter pedido antes.",
+          "publicos": [
+            "pf",
+            "prf"
+          ],
+          "processo": "REsp 1.854.662/CE",
+          "julgado": "2022-06-22",
+          "encerrado": "2023-02-13"
+        },
+        {
+          "tipo": "tema",
+          "numero": 975,
+          "titulo": "O teto entra na conta",
+          "texto": "O cálculo da licença-prêmio em dinheiro usa a remuneração já limitada ao teto do funcionalismo. O caso era de São Paulo, mas a regra vale para todos.",
+          "processo": "RE 1.167.842",
+          "encerrado": "2024-12-20"
+        }
+      ],
+      "cuidado": "É preciso provar que a licença ou as férias não foram tiradas e que você se aposentou ou saiu do serviço.",
+      "conferir": [
+        "Certidão do RH com os períodos que não foram tirados",
+        "Se algum período foi contado em dobro para a aposentadoria",
+        "Data da aposentadoria ou da saída"
+      ],
+      "vejaTambem": [
+        "lei-mg-5301",
+        "lei-mg-129"
+      ]
+    },
+    {
+      "id": "tempo-pandemia",
+      "familia": "salario",
+      "titulo": "Tempo de serviço da pandemia (2020 e 2021)",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "lei",
+      "resposta": "O período voltou a contar para quem é da segurança pública. O pagamento dos atrasados depende de lei do estado.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 1137,
+          "titulo": "O congelamento foi válido",
+          "texto": "O STF aceitou o art. 8º da Lei Complementar 173/2020, que suspendeu até o fim de 2021 a contagem de tempo para adicionais e licença-prêmio.",
+          "processo": "RE 1.311.742",
+          "julgado": "2021-04-16",
+          "encerrado": "2021-06-03"
+        },
+        {
+          "id": "lc-191-2022",
+          "tipo": "lei",
+          "norma": "Lei Complementar 191/2022",
+          "titulo": "Saúde e segurança voltaram a contar",
+          "texto": "O tempo passou a contar para anuênio, triênio, quinquênio, licença-prêmio e direitos parecidos. O pagamento começou em 1º de janeiro de 2022, sem atrasados.",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp191.htm"
+        },
+        {
+          "id": "lc-226-2026",
+          "tipo": "lei",
+          "norma": "Lei Complementar 226/2026",
+          "titulo": "O estado pode pagar os atrasados",
+          "texto": "Desde 12 de janeiro de 2026, cada estado pode aprovar lei para pagar o que ficou para trás entre 28 de maio de 2020 e 31 de dezembro de 2021, se houver orçamento.",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp226.htm",
+          "novidade": {
+            "em": "2026-01-12",
+            "texto": "Lei federal permitiu que os estados paguem os atrasados do tempo congelado na pandemia."
+          }
+        }
+      ],
+      "conferir": [
+        "Se o período já aparece na sua ficha funcional",
+        "Se o seu estado aprovou lei para pagar os atrasados"
+      ]
+    },
+    {
+      "id": "quinquenio-sexta-parte",
+      "familia": "salario",
+      "titulo": "Quinquênio, anuênio e sexta-parte",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "local",
+      "resposta": "Esses adicionais só existem onde a lei do estado prevê. E um adicional não pode ser calculado em cima de outro.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 24,
+          "titulo": "Sem efeito cascata",
+          "texto": "Um adicional não pode entrar no cálculo de outro. O servidor não tem direito a manter a forma antiga da conta, mas o total que recebe não pode diminuir.",
+          "processo": "RE 563.708",
+          "encerrado": "2013-11-04"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 563,
+          "texto": "quais verbas entram no cálculo da sexta-parte"
+        },
+        {
+          "tema": 702,
+          "texto": "quais verbas entram no cálculo do quinquênio"
+        }
+      ],
+      "conferir": [
+        "Qual lei do estado cria o adicional",
+        "Data em que você completou cada período",
+        "Quais verbas entram na conta no seu holerite"
+      ],
+      "vejaTambem": [
+        "lei-sp-constituicao-129",
+        "tempo-pandemia"
+      ]
+    },
+    {
+      "id": "noturno-hora-extra",
+      "familia": "salario",
+      "titulo": "Adicional noturno, plantão e hora extra",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "parte",
+      "resposta": "Para PM e bombeiro, o noturno só é devido se estiver na Constituição do estado. Nas outras carreiras, depende da lei e da escala cumprida.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 1038,
+          "titulo": "Adicional noturno de PM e bombeiro militar",
+          "texto": "A Constituição Federal não garante esse adicional aos militares estaduais. Ele só é devido se estiver escrito na Constituição do estado ou, no DF, na Lei Orgânica.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "processo": "RE 970.823/RS",
+          "encerrado": "2020-09-22"
+        },
+        {
+          "tipo": "tema",
+          "numero": 514,
+          "titulo": "Mais horas com o mesmo salário",
+          "texto": "Aumentar a jornada sem aumentar a remuneração desrespeita a regra da Constituição que proíbe reduzir o salário do servidor.",
+          "processo": "ARE 660.010/PR",
+          "julgado": "2014-10-30",
+          "encerrado": "2015-03-03"
+        },
+        {
+          "id": "lei-14735-jornada",
+          "tipo": "lei",
+          "norma": "Lei 14.735/2023, art. 30, XIX",
+          "titulo": "Jornada na Polícia Civil",
+          "texto": "A lei nacional limita a carga horária a 40 horas por semana e garante as horas extras. Os detalhes ficam na lei de cada estado.",
+          "publicos": [
+            "pc"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 276,
+          "texto": "adicional noturno de policial civil que trabalha em plantão",
+          "publicos": [
+            "pc"
+          ]
+        },
+        {
+          "tema": 1163,
+          "texto": "número usado para calcular o valor da hora extra"
+        }
+      ],
+      "cuidado": "Não basta a lei prever. É preciso provar a escala, a ordem de serviço, a designação e o trabalho cumprido.",
+      "conferir": [
+        "Escalas e ordens de serviço",
+        "O que a lei do estado diz sobre plantão e jornada extra",
+        "Holerites do mesmo período das escalas"
+      ],
+      "vejaTambem": [
+        "adi-5404",
+        "adi-7469",
+        "adi-7356"
+      ]
+    },
+    {
+      "id": "insalubridade",
+      "familia": "salario",
+      "titulo": "Insalubridade e periculosidade",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "local",
+      "resposta": "O direito e o valor dependem da lei do estado e de laudo. Trabalhar na corporação, por si só, não garante o adicional.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 942,
+          "titulo": "Tempo insalubre na aposentadoria",
+          "texto": "O tempo trabalhado em condição prejudicial à saúde até a reforma de novembro de 2019 pode ser convertido em tempo comum. Depois disso, depende de lei complementar do estado ou da União.",
+          "publicos": [
+            "pc",
+            "pp",
+            "pf",
+            "prf"
+          ],
+          "processo": "RE 1.014.286",
+          "encerrado": "2021-08-04"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 1264,
+          "texto": "requisitos para receber o adicional de insalubridade"
+        }
+      ],
+      "cuidado": "O adicional exige laudo técnico, com o grau e a data de início. Ele não decorre só do local em que a pessoa está lotada.",
+      "conferir": [
+        "Laudo do seu local de trabalho",
+        "Lei do estado que cria o adicional e define o percentual",
+        "Data em que a exposição começou"
+      ],
+      "vejaTambem": [
+        "tema-448",
+        "tjsp-irdr-36"
+      ]
+    },
+    {
+      "id": "descontos-contracheque",
+      "familia": "salario",
+      "titulo": "Descontos de previdência e saúde",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "O STF já fixou limites para o desconto da previdência e para a cobrança de plano de saúde. As regras de civis e militares são diferentes.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 163,
+          "titulo": "Previdência não incide sobre tudo",
+          "texto": "Não se desconta previdência do servidor civil sobre verba que não vai para a aposentadoria, como terço de férias, hora extra, adicional noturno e insalubridade.",
+          "publicos": [
+            "pc",
+            "pp",
+            "pf",
+            "prf"
+          ],
+          "processo": "RE 593.068/SC",
+          "julgado": "2018-10-11",
+          "encerrado": "2019-04-16"
+        },
+        {
+          "id": "dl-667-contribuicao",
+          "tipo": "lei",
+          "norma": "Decreto-Lei 667/1969, art. 24-C",
+          "titulo": "Desconto de PM e bombeiro militar",
+          "texto": "A contribuição é calculada sobre toda a remuneração, inclusive de inativos e pensionistas. Desde janeiro de 2025, o estado pode mudar o percentual por lei, dentro dos limites da lei federal.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del0667.htm"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1177,
+          "titulo": "O percentual é definido pelo estado",
+          "texto": "O percentual cobrado de militares inativos e pensionistas vem da lei do estado, e não da Lei federal 13.954/2019. O que foi recolhido pela lei federal até 1º de janeiro de 2023 foi mantido. A decisão não se aplica ao DF.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "processo": "RE 1.338.750/SC",
+          "julgado": "2021-10-22",
+          "encerrado": "2025-03-21"
+        },
+        {
+          "tipo": "tema",
+          "numero": 55,
+          "titulo": "Plano de saúde é opcional",
+          "texto": "O estado só pode cobrar contribuição para a saúde de quem aderiu ao plano. Obrigatória é apenas a da previdência.",
+          "processo": "RE 573.540/MG",
+          "julgado": "2010-04-14",
+          "encerrado": "2010-06-23"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1226,
+          "titulo": "Percentual maior para salários maiores",
+          "texto": "O STF ainda vai decidir se vale a cobrança progressiva criada para servidores federais na reforma de 2019. O caso saiu da pauta em outubro de 2026 e não tem nova data.",
+          "situacao": "pendente",
+          "publicos": [
+            "pf",
+            "prf"
+          ],
+          "processo": "RE 1.384.562"
+        }
+      ],
+      "conferir": [
+        "Quais verbas entram na base do desconto",
+        "Percentual e lei citados no holerite",
+        "Se você assinou a adesão ao plano de saúde"
+      ],
+      "vejaTambem": [
+        "adpf-1184",
+        "adi-6496",
+        "ss-5412",
+        "adi-5368",
+        "aco-3455",
+        "tema-1397"
+      ]
+    },
+    {
+      "id": "auxilios",
+      "familia": "salario",
+      "titulo": "Auxílio-alimentação, moradia, uniforme e outros",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "local",
+      "resposta": "Cada auxílio depende da lei do estado. O auxílio-alimentação não se estende a quem está aposentado.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 1359,
+          "titulo": "Vale o que está na lei local",
+          "texto": "A existência, os requisitos e o valor de auxílios e vantagens do servidor são discutidos com base na lei local e nas provas de cada caso. O STF não reexamina essa discussão.",
+          "situacao": "local",
+          "processo": "ARE 1.493.366",
+          "julgado": "2024-11-19",
+          "encerrado": "2024-12-07"
+        },
+        {
+          "tipo": "sv",
+          "numero": 55,
+          "titulo": "Auxílio-alimentação e aposentadoria",
+          "texto": "O direito ao auxílio-alimentação não se estende aos servidores inativos.",
+          "link": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=3014"
+        }
+      ],
+      "conferir": [
+        "Qual lei cria o auxílio e quem ela inclui",
+        "Se o auxílio é para todos ou só para certas situações",
+        "Se a lei fixa valor e forma de reajuste"
+      ],
+      "vejaTambem": [
+        "lei-sc-18796"
+      ]
+    },
+    {
+      "id": "reajuste-isonomia",
+      "familia": "salario",
+      "titulo": "Reajuste anual e salário igual ao de outra carreira",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "A Justiça não pode dar aumento nem igualar salários de carreiras diferentes. Isso só acontece por lei.",
+      "decisoes": [
+        {
+          "tipo": "sv",
+          "numero": 37,
+          "titulo": "Sem aumento por igualdade",
+          "texto": "O Judiciário não pode aumentar o salário de servidores com o argumento de que outra carreira ganha mais.",
+          "link": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1961"
+        },
+        {
+          "tipo": "tema",
+          "numero": 19,
+          "titulo": "Falta de revisão anual não gera indenização",
+          "texto": "O governo que não envia o projeto da revisão anual não precisa indenizar os servidores, mas deve explicar os motivos.",
+          "processo": "RE 565.089",
+          "julgado": "2019-09-25",
+          "encerrado": "2021-09-10"
+        },
+        {
+          "tipo": "tema",
+          "numero": 624,
+          "titulo": "A Justiça não escolhe o índice",
+          "texto": "O Judiciário não pode obrigar o governo a enviar o projeto de revisão nem fixar o índice.",
+          "processo": "RE 843.112",
+          "encerrado": "2020-11-13"
+        },
+        {
+          "tipo": "tema",
+          "numero": 864,
+          "titulo": "A revisão precisa estar no orçamento",
+          "texto": "A revisão geral anual depende de previsão na lei de diretrizes orçamentárias e na lei do orçamento.",
+          "processo": "RE 905.357",
+          "encerrado": "2020-02-18"
+        },
+        {
+          "tipo": "tema",
+          "numero": 41,
+          "titulo": "A forma do salário pode mudar",
+          "texto": "O servidor não tem direito a manter a mesma composição do salário, desde que o total não diminua.",
+          "processo": "RE 563.965/RN",
+          "julgado": "2009-02-11",
+          "encerrado": "2009-08-12"
+        }
+      ],
+      "cuidado": "Uma tabela nova, sozinha, não significa diferença a receber. É preciso apontar o erro de enquadramento, a data e a verba.",
+      "conferir": [
+        "Se a lei que prometeu o reajuste está em vigor",
+        "Se o total do seu salário caiu depois de uma mudança de tabela",
+        "Se você foi colocado na classe certa"
+      ],
+      "vejaTambem": [
+        "tema-806",
+        "tema-984",
+        "adpf-1303",
+        "adi-5297"
+      ]
+    },
+    {
+      "id": "urv",
+      "familia": "salario",
+      "titulo": "URV: a conversão dos salários em 1994",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "A diferença pode ter existido, mas deixa de ser devida quando uma lei reorganiza os salários da carreira.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 5,
+          "titulo": "Até quando a diferença vale",
+          "texto": "É inconstitucional a lei estadual que converteu os salários de um jeito diferente da Lei federal 8.880/1994. A parcela deixa de ser devida quando a carreira passa por uma reestruturação de salários.",
+          "processo": "RE 561.836/RN",
+          "julgado": "2013-09-26",
+          "encerrado": "2016-04-12"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 913,
+          "texto": "se uma lei do estado foi ou não a reestruturação que encerra a diferença"
+        }
+      ],
+      "cuidado": "É um tema antigo. Depende de perícia contábil, do prazo de cinco anos e de saber se a diferença já foi absorvida. Não é automático.",
+      "conferir": [
+        "Holerites da época da conversão, em 1994",
+        "Data das leis que mudaram a tabela da carreira",
+        "Se já existe ação do sindicato ou da associação"
+      ],
+      "vejaTambem": [
+        "stj-3"
+      ]
+    },
+    {
+      "id": "valor-recebido-por-engano",
+      "familia": "salario",
+      "titulo": "Recebi a mais: preciso devolver?",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "Depende do erro. Se o governo interpretou mal a lei e você agiu de boa-fé, não devolve.",
+      "decisoes": [
+        {
+          "tipo": "stj",
+          "numero": 531,
+          "titulo": "Erro na interpretação da lei",
+          "texto": "Quem recebeu de boa-fé porque o governo interpretou mal a lei não precisa devolver.",
+          "processo": "REsp 1.244.182/PB",
+          "julgado": "2012-10-10",
+          "encerrado": "2012-11-21"
+        },
+        {
+          "tipo": "stj",
+          "numero": 1009,
+          "titulo": "Erro de cálculo ou de sistema",
+          "texto": "Em regra, é preciso devolver. A exceção é provar a boa-fé: que não dava para perceber o erro. Vale para processos iniciados a partir de 19 de maio de 2021.",
+          "processo": "REsp 1.769.306/AL",
+          "julgado": "2021-03-10",
+          "encerrado": "2022-02-04"
+        }
+      ],
+      "conferir": [
+        "O aviso do órgão e o motivo do desconto",
+        "Se você teve chance de se defender antes do desconto",
+        "Holerites do período em que o valor veio a mais"
+      ]
+    },
+    {
+      "id": "promocao-progressao",
+      "familia": "carreira",
+      "titulo": "Promoção e progressão atrasadas",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "parte",
+      "resposta": "Quem cumpriu os requisitos da progressão não pode ser barrado pelo limite de gastos. A promoção depende da lei da carreira.",
+      "decisoes": [
+        {
+          "tipo": "stj",
+          "numero": 1075,
+          "titulo": "Limite de gastos não barra a progressão",
+          "texto": "É ilegal negar a progressão a quem cumpriu todos os requisitos com o argumento de que o governo atingiu o limite de gastos com pessoal.",
+          "processo": "REsp 1.878.849/TO",
+          "julgado": "2022-02-24",
+          "encerrado": "2022-05-16"
+        },
+        {
+          "tipo": "sv",
+          "numero": 43,
+          "titulo": "Mudar de carreira exige concurso",
+          "texto": "Não é possível passar, sem novo concurso, para um cargo que não faz parte da carreira em que a pessoa entrou.",
+          "link": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2348"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 375,
+          "texto": "requisitos de promoção na PM",
+          "publicos": [
+            "pm"
+          ]
+        },
+        {
+          "tema": 954,
+          "texto": "promoção com efeito retroativo"
+        },
+        {
+          "tema": 1131,
+          "texto": "prazo para o militar reclamar de ter sido passado para trás",
+          "publicos": [
+            "pm",
+            "bm"
+          ]
+        },
+        {
+          "tema": 1384,
+          "texto": "uso do tempo nas Forças Armadas"
+        },
+        {
+          "tema": 1385,
+          "texto": "progressão quando o órgão não fez a avaliação"
+        },
+        {
+          "tema": 1416,
+          "texto": "enquadramento durante o curso de formação"
+        }
+      ],
+      "cuidado": "O mandado de segurança tem prazo de 120 dias, contados do dia em que você tomou conhecimento do ato.",
+      "conferir": [
+        "Data em que você completou cada requisito",
+        "Lista de antiguidade ou de merecimento",
+        "Se havia vaga e se a avaliação foi feita"
+      ],
+      "vejaTambem": [
+        "tema-1461",
+        "adi-7903",
+        "adi-7578",
+        "adi-7226",
+        "stj-5"
+      ]
+    },
+    {
+      "id": "leis-organicas",
+      "familia": "carreira",
+      "titulo": "Leis nacionais da PM, dos bombeiros e da Polícia Civil",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc"
+      ],
+      "situacao": "lei",
+      "resposta": "Desde 2023 existem regras nacionais para essas carreiras. Salário, vagas e critérios de promoção continuam na lei do estado.",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7893,
+          "titulo": "O STF manteve a lei das PMs e dos bombeiros",
+          "texto": "Por unanimidade, o STF manteve as regras nacionais sobre quadros, acesso e promoção (arts. 15 e 40 da Lei 14.751/2023). O estado continua definindo efetivo, vagas, critérios e salário.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "julgado": "2026-09-18",
+          "encerrado": "2026-10-28",
+          "noticia": "supremo-mantem-norma-nacional-sobre-estrutura-das-pms-e-dos-bombeiros",
+          "novidade": {
+            "em": "2026-09-18",
+            "texto": "O STF manteve a lei nacional das PMs e dos bombeiros militares."
+          }
+        },
+        {
+          "id": "lei-14751-quadros",
+          "tipo": "lei",
+          "norma": "Lei 14.751/2023, art. 40",
+          "titulo": "Prazo para escolher o quadro",
+          "texto": "Oficiais que vieram das praças tiveram 180 dias, contados da publicação da lei, em dezembro de 2023, para escolher entre o quadro em que estavam e o Quadro de Oficiais Especialistas.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14751.htm"
+        },
+        {
+          "id": "lei-14735-formacao",
+          "tipo": "lei",
+          "norma": "Lei 14.735/2023, art. 22",
+          "titulo": "Ajuda de custo no curso de formação da Polícia Civil",
+          "texto": "Quando paga, não pode ser menor que 50% da remuneração da classe inicial do cargo, na forma da lei do estado.",
+          "publicos": [
+            "pc"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm"
+        }
+      ],
+      "conferir": [
+        "Se o seu estado já adaptou a lei da carreira",
+        "Em que quadro você está e se fez a opção no prazo"
+      ],
+      "vejaTambem": [
+        "adi-7783",
+        "lei-14735-jornada",
+        "adi-7855"
+      ]
+    },
+    {
+      "id": "punicao-exclusao",
+      "familia": "carreira",
+      "titulo": "Punição, processo disciplinar e exclusão",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "O processo administrativo não precisa esperar o fim do processo criminal. Mas prova ilícita não pode ser usada.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 565,
+          "titulo": "Exclusão antes do fim da ação penal",
+          "texto": "O policial militar pode ser excluído em processo administrativo mesmo que a ação penal sobre o mesmo fato ainda esteja em andamento.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "processo": "ARE 691.306",
+          "julgado": "2012-08-24",
+          "encerrado": "2012-09-21"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1200,
+          "titulo": "Perda do posto ou da graduação",
+          "texto": "A condenação por crime comum ou militar pode levar à perda da graduação da praça, já na sentença. O Tribunal de Justiça Militar, onde existe, ou o Tribunal de Justiça também pode decidir a perda do posto ou da graduação em processo próprio, a pedido do Ministério Público.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "processo": "ARE 1.320.744/DF",
+          "encerrado": "2023-08-08"
+        },
+        {
+          "tipo": "tema",
+          "numero": 358,
+          "titulo": "Reforma não é decidida nesse processo",
+          "texto": "O tribunal que julga a perda do posto ou da graduação não pode, no mesmo processo, conceder a reforma.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "processo": "RE 601.146/MS",
+          "encerrado": "2020-11-10"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1238,
+          "titulo": "Prova ilícita não vale",
+          "texto": "Prova que a Justiça considerou ilícita não pode ser usada em processo administrativo.",
+          "processo": "ARE 1.316.369/DF",
+          "julgado": "2022-12-09",
+          "encerrado": "2024-09-03"
+        },
+        {
+          "tipo": "sv",
+          "numero": 5,
+          "titulo": "Defesa sem advogado",
+          "texto": "A falta de advogado no processo disciplinar, por si só, não desrespeita a Constituição.",
+          "link": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1199"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 6595,
+          "titulo": "Prisão disciplinar",
+          "texto": "O STF derrubou a Lei 13.967/2019, que proibia a prisão disciplinar de PMs e bombeiros militares.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "julgado": "2022-05-20",
+          "encerrado": "2022-08-16",
+          "noticia": "stf-derruba-norma-federal-que-proibia-prisao-disciplinar-de-policiais-e-bombeiros-militares"
+        }
+      ],
+      "cuidado": "Os prazos de defesa e de recurso costumam ser curtos. Guarde a intimação e anote o dia em que a recebeu.",
+      "conferir": [
+        "Portaria que abriu o processo",
+        "Se houve prazo para se defender e indicar testemunhas",
+        "Data em que a punição foi publicada"
+      ]
+    },
+    {
+      "id": "greve-acao-coletiva",
+      "familia": "carreira",
+      "titulo": "Greve, sindicato e ação coletiva",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "Policiais não podem fazer greve. Sindicato e associação podem ir à Justiça, mas com regras diferentes.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 541,
+          "titulo": "Greve é proibida na segurança pública",
+          "texto": "A proibição vale para policiais civis e para todos os servidores que atuam diretamente na segurança pública. O governo é obrigado a participar da mediação pedida pelas entidades da categoria.",
+          "processo": "ARE 654.432",
+          "encerrado": "2018-10-04"
+        },
+        {
+          "id": "cf-art-142",
+          "tipo": "lei",
+          "norma": "Constituição, art. 142, § 3º, IV, e art. 42, § 1º",
+          "titulo": "Militares não têm sindicato nem greve",
+          "texto": "A proibição vale também para PMs e bombeiros militares. Por isso, a categoria costuma se organizar em associações.",
+          "publicos": [
+            "pm",
+            "bm"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+        },
+        {
+          "tipo": "tema",
+          "numero": 823,
+          "titulo": "O sindicato defende toda a categoria",
+          "texto": "Ele pode ir à Justiça por todos, sem precisar da autorização de cada pessoa.",
+          "publicos": [
+            "pc",
+            "pp",
+            "pf",
+            "prf"
+          ],
+          "processo": "RE 883.642",
+          "julgado": "2015-06-19",
+          "encerrado": "2015-08-11"
+        },
+        {
+          "tipo": "tema",
+          "numero": 82,
+          "titulo": "A associação precisa de autorização",
+          "texto": "Na ação comum, a associação precisa de autorização expressa dos associados, que pode ser dada em assembleia. Só pode cobrar depois quem estava na lista entregue no começo do processo.",
+          "processo": "RE 573.232",
+          "encerrado": "2014-10-28"
+        },
+        {
+          "tipo": "tema",
+          "numero": 499,
+          "titulo": "Quem a ação da associação alcança",
+          "texto": "Na ação coletiva comum, a decisão vale para quem já era filiado na data da ação, morava na área do juiz e estava na lista.",
+          "processo": "RE 612.043",
+          "encerrado": "2018-08-14"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1119,
+          "titulo": "Mandado de segurança coletivo",
+          "texto": "Aqui a regra é mais aberta. Para cobrar os atrasados, não é preciso autorização, nome na lista nem filiação anterior.",
+          "processo": "ARE 1.293.130/SP",
+          "julgado": "2020-12-18",
+          "encerrado": "2022-03-10"
+        }
+      ],
+      "conferir": [
+        "Que tipo de ação a entidade usou",
+        "Se o seu nome está na lista",
+        "A data da sua filiação"
+      ],
+      "vejaTambem": [
+        "stj-1056"
+      ]
+    },
+    {
+      "id": "concurso-provas-eliminacao",
+      "familia": "concurso",
+      "titulo": "Eliminação em prova, exame ou investigação",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "A banca precisa seguir a lei e o edital e explicar o motivo. A Justiça não refaz a prova, mas pode corrigir ilegalidade.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 338,
+          "titulo": "O que o exame psicológico precisa ter",
+          "texto": "Só elimina se estiver previsto em lei e no edital e se usar critérios objetivos.",
+          "grupo": "Exame psicológico",
+          "processo": "AI 758.533",
+          "julgado": "2010-06-23",
+          "encerrado": "2010-08-25"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1009,
+          "titulo": "Exame anulado precisa ser refeito",
+          "texto": "Se a Justiça anular o exame por falta de critérios objetivos, o candidato tem de fazer outro para seguir no concurso.",
+          "grupo": "Exame psicológico",
+          "processo": "RE 1.133.146",
+          "julgado": "2018-09-21",
+          "encerrado": "2018-10-04"
+        },
+        {
+          "tipo": "tema",
+          "numero": 335,
+          "titulo": "Sem segunda chamada",
+          "texto": "Não há direito a remarcar o teste físico por problema pessoal, mesmo de saúde, a não ser que o edital permita.",
+          "grupo": "Teste físico",
+          "processo": "RE 630.733",
+          "julgado": "2013-05",
+          "encerrado": "2014-02-20"
+        },
+        {
+          "tipo": "tema",
+          "numero": 973,
+          "titulo": "Gestante pode remarcar",
+          "texto": "A candidata grávida na época do teste pode fazer em outra data, mesmo que o edital não preveja.",
+          "grupo": "Teste físico",
+          "processo": "RE 1.058.333",
+          "julgado": "2018-11-21",
+          "encerrado": "2020-08-22"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1424,
+          "titulo": "Altura mínima",
+          "texto": "Só vale se houver lei e se seguir o parâmetro do Exército: 1,60 m para homens e 1,55 m para mulheres.",
+          "grupo": "Altura, idade e tatuagem",
+          "processo": "RE 1.469.887",
+          "julgado": "2025-09-13",
+          "encerrado": "2025-10-14"
+        },
+        {
+          "tipo": "tema",
+          "numero": 646,
+          "titulo": "Limite de idade",
+          "texto": "Só é válido quando a natureza do cargo justifica.",
+          "grupo": "Altura, idade e tatuagem",
+          "processo": "ARE 678.112",
+          "julgado": "2013-04-26",
+          "encerrado": "2013-05-29"
+        },
+        {
+          "tipo": "tema",
+          "numero": 838,
+          "titulo": "Tatuagem",
+          "texto": "O edital não pode barrar tatuagem, a não ser que o conteúdo desrespeite valores da Constituição.",
+          "grupo": "Altura, idade e tatuagem",
+          "processo": "RE 898.450",
+          "julgado": "2016-08-17",
+          "encerrado": "2017-06-28"
+        },
+        {
+          "tipo": "tema",
+          "numero": 22,
+          "titulo": "Responder a processo não elimina",
+          "texto": "O edital não pode barrar candidato só porque ele responde a inquérito ou ação penal, a não ser que haja lei adequada prevendo isso.",
+          "grupo": "Investigação social e saúde",
+          "processo": "RE 560.900",
+          "julgado": "2020-02-06",
+          "encerrado": "2020-09-01"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1015,
+          "titulo": "Doença grave já tratada",
+          "texto": "É inconstitucional impedir a posse de quem teve doença grave, mas não tem sintoma que incapacite nem restrição importante para o trabalho.",
+          "grupo": "Investigação social e saúde",
+          "processo": "RE 886.131",
+          "julgado": "2023-11-30",
+          "encerrado": "2024-04-16"
+        },
+        {
+          "tipo": "tema",
+          "numero": 485,
+          "titulo": "Nota e gabarito",
+          "texto": "A Justiça não substitui a banca para corrigir resposta ou nota, salvo em caso de ilegalidade ou inconstitucionalidade.",
+          "grupo": "Prova, corte e cotas",
+          "processo": "RE 632.853",
+          "julgado": "2015-04-23",
+          "encerrado": "2015-08-14"
+        },
+        {
+          "tipo": "tema",
+          "numero": 376,
+          "titulo": "Nota de corte entre as fases",
+          "texto": "O edital pode limitar quantas pessoas passam para a fase seguinte, mesmo que tenham atingido a nota mínima.",
+          "grupo": "Prova, corte e cotas",
+          "processo": "RE 635.739",
+          "encerrado": "2014-10-15"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1420,
+          "titulo": "Comissão que confere a autodeclaração",
+          "texto": "A Justiça pode controlar a decisão da comissão das cotas raciais, para garantir o direito de defesa. Os critérios dependem do edital.",
+          "grupo": "Prova, corte e cotas",
+          "processo": "ARE 1.553.243",
+          "julgado": "2025-09-06",
+          "encerrado": "2026-11-19"
+        }
+      ],
+      "cuidado": "Cada caso depende do edital, do motivo escrito da eliminação, dos laudos e do prazo de recurso.",
+      "conferir": [
+        "Item do edital usado para eliminar",
+        "Cópia do laudo, da ficha do teste ou da correção",
+        "Data em que o resultado foi publicado"
+      ]
+    },
+    {
+      "id": "concurso-vagas-mulheres",
+      "familia": "concurso",
+      "titulo": "Vagas para mulheres na PM e nos bombeiros",
+      "publicos": [
+        "pm",
+        "bm"
+      ],
+      "situacao": "decidido",
+      "resposta": "O STF derrubou, estado por estado, leis que limitavam as vagas das mulheres. Elas podem disputar todas as vagas.",
+      "introducao": "Onde a lei falava em um percentual para mulheres, o número deixou de valer ou passou a ser um mínimo: nunca pode ser um limite. Em geral, as decisões preservam os concursos que já tinham terminado. Veja o que foi decidido em cada lugar:",
+      "serie": "mulheres",
+      "decisoes": [],
+      "conferir": [
+        "Se o edital separa vagas por sexo",
+        "Se o concurso ainda estava em andamento na data da decisão"
+      ]
+    },
+    {
+      "id": "concurso-nomeacao-posse",
+      "familia": "concurso",
+      "titulo": "Nomeação e posse",
+      "publicos": [
+        "pm",
+        "bm",
+        "pc",
+        "pp",
+        "pf",
+        "prf"
+      ],
+      "situacao": "decidido",
+      "resposta": "Quem passa dentro das vagas tem direito à nomeação até o fim da validade. No cadastro de reserva, só se for passado para trás.",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 161,
+          "titulo": "Aprovação dentro das vagas",
+          "texto": "Dá direito à nomeação durante a validade do concurso. A exceção precisa ser um fato grave, imprevisível, posterior ao edital e explicado pelo governo.",
+          "processo": "RE 598.099",
+          "julgado": "2011-08-10",
+          "encerrado": "2013-03-01"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1164,
+          "titulo": "Cargo extinto por limite de gastos",
+          "texto": "O direito à nomeação pode acabar se os cargos forem extintos porque o governo passou do limite de gastos. Isso tem de acontecer antes do fim da validade e com motivo explicado.",
+          "processo": "RE 1.316.010",
+          "encerrado": "2026-03-26"
+        },
+        {
+          "tipo": "tema",
+          "numero": 784,
+          "titulo": "Cadastro de reserva",
+          "texto": "Vaga nova ou concurso novo não garantem a nomeação. É preciso provar que o candidato foi passado para trás de forma arbitrária, por exemplo com nomeação fora da ordem.",
+          "processo": "RE 837.311",
+          "julgado": "2015-10-14",
+          "encerrado": "2016-05-04"
+        },
+        {
+          "tipo": "tema",
+          "numero": 683,
+          "titulo": "O fato precisa ter ocorrido na validade",
+          "texto": "Quem está no cadastro de reserva só pode pedir a nomeação com base em algo que aconteceu enquanto o concurso ainda valia.",
+          "processo": "RE 766.304",
+          "encerrado": "2024-08-13"
+        },
+        {
+          "tipo": "tema",
+          "numero": 671,
+          "titulo": "Posse que só veio com a Justiça",
+          "texto": "Quem toma posse mais tarde por decisão judicial não recebe indenização pelo tempo de espera, salvo arbitrariedade flagrante.",
+          "processo": "RE 724.347",
+          "julgado": "2015-02-26",
+          "encerrado": "2015-06-23"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 735,
+          "texto": "contratação de temporários e direito à nomeação"
+        }
+      ],
+      "conferir": [
+        "Sua classificação e o número de vagas do edital",
+        "Data em que a validade do concurso termina",
+        "Nomeações e contratações feitas para o mesmo cargo"
+      ],
+      "vejaTambem": [
+        "sl-1920"
+      ]
+    }
+  ],
+  "estados": [
+    {
+      "uf": "AC",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7699,
+          "titulo": "Polícia Penal só com concurso",
+          "texto": "Por unanimidade, o STF proibiu o estado de contratar temporários para as funções da Polícia Penal. O trecho derrubado estava na Lei Complementar 58/1998.",
+          "inst": [
+            "ppac"
+          ],
+          "julgado": "2026-08-05",
+          "encerrado": "2026-08-21",
+          "noticia": "stf-afasta-contratacao-temporaria-de-policiais-penais-sem-concurso-publico-no-acre",
+          "novidade": {
+            "em": "2026-08-05",
+            "texto": "O estado não pode mais contratar temporários para a Polícia Penal."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7229,
+          "titulo": "Outros cargos não viram policial penal",
+          "texto": "Motorista penitenciário e agente socioeducativo não podem ser transformados em policial penal sem concurso para o cargo.",
+          "inst": [
+            "ppac"
+          ],
+          "julgado": "2023-11-10",
+          "encerrado": "2024-05-02",
+          "noticia": "stf-veda-transformacao-de-cargos-de-motorista-e-agente-socioeducativo-do-acre-em-policial-penal"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7557,
+          "titulo": "Mulheres disputam todas as vagas",
+          "texto": "O STF derrubou o limite de vagas para mulheres que estava na Lei Complementar 164/2006 e nas Leis 2.001 e 2.009, de 2008.",
+          "inst": [
+            "pmac",
+            "bmac"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-08-06"
+        }
+      ]
+    },
+    {
+      "uf": "AL",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7777,
+          "titulo": "Reserva obrigatória e reforma por idade",
+          "texto": "Por unanimidade, o STF manteve as regras da Lei 9.381/2024 sobre a ida obrigatória para a reserva e a reforma por idade.",
+          "inst": [
+            "pmal"
+          ],
+          "julgado": "2026-04-28",
+          "encerrado": "2026-08-12",
+          "noticia": "stf-mantem-regras-de-alagoas-sobre-inatividade-de-policiais-militares",
+          "novidade": {
+            "em": "2026-04-28",
+            "texto": "O STF manteve as regras de reserva obrigatória e de reforma por idade da PM."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "SS",
+          "numero": 5412,
+          "titulo": "Desconto de aposentados e pensionistas",
+          "texto": "O STF suspendeu a decisão da Justiça de Alagoas que livrava aposentados e pensionistas da Polícia Civil da contribuição da Lei Complementar 52/2019. A suspensão vale até o fim da ação no estado: confira se ela já terminou.",
+          "situacao": "provisorio",
+          "inst": [
+            "pcal"
+          ],
+          "julgado": "2021-11-17",
+          "encerrado": "2022-02-15",
+          "noticia": "suspensa-decisao-que-isentava-aposentados-da-policia-civil-de-al-de-contribuicao-previdenciaria"
+        }
+      ],
+      "leis": [
+        {
+          "id": "lei-al-8671",
+          "norma": "Lei 8.671/2022",
+          "texto": "criou o sistema de proteção social dos militares do estado",
+          "inst": [
+            "pmal",
+            "bmal"
+          ],
+          "link": "https://sapl.al.al.leg.br/norma/2283"
+        }
+      ]
+    },
+    {
+      "uf": "AP",
+      "decisoes": [
+        {
+          "id": "lei-15395-territorios",
+          "tipo": "lei",
+          "norma": "Lei federal 15.395/2026",
+          "titulo": "Militares dos antigos Territórios",
+          "texto": "Novas tabelas de soldo e auxílio-moradia para PMs e bombeiros do quadro dos antigos Territórios do Amapá, de Rondônia e de Roraima, que são pagos pela União. Não vale para quem é do quadro do estado.",
+          "inst": [
+            "pmap",
+            "bmap",
+            "pmro",
+            "bmro",
+            "pmrr",
+            "bmrr"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15395.htm",
+          "novidade": {
+            "em": "2026-04-27",
+            "texto": "Lei federal trouxe novas tabelas para PMs e bombeiros dos antigos Territórios, pagos pela União."
+          }
+        }
+      ]
+    },
+    {
+      "uf": "AM",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7993,
+          "titulo": "Idade mínima para se aposentar",
+          "texto": "A ação questiona a idade mínima de 55 anos e a transição de 52 (mulheres) e 53 anos (homens) da Lei Complementar 231/2022. O STF ainda não decidiu.",
+          "situacao": "pendente",
+          "inst": [
+            "pcam"
+          ],
+          "noticiaDe": "2026-07-30",
+          "noticia": "adepol-aciona-stf-contra-idade-minima-para-aposentadoria-de-policiais-civis-do-am",
+          "novidade": {
+            "em": "2026-07-30",
+            "texto": "Delegados pediram ao STF a derrubada da idade mínima para se aposentar na Polícia Civil."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7857,
+          "titulo": "Diferença entre homens e mulheres",
+          "texto": "A ação questiona a idade mínima de 52 anos para mulheres e 53 para homens, por ser quase igual (Lei Complementar 231/2022). O STF ainda não decidiu.",
+          "situacao": "pendente",
+          "inst": [
+            "pcam"
+          ],
+          "noticiaDe": "2025-08-08",
+          "noticia": "adepol-questiona-norma-do-am-que-aproxima-idade-de-aposentadoria-entre-policiais-civis-homens-e-mulheres"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1461,
+          "titulo": "Promoção sem vaga aberta",
+          "texto": "A dúvida é se o policial pode ser promovido quando o estado não organiza a lista de antiguidade (Leis 1.116/1974 e 4.044/2014). Para o STF, isso se resolve pela lei estadual: vale o que decidir a Justiça do Amazonas.",
+          "situacao": "local",
+          "inst": [
+            "pmam"
+          ],
+          "processo": "RE 1.573.267",
+          "encerrado": "2026-06-26",
+          "novidade": {
+            "em": "2026-06-26",
+            "texto": "O STF deixou para a Justiça do estado a discussão sobre promoção sem vaga na PM."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7492,
+          "titulo": "Os 10% para mulheres são um mínimo",
+          "texto": "A Lei 3.498/2010 reservava 10% das vagas às mulheres. Para o STF, elas podem disputar todas.",
+          "inst": [
+            "pmam",
+            "bmam"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-02-09"
+        }
+      ]
+    },
+    {
+      "uf": "BA",
+      "decisoes": [
+        {
+          "tipo": "tema",
+          "numero": 984,
+          "titulo": "Reajuste maior da Lei 7.622/2000",
+          "texto": "O maior reajuste dado por essa lei não se estende a todos os policiais militares. Quem recebeu de boa-fé não precisa devolver.",
+          "inst": [
+            "pmba"
+          ],
+          "processo": "RE 976.610",
+          "julgado": "2018-02-16",
+          "encerrado": "2019-02-28"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7558,
+          "titulo": "Sem limite para mulheres em concurso",
+          "texto": "O STF derrubou a interpretação da Lei 7.990/2001 que permitia limitar as vagas das mulheres. Os concursos já terminados foram preservados.",
+          "inst": [
+            "pmba",
+            "bmba"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-05-24",
+          "noticia": "stf-proibe-restricao-de-vagas-para-mulheres-em-concursos-para-pm-e-bombeiros-em-mais-tres-estados"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 605,
+          "inst": [
+            "pmba"
+          ],
+          "texto": "gratificações de atividade e de habilitação"
+        }
+      ]
+    },
+    {
+      "uf": "CE",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7903,
+          "titulo": "Serviço leve conta para a promoção",
+          "texto": "O tempo em que o policial militar trabalhou com restrição médica, em serviço leve, conta para a promoção mesmo que a doença não tenha relação com o trabalho. A decisão vale daqui para a frente e preserva as promoções já feitas (Lei 15.797/2015).",
+          "inst": [
+            "pmce"
+          ],
+          "julgado": "2026-09-18",
+          "encerrado": "2026-10-06",
+          "noticia": "stf-garante-contagem-de-servico-leve-para-promocao-de-policiais-militares-no-ceara",
+          "novidade": {
+            "em": "2026-09-18",
+            "texto": "O tempo em serviço leve passou a contar para a promoção na PM."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7333,
+          "titulo": "Limite de idade na Polícia Penal",
+          "texto": "A ação questiona a exigência de ter menos de 35 anos para entrar (Lei 17.388/2021). O STF ainda não decidiu.",
+          "situacao": "pendente",
+          "inst": [
+            "ppce"
+          ],
+          "noticiaDe": "2023-01-10",
+          "noticia": "uniao-brasil-questiona-limite-de-idade-para-ingresso-na-policia-penal-do-ceara"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7491,
+          "titulo": "Sem limite para mulheres em toda a segurança",
+          "texto": "O STF derrubou a regra da Lei 16.826/2019 que limitava a participação de mulheres nos concursos da segurança pública do estado.",
+          "inst": [
+            "pmce",
+            "bmce",
+            "pcce",
+            "ppce"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-05-10"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 1216,
+          "inst": [
+            "pcce"
+          ],
+          "texto": "gratificação de representação de quem chefia cartório fora da estrutura oficial (Lei 12.124/1993)"
+        }
+      ]
+    },
+    {
+      "uf": "DF",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5801,
+          "titulo": "A previdência é a do DF",
+          "texto": "O STF manteve a lei que colocou policiais civis, PMs e bombeiros no regime de previdência do Distrito Federal, e não no da União.",
+          "inst": [
+            "pcdf",
+            "pmdf",
+            "bmdf"
+          ],
+          "julgado": "2024-08-30",
+          "encerrado": "2025-05-06",
+          "noticia": "stf-valida-lei-do-df-que-incluiu-policiais-civis-e-militares-no-regime-de-previdencia-distrital"
+        },
+        {
+          "tipo": "sv",
+          "numero": 39,
+          "titulo": "Só a União define o salário",
+          "texto": "Apenas lei federal pode tratar do salário da Polícia Civil, da PM e dos Bombeiros do DF.",
+          "inst": [
+            "pcdf",
+            "pmdf",
+            "bmdf"
+          ],
+          "link": "https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2197"
+        },
+        {
+          "id": "lei-15395-df",
+          "tipo": "lei",
+          "norma": "Lei federal 15.395/2026",
+          "titulo": "Novas tabelas de salário",
+          "texto": "Traz as tabelas da Polícia Civil, da PM e dos Bombeiros, com efeitos em 1º de dezembro de 2025 e 1º de janeiro de 2026. Também fixa a altura mínima para entrar na PMDF: 1,60 m para homens e 1,55 m para mulheres.",
+          "inst": [
+            "pcdf",
+            "pmdf",
+            "bmdf"
+          ],
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15395.htm",
+          "novidade": {
+            "em": "2026-04-27",
+            "texto": "Lei federal confirmou as novas tabelas de salário da Polícia Civil, da PM e dos Bombeiros."
+          }
+        },
+        {
+          "tipo": "tema",
+          "numero": 1397,
+          "titulo": "Desconto para a pensão militar federal",
+          "texto": "O STF vai decidir se a União pode cobrar de PMs e bombeiros do DF a contribuição para a pensão militar das Forças Armadas. Ainda não há data.",
+          "situacao": "pendente",
+          "inst": [
+            "pmdf",
+            "bmdf"
+          ],
+          "processo": "ARE 1.442.005",
+          "aceitoEm": "2025-05-17",
+          "noticia": "stf-discutira-cobranca-de-pensao-militar-federal-a-bombeiros-e-policiais-do-df"
+        },
+        {
+          "tipo": "tema",
+          "numero": 806,
+          "titulo": "Sem equiparação com as Forças Armadas",
+          "texto": "PMs e bombeiros do DF não têm direito a receber o mesmo que os militares das Forças Armadas.",
+          "inst": [
+            "pmdf",
+            "bmdf"
+          ],
+          "processo": "ARE 665.632",
+          "julgado": "2015-04-17",
+          "encerrado": "2015-05-15"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 4507,
+          "titulo": "Pensão da família de quem saiu da corporação",
+          "texto": "É válida a regra que dá pensão aos herdeiros do militar que contribuía, tinha mais de dez anos de serviço e foi licenciado ou excluído (Lei 10.486/2002).",
+          "inst": [
+            "pmdf",
+            "bmdf"
+          ],
+          "julgado": "2022-02-11",
+          "encerrado": "2022-03-29",
+          "noticia": "stf-valida-pensao-para-herdeiros-de-militares-do-df-licenciados-ou-excluidos-da-corporacao"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ACO",
+          "numero": 3455,
+          "titulo": "Dinheiro do desconto de saúde",
+          "texto": "O valor descontado para a saúde deve ficar separado e ser usado só no atendimento de saúde, até que cada corporação tenha o próprio fundo.",
+          "inst": [
+            "pmdf",
+            "bmdf"
+          ],
+          "julgado": "2021-12-13",
+          "encerrado": "2022-05-17"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7433,
+          "titulo": "Caiu o limite para mulheres",
+          "texto": "O STF derrubou o art. 4º da Lei federal 9.713/1998. A decisão vale para os concursos que estavam em andamento e para os futuros.",
+          "inst": [
+            "pmdf"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-05-06"
+        }
+      ]
+    },
+    {
+      "uf": "ES",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 3581,
+          "titulo": "Fim da gratificação por guarda de presos",
+          "texto": "O STF derrubou a gratificação da Lei 6.747/2001. Quem recebeu de boa-fé não precisa devolver.",
+          "inst": [
+            "pces",
+            "ppes"
+          ],
+          "julgado": "2024-11-26",
+          "encerrado": "2025-02-07",
+          "noticia": "stf-invalida-gratificacao-a-policiais-civis-por-guarda-de-presos-no-es"
+        }
+      ]
+    },
+    {
+      "uf": "GO",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7069,
+          "titulo": "Sem temporário na função de policial penal",
+          "texto": "Por unanimidade, o STF proibiu a contratação de vigilantes temporários para as funções da Polícia Penal. O estado tem dois anos, contados de 30 de setembro de 2026, para se adequar.",
+          "inst": [
+            "ppgo"
+          ],
+          "julgado": "2026-09-25",
+          "noticia": "stf-proibe-contratacao-temporaria-para-funcoes-da-policia-penal-em-goias",
+          "novidade": {
+            "em": "2026-09-25",
+            "texto": "O STF deu dois anos para o estado deixar de usar temporários na Polícia Penal."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 3608,
+          "titulo": "Voluntário não faz policiamento",
+          "texto": "Quem presta serviço auxiliar voluntário não pode fazer guarda nem policiamento. Também caiu a idade máxima de 27 anos para ser voluntário (Lei 14.012/2001).",
+          "inst": [
+            "pmgo",
+            "bmgo"
+          ],
+          "julgado": "2024-08-09",
+          "encerrado": "2024-09-03",
+          "noticia": "stf-derruba-normas-de-goias-sobre-servico-auxiliar-voluntario-em-bombeiros-e-pm"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7490,
+          "titulo": "Os 10% para mulheres são um mínimo",
+          "texto": "As Leis 16.899/2010 e 17.866/2012 falavam em 10% das vagas. Para o STF, esse número é o mínimo, e as mulheres disputam todas as outras.",
+          "inst": [
+            "pmgo",
+            "bmgo"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-06",
+          "noticia": "stf-confirma-decisao-que-impede-restricao-de-genero-em-concursos-para-pm-e-corpo-de-bombeiros-de-go",
+          "rotuloNoticia": "Ler a notícia da decisão provisória"
+        }
+      ]
+    },
+    {
+      "uf": "MA",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 3663,
+          "titulo": "Trabalho por prazo certo para quem está na reserva",
+          "texto": "É válida a lei que permite chamar PMs da reserva para tarefas com prazo definido, como comissões, apoio e segurança de prédios (Lei 6.839/1996).",
+          "inst": [
+            "pmma"
+          ],
+          "julgado": "2023-08-21",
+          "encerrado": "2023-10-19",
+          "noticia": "policiais-militares-da-reserva-do-maranhao-podem-atuar-em-atividades-temporarias"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7098,
+          "titulo": "Sem temporários no sistema penitenciário",
+          "texto": "O STF derrubou a Lei 10.678/2017, que permitia a contratação temporária. A proibição passou a valer dois anos depois da publicação do julgamento.",
+          "inst": [
+            "ppma"
+          ],
+          "julgado": "2023-03-24",
+          "encerrado": "2023-09-13",
+          "noticia": "supremo-derruba-contratacao-temporaria-para-o-sistema-penitenciario-do-maranhao"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 804,
+          "inst": [
+            "pmma",
+            "bmma",
+            "pcma"
+          ],
+          "texto": "se o reajuste da Lei 8.369/2006 foi uma revisão geral para todos"
+        }
+      ]
+    },
+    {
+      "uf": "MT",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7948,
+          "titulo": "Dinheiro do Fundo da Polícia Civil",
+          "texto": "A ação questiona a divisão do dinheiro do fundo criado pela Lei 12.602/2024, que manda parte dele para fora da Polícia Civil. O STF ainda não decidiu.",
+          "situacao": "pendente",
+          "inst": [
+            "pcmt"
+          ],
+          "noticiaDe": "2026-03-27",
+          "noticia": "confederacao-questiona-lei-estadual-do-mt-que-cria-fundo-para-a-policia-civil",
+          "novidade": {
+            "em": "2026-03-27",
+            "texto": "A divisão do dinheiro do Fundo da Polícia Civil foi questionada no STF."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 8017,
+          "titulo": "Assistentes tratados como policiais penais",
+          "texto": "A ação questiona a Emenda estadual 122/2026, que equiparou assistentes administrativos a policiais penais. O STF ainda não decidiu.",
+          "situacao": "pendente",
+          "inst": [
+            "ppmt"
+          ],
+          "noticiaDe": "2026-09-23",
+          "noticia": "associacao-questiona-norma-de-mato-grosso-que-equipara-assistentes-a-policiais-penais",
+          "novidade": {
+            "em": "2026-09-23",
+            "texto": "A equiparação de assistentes administrativos a policiais penais foi questionada no STF."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7487,
+          "titulo": "Os percentuais para mulheres são um mínimo",
+          "texto": "As Leis Complementares 529 e 530, de 2014, falavam em 20% e 10% das vagas. Para o STF, as mulheres podem disputar todas.",
+          "inst": [
+            "pmmt",
+            "bmmt"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-08-09",
+          "noticia": "stf-referenda-decisoes-contra-limitacao-de-mulheres-em-concursos-para-bombeiros-e-pm-no-piaui-e-em-mato-grosso",
+          "rotuloNoticia": "Ler a notícia da decisão provisória"
+        }
+      ]
+    },
+    {
+      "uf": "MS",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 6496,
+          "titulo": "Previdência de 14%",
+          "texto": "O STF manteve a Lei Complementar 274/2020, que passou a contribuição de 11% para 14% e a cobrou de quem recebe acima de um salário mínimo, inclusive aposentados e pensionistas.",
+          "inst": [
+            "pcms",
+            "ppms"
+          ],
+          "julgado": "2023-11-20",
+          "encerrado": "2023-12-15",
+          "noticia": "policiais-civis-contestam-alteracao-do-regime-previdenciario-dos-servidores-publicos-de-ms",
+          "rotuloNoticia": "Ler a notícia de quando a ação começou"
+        }
+      ]
+    },
+    {
+      "uf": "MG",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADPF",
+          "numero": 1184,
+          "titulo": "Desconto da previdência em 8%",
+          "texto": "O STF manteve o percentual de 8% da Lei 10.366/1990. O governo vinha aplicando 9,5% e 10,5%. Confira se uma lei mais nova mudou esse valor.",
+          "inst": [
+            "pmmg",
+            "bmmg"
+          ],
+          "julgado": "2025-03-14",
+          "encerrado": "2025-06-16",
+          "noticia": "stf-mantem-validade-de-lei-de-mg-sobre-contribuicao-previdenciaria-de-militares"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7505,
+          "titulo": "Temporários só por mais algum tempo",
+          "texto": "O STF derrubou a contratação temporária para a função de policial penal (Lei 23.750/2020). Em junho de 2026, aceitou até 686 contratos novos, até o fim do concurso em andamento ou por 24 meses contados de agosto de 2025.",
+          "inst": [
+            "ppmg"
+          ],
+          "julgado": "2025-08-08",
+          "atualizadoEm": "2026-06-09",
+          "encerrado": "2026-06-24",
+          "noticia": "stf-invalida-norma-de-mg-que-permite-contratacao-temporaria-de-agentes-penitenciarios-sem-concurso",
+          "novidade": {
+            "em": "2026-06-09",
+            "texto": "O STF permitiu até 686 policiais penais temporários por prazo curto; depois, só com concurso."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7488,
+          "titulo": "Caiu o limite de 10% para mulheres",
+          "texto": "O STF derrubou o trecho “até 10%” das Leis 21.976 e 22.415, de 2016.",
+          "inst": [
+            "pmmg",
+            "bmmg"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-09-20"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 269,
+          "inst": [
+            "pmmg",
+            "bmmg"
+          ],
+          "texto": "adicional de 30 anos de serviço para quem foi reformado"
+        }
+      ],
+      "leis": [
+        {
+          "id": "lei-mg-5301",
+          "norma": "Lei 5.301/1969",
+          "texto": "Estatuto dos Militares; as férias-prêmio estão a partir do art. 107",
+          "inst": [
+            "pmmg",
+            "bmmg"
+          ],
+          "link": "https://www.almg.gov.br/legislacao-mineira/texto/LEI/5301/1969/?cons=1"
+        },
+        {
+          "id": "lei-mg-129",
+          "norma": "Lei Complementar 129/2013",
+          "texto": "Lei Orgânica da Polícia Civil; trata também de férias-prêmio e do adicional de desempenho",
+          "inst": [
+            "pcmg"
+          ],
+          "link": "https://www.almg.gov.br/legislacao-mineira/texto/LCP/129/2013/?cons=1"
+        },
+        {
+          "id": "lei-mg-14695",
+          "norma": "Lei 14.695/2003",
+          "texto": "criou a carreira de policial penal",
+          "inst": [
+            "ppmg"
+          ],
+          "link": "https://www.almg.gov.br/legislacao-mineira/texto/LEI/14695/2003/?cons=1"
+        }
+      ]
+    },
+    {
+      "uf": "PA",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADPF",
+          "numero": 1303,
+          "titulo": "Salário sem vínculo com o do delegado",
+          "texto": "O vencimento dos policiais civis não pode ser fixado em 65% ou 50% do vencimento do delegado (Lei Complementar 22/1994). A diferença de até 5% entre as classes da mesma carreira foi mantida.",
+          "inst": [
+            "pcpa"
+          ],
+          "julgado": "2026-08-28",
+          "encerrado": "2026-10-13",
+          "noticia": "supremo-invalida-vinculacao-da-remuneracao-de-policiais-civis-a-de-delegados-do-para",
+          "novidade": {
+            "em": "2026-08-28",
+            "texto": "O STF derrubou a regra que ligava o salário dos policiais civis ao do delegado."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADO",
+          "numero": 91,
+          "titulo": "Criação da Polícia Penal",
+          "texto": "O STF entendeu que o governo do Pará não foi omisso na criação da Polícia Penal. O mesmo foi decidido para o Piauí (ADO 90).",
+          "inst": [
+            "pppa",
+            "pppi"
+          ],
+          "julgado": "2026-03-13",
+          "encerrado": "2026-04-15",
+          "noticia": "stf-nega-omissao-de-governos-do-piaui-e-do-para-na-criacao-de-policias-penais",
+          "novidade": {
+            "em": "2026-03-13",
+            "texto": "O STF entendeu que Pará e Piauí não foram omissos na criação da Polícia Penal."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 6321,
+          "titulo": "Fim do adicional de interiorização",
+          "texto": "O STF derrubou o adicional de 50% do soldo da Lei 5.652/1991. Para quem já recebia por decisão do governo ou da Justiça, o efeito só vale a partir do julgamento.",
+          "inst": [
+            "pmpa",
+            "bmpa"
+          ],
+          "julgado": "2020-12-18",
+          "noticia": "adicional-de-interiorizacao-para-militares-estaduais-do-para-e-inconstitucional"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5154,
+          "titulo": "Gratificação temporária não vai para a aposentadoria",
+          "texto": "O STF manteve a Lei Complementar 39/2002, que impede levar para a aposentadoria ou a reserva gratificações temporárias, como a de função ou de cargo em comissão.",
+          "inst": [
+            "pmpa",
+            "bmpa",
+            "pcpa",
+            "pppa"
+          ],
+          "julgado": "2023-09-11",
+          "encerrado": "2023-11-23",
+          "noticia": "stf-mantem-validade-de-lei-do-para-sobre-aposentadoria-de-servidores-militares"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7486,
+          "titulo": "Sem limite para mulheres em concurso",
+          "texto": "O STF derrubou o trecho da Lei 6.626/2004 que limitava as vagas das mulheres. Vale para os concursos em andamento e os futuros.",
+          "inst": [
+            "pmpa",
+            "bmpa"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-06-04",
+          "noticia": "stf-proibe-restricao-de-vagas-para-mulheres-em-concursos-para-pm-e-bombeiros-em-mais-tres-estados"
+        }
+      ]
+    },
+    {
+      "uf": "PB",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7485,
+          "titulo": "Caiu o limite de 5% para mulheres",
+          "texto": "O STF derrubou o trecho “até 5%” da Lei 7.165/2002.",
+          "inst": [
+            "pmpb"
+          ],
+          "serie": "mulheres",
+          "julgado": "2025-03-11"
+        }
+      ]
+    },
+    {
+      "uf": "PR",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5054,
+          "titulo": "A diferença do subsídio precisa ter reajuste",
+          "texto": "A parcela criada na passagem para o subsídio (Lei 17.169/2012) deve receber a revisão anual. O salário-família não pode ser absorvido por ela.",
+          "inst": [
+            "pmpr",
+            "bmpr"
+          ],
+          "julgado": "2020-11-20",
+          "encerrado": "2021-04-05",
+          "noticia": "norma-paranaense-que-impedia-revisao-de-parcela-de-salarios-de-pms-e-bombeiros-e-inconstitucional"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7578,
+          "titulo": "Regras de progressão foram mantidas",
+          "texto": "O STF manteve os trechos questionados da Lei Complementar 259/2023, que dá à Polícia Civil regras de progressão diferentes das de outros servidores.",
+          "inst": [
+            "pcpr"
+          ],
+          "julgado": "2025-08-29",
+          "encerrado": "2025-09-17",
+          "noticia": "confederacao-questiona-parametros-para-progressao-funcional-de-policiais-civis-do-pr",
+          "rotuloNoticia": "Ler a notícia de quando a ação começou"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 904,
+          "inst": [
+            "pmpr"
+          ],
+          "texto": "reajuste do valor pago por serviço extraordinário (Lei 13.280/2001)"
+        }
+      ]
+    },
+    {
+      "uf": "PE",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7783,
+          "titulo": "Bolsa no curso de formação de delegado",
+          "texto": "A bolsa não pode ser menor que 50% da remuneração inicial do cargo. A Lei 18.430/2023 previa cerca de 25%. A decisão vale daqui para a frente e inclui quem se inscreveu no edital de novembro de 2025.",
+          "inst": [
+            "pcpe"
+          ],
+          "julgado": "2026-04-08",
+          "encerrado": "2026-04-24",
+          "noticia": "stf-invalida-lei-de-pernambuco-sobre-bolsa-auxilio-de-formacao-para-delegado-de-policia-civil",
+          "novidade": {
+            "em": "2026-04-08",
+            "texto": "A bolsa do curso de formação de delegado não pode ser menor que 50% da remuneração inicial."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7356,
+          "titulo": "Jornada extra voluntária (PJES)",
+          "texto": "O programa é voluntário e pode pagar um valor fixo por plantão, sem o acréscimo de 50% da hora extra.",
+          "inst": [
+            "pcpe"
+          ],
+          "julgado": "2023-06-23",
+          "encerrado": "2024-04-09",
+          "noticia": "stf-valida-valores-pagos-a-policiais-civis-de-pe-em-programa-de-jornada-extra-de-seguranca"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 601,
+          "inst": [
+            "pmpe"
+          ],
+          "texto": "soldo menor que o vencimento básico de referência"
+        },
+        {
+          "tema": 882,
+          "inst": [
+            "pmpe"
+          ],
+          "texto": "se a Gratificação de Risco de Policiamento Ostensivo é para todos (Lei Complementar 59/2004)"
+        },
+        {
+          "tema": 1327,
+          "inst": [
+            "pmpe"
+          ],
+          "texto": "compensação pelo aumento de jornada da Lei Complementar 169/2011"
+        },
+        {
+          "tema": 776,
+          "inst": [
+            "pcpe",
+            "pppe"
+          ],
+          "texto": "adicional noturno e a Lei 10.784/1992"
+        }
+      ]
+    },
+    {
+      "uf": "PI",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7484,
+          "titulo": "Os 10% para mulheres são um mínimo",
+          "texto": "As Leis 3.808/1981 e 5.023/1998 falavam em 10% das vagas. Para o STF, as mulheres podem disputar todas.",
+          "inst": [
+            "pmpi",
+            "bmpi"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-06-14",
+          "noticia": "stf-referenda-decisoes-contra-limitacao-de-mulheres-em-concursos-para-bombeiros-e-pm-no-piaui-e-em-mato-grosso",
+          "rotuloNoticia": "Ler a notícia da decisão provisória"
+        }
+      ]
+    },
+    {
+      "uf": "RJ",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7921,
+          "titulo": "Prêmio por “neutralização” de criminosos",
+          "texto": "A ação questiona a lei que prevê prêmio de 10% a 150% do vencimento para policiais civis, também pela apreensão de armas. O STF ainda não decidiu.",
+          "situacao": "pendente",
+          "inst": [
+            "pcerj"
+          ],
+          "noticiaDe": "2026-01-22",
+          "noticia": "partido-aciona-stf-contra-lei-do-rj-que-premia-policiais-civis-por-neutralizacao-de-criminosos",
+          "novidade": {
+            "em": "2026-01-22",
+            "texto": "O prêmio por “neutralização” de criminosos na Polícia Civil foi questionado no STF."
+          }
+        },
+        {
+          "tipo": "stj",
+          "numero": 1056,
+          "titulo": "Ação coletiva da AME/RJ: antigo Distrito Federal",
+          "texto": "A decisão sobre a Vantagem Pecuniária Especial (VPE) vale para todos os oficiais do antigo DF e seus pensionistas, mesmo para quem não estava na lista nem era filiado.",
+          "inst": [
+            "pmerj",
+            "bmrj"
+          ],
+          "processo": "REsp 1.845.716/RJ",
+          "julgado": "2021-10-21",
+          "encerrado": "2022-08-12"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7483,
+          "titulo": "O percentual para mulheres é um mínimo",
+          "texto": "A Lei 2.108/1993 permitia fixar um percentual de vagas. Para o STF, ele é só o mínimo: as mulheres podem disputar todas.",
+          "inst": [
+            "pmerj"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-08-09"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 868,
+          "inst": [
+            "pmerj",
+            "bmrj"
+          ],
+          "texto": "assistência médica para quem não contribui"
+        },
+        {
+          "tema": 803,
+          "inst": [
+            "pmerj",
+            "bmrj"
+          ],
+          "texto": "igualdade entre militares do antigo e do atual Distrito Federal"
+        }
+      ]
+    },
+    {
+      "uf": "RN",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "SL",
+          "numero": 1920,
+          "titulo": "Concurso da PM: a suspensão caiu",
+          "texto": "Em junho de 2026, o concurso foi suspenso por causa das regras para pessoas com deficiência. Em agosto, o STF encerrou o pedido e derrubou a suspensão. Confira as datas novas na página da banca.",
+          "inst": [
+            "pmrn"
+          ],
+          "julgado": "2026-08-05",
+          "encerrado": "2026-12-10",
+          "noticia": "stf-mantem-suspensao-de-concurso-para-a-policia-militar-do-rio-grande-do-norte",
+          "rotuloNoticia": "Ler a notícia de quando foi suspenso",
+          "novidade": {
+            "em": "2026-08-05",
+            "texto": "O STF derrubou a suspensão do concurso da PM."
+          }
+        }
+      ]
+    },
+    {
+      "uf": "RS",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7855,
+          "titulo": "Leis da carreira foram mantidas",
+          "texto": "Por unanimidade, o STF manteve as Leis Complementares 10.990 e 10.992, de 1997, que organizam a carreira de PMs e bombeiros.",
+          "inst": [
+            "pmrs",
+            "bmrs"
+          ],
+          "julgado": "2026-09-18",
+          "encerrado": "2026-11-26",
+          "noticia": "stf-valida-leis-do-rio-grande-do-sul-que-tratam-da-estrutura-da-policia-militar",
+          "novidade": {
+            "em": "2026-09-18",
+            "texto": "O STF manteve as leis que organizam a carreira de PMs e bombeiros."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5403,
+          "titulo": "Aposentadoria especial do sistema penitenciário",
+          "texto": "O STF manteve a aposentadoria especial com valor integral e paridade para servidores do sistema penitenciário.",
+          "inst": [
+            "pprs"
+          ],
+          "noticiaDe": "2020-10-16",
+          "encerrado": "2021-05-25",
+          "noticia": "stf-declara-constitucional-aposentadoria-especial-de-agentes-penitenciarios-e-peritos-criminais-do-rs"
+        },
+        {
+          "tipo": "stj",
+          "numero": 5,
+          "titulo": "Prazo para pedir promoção na reforma",
+          "texto": "Quem já está na inatividade e quer a promoção da Lei Complementar 10.990/1997 tem cinco anos para pedir. Depois disso, perde o próprio direito, e não só os atrasados.",
+          "inst": [
+            "pmrs",
+            "bmrs"
+          ],
+          "processo": "REsp 1.073.976/RS",
+          "julgado": "2008-11-26",
+          "encerrado": "2009-05-12"
+        },
+        {
+          "tipo": "stj",
+          "numero": 3,
+          "titulo": "URV só com prejuízo provado",
+          "texto": "No Rio Grande do Sul, a diferença da URV só é devida se houver prova de que a conversão causou prejuízo.",
+          "inst": [
+            "pmrs",
+            "bmrs",
+            "pcrs",
+            "pprs"
+          ],
+          "processo": "REsp 970.217/RS",
+          "julgado": "2009-10-14",
+          "encerrado": "2010-05-07"
+        },
+        {
+          "tipo": "tema",
+          "numero": 440,
+          "titulo": "Gratificação de quem voltou ao trabalho",
+          "texto": "A redução da gratificação de retorno à atividade (GERA) é válida para quem entrou ou voltou ao corpo voluntário (CVMI) depois da Lei 10.916/1997.",
+          "inst": [
+            "pmrs",
+            "bmrs"
+          ],
+          "processo": "ARE 637.607",
+          "julgado": "2011-06-24",
+          "encerrado": "2011-09-12"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 3222,
+          "titulo": "Sem PM temporário",
+          "texto": "O STF derrubou a Lei 11.991/2003, que criou o policial militar temporário.",
+          "inst": [
+            "pmrs"
+          ],
+          "noticiaDe": "2020-08-17",
+          "encerrado": "2021-02-12",
+          "noticia": "lei-do-rs-que-criou-figura-de-policial-militar-temporario-e-inconstitucional"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 467,
+          "inst": [
+            "pmrs",
+            "bmrs"
+          ],
+          "texto": "desconto de previdência de quem está na ativa (Lei 7.672/1982)"
+        }
+      ]
+    },
+    {
+      "uf": "RO",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7094,
+          "titulo": "Organização da Polícia Penal",
+          "texto": "O STF analisa trechos da Lei Complementar 1.102/2021, que organiza a Polícia Penal. O julgamento foi interrompido em novembro de 2026 e ainda não terminou.",
+          "situacao": "pendente",
+          "inst": [
+            "ppro"
+          ],
+          "noticia": "governador-de-rondonia-contesta-validade-de-lei-sobre-a-organizacao-da-policia-penal-estadual",
+          "rotuloNoticia": "Ler a notícia de quando a ação começou"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5021,
+          "titulo": "Outros cargos não viram agente de polícia",
+          "texto": "O STF derrubou a Lei 2.323/2010, que transformou motoristas e agentes de serviço geral em agentes de polícia. A decisão vale desde 30 de abril de 2025; valores recebidos e aposentadorias já concedidas foram preservados.",
+          "inst": [
+            "pcro"
+          ],
+          "julgado": "2025-04-24",
+          "encerrado": "2025-09-19",
+          "noticia": "stf-declara-inconstitucional-lei-de-rondonia-que-recriou-cargos-extintos-na-policia-civil"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7556,
+          "titulo": "Sem limite para mulheres em concurso",
+          "texto": "O STF derrubou o art. 12 da Lei 756/1997. A decisão vale a partir do julgamento.",
+          "inst": [
+            "pmro",
+            "bmro"
+          ],
+          "serie": "mulheres",
+          "julgado": "2025-03-11"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 875,
+          "inst": [
+            "pcro",
+            "ppro"
+          ],
+          "texto": "se o auxílio-alimentação tem natureza de salário (Lei 794/1998)"
+        }
+      ]
+    },
+    {
+      "uf": "RR",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7482,
+          "titulo": "Sem limite para mulheres em concurso",
+          "texto": "O STF derrubou o trecho da Lei Complementar 194/2012 que limitava as vagas das mulheres.",
+          "inst": [
+            "pmrr",
+            "bmrr"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-05-10"
+        }
+      ]
+    },
+    {
+      "uf": "SC",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7469,
+          "titulo": "Hora extra quando a folga não vem",
+          "texto": "Quem faz mais de sete plantões no mês tem direito a folga em até três meses. Se ela não puder ser dada nesse prazo, o estado deve pagar hora extra, decidiu o STF por unanimidade (Lei Complementar 774/2021).",
+          "inst": [
+            "ppsc"
+          ],
+          "julgado": "2026-10-21",
+          "noticia": "policiais-penais-de-santa-catarina-tem-direito-a-horas-extras-decide-stf",
+          "novidade": {
+            "em": "2026-10-21",
+            "texto": "Policiais penais têm direito a hora extra quando a folga não é dada no prazo."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7481,
+          "titulo": "Sem limite para mulheres em concurso",
+          "texto": "O STF derrubou o limite que estava na Lei Complementar 587/2013.",
+          "inst": [
+            "pmsc",
+            "bmsc"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-04-19"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 654,
+          "inst": [
+            "pcsc"
+          ],
+          "texto": "base de cálculo da hora extra e do adicional noturno"
+        }
+      ],
+      "leis": [
+        {
+          "id": "lei-sc-18796",
+          "norma": "Lei 18.796/2023",
+          "texto": "auxílio-alimentação de servidores e militares que estão na ativa",
+          "inst": [
+            "pmsc",
+            "bmsc",
+            "pcsc",
+            "ppsc"
+          ],
+          "link": "https://leis.alesc.sc.gov.br/ato-normativo/22251"
+        }
+      ]
+    },
+    {
+      "uf": "SP",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 8068,
+          "titulo": "Mulheres da Polícia Civil: três anos a menos",
+          "texto": "Por decisão provisória, que já vale, as mulheres precisam de 52 anos de idade, 27 de contribuição e 22 de atividade policial. Antes eram 55, 30 e 25. Em uma das regras de transição, a idade cai para 50 anos. O plenário vai analisar o caso entre 5 e 16 de fevereiro de 2027.",
+          "situacao": "provisorio",
+          "inst": [
+            "pcsp"
+          ],
+          "julgado": "2026-12-14",
+          "noticia": "supremo-garante-aposentadoria-diferenciada-a-mulheres-da-policia-civil-de-sp",
+          "novidade": {
+            "em": "2026-12-14",
+            "texto": "Mulheres da Polícia Civil podem se aposentar três anos antes, por decisão provisória do STF."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7781,
+          "titulo": "Organização da Polícia Penal foi mantida",
+          "texto": "O STF manteve a Lei Complementar 1.416/2024, inclusive a ligação com a Secretaria da Administração Penitenciária e a convocação a qualquer tempo.",
+          "inst": [
+            "ppsp"
+          ],
+          "julgado": "2026-10-21",
+          "noticia": "stf-mantem-regras-de-organizacao-da-policia-penal-de-sao-paulo",
+          "novidade": {
+            "em": "2026-10-21",
+            "texto": "O STF manteve a lei que organiza a Polícia Penal, com convocação a qualquer tempo."
+          }
+        },
+        {
+          "id": "tjsp-irdr-36",
+          "tipo": "tj",
+          "norma": "TJSP · IRDR 36",
+          "titulo": "Quando começa a insalubridade",
+          "texto": "O Tribunal de Justiça de São Paulo decidiu que o adicional é pago depois do laudo, mas conta desde o início da atividade. Não vale para o período do curso de formação.",
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "julgado": "2021-08-06",
+          "encerrado": "2023-09-05",
+          "link": "https://www.tjsp.jus.br/NugepNac/Irdr/DetalheTema?codigoNoticia=62232&pagina=1"
+        },
+        {
+          "tipo": "tema",
+          "numero": 448,
+          "titulo": "Insalubridade não vai para a reserva",
+          "texto": "O adicional da Lei Complementar 432/1985 não se estende a inativos e pensionistas.",
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "processo": "RE 642.682",
+          "julgado": "2011-06-24",
+          "encerrado": "2012-05-09"
+        },
+        {
+          "tipo": "tema",
+          "numero": 1114,
+          "titulo": "Soldado temporário",
+          "texto": "O serviço auxiliar voluntário da Lei 11.064/2002 não cria vínculo de emprego nem de previdência com o estado.",
+          "inst": [
+            "pmesp"
+          ],
+          "processo": "RE 1.231.242",
+          "julgado": "2020-11-13",
+          "encerrado": "2020-11-27"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 429,
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "texto": "pagamento do Adicional de Local de Exercício (ALE) a inativos"
+        },
+        {
+          "tema": 750,
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "texto": "incorporação do ALE ao salário"
+        },
+        {
+          "tema": 570,
+          "inst": [
+            "pmesp",
+            "bmsp",
+            "pcsp"
+          ],
+          "texto": "adicional de local de exercício ou operacional igual para todos os policiais"
+        },
+        {
+          "tema": 753,
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "texto": "Gratificação por Atividade de Polícia (GAP) no valor integral"
+        },
+        {
+          "tema": 883,
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "texto": "férias do período do curso de formação"
+        },
+        {
+          "tema": 1265,
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "texto": "insalubridade durante o curso de formação"
+        },
+        {
+          "tema": 1292,
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "texto": "insalubridade no cálculo do regime especial de trabalho (RETP)"
+        },
+        {
+          "tema": 1272,
+          "inst": [
+            "pcsp"
+          ],
+          "texto": "diferença por trabalhar em delegacia de classe superior (Decreto-Lei 141/1969)"
+        }
+      ],
+      "leis": [
+        {
+          "id": "lei-sp-constituicao-129",
+          "norma": "Constituição do Estado, art. 129",
+          "texto": "garante o adicional por quinquênio e a sexta-parte aos 20 anos de serviço",
+          "inst": [
+            "pmesp",
+            "bmsp",
+            "pcsp",
+            "ppsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/constituicao/1989/compilacao-constituicao-0-05.10.1989.html"
+        },
+        {
+          "id": "lei-sp-1354",
+          "norma": "Lei Complementar 1.354/2020",
+          "texto": "aposentadoria e pensão dos servidores civis",
+          "inst": [
+            "pcsp",
+            "ppsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2020/lei.complementar-1354-06.03.2020.html"
+        },
+        {
+          "id": "lei-sp-18442",
+          "norma": "Lei 18.442/2026",
+          "texto": "efetivo e regras de promoção da PM",
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2026/lei-18442-02.04.2026.html"
+        },
+        {
+          "id": "lei-sp-1227",
+          "norma": "Lei Complementar 1.227/2013",
+          "texto": "diária por jornada extra na PM (DEJEM)",
+          "inst": [
+            "pmesp",
+            "bmsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2013/lei.complementar-1227-19.12.2013.html"
+        },
+        {
+          "id": "lei-sp-18443",
+          "norma": "Lei 18.443/2026",
+          "texto": "plano de carreira da Polícia Civil",
+          "inst": [
+            "pcsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2026/lei-18443-02.04.2026.html"
+        },
+        {
+          "id": "lei-sp-18440",
+          "norma": "Lei 18.440/2026",
+          "texto": "nova redação da diária por jornada extra na Polícia Civil (DEJEC)",
+          "inst": [
+            "pcsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei/2026/lei-18440-02.04.2026.html"
+        },
+        {
+          "id": "lei-sp-1020",
+          "norma": "Lei Complementar 1.020/2007",
+          "texto": "gratificação do delegado que acumula unidades (GAT)",
+          "inst": [
+            "pcsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2007/lei.complementar-1020-23.10.2007.html"
+        },
+        {
+          "id": "lei-sp-1247",
+          "norma": "Lei Complementar 1.247/2014",
+          "texto": "diária por jornada extra no sistema penitenciário (DEJEP)",
+          "inst": [
+            "ppsp"
+          ],
+          "link": "https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2014/lei.complementar-1247-27.06.2014.html"
+        }
+      ]
+    },
+    {
+      "uf": "SE",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5531,
+          "titulo": "Reserva de quem comandou a corporação",
+          "texto": "É válida a regra que leva à reserva, com 25 anos de serviço, o coronel que foi comandante-geral ou chefe do Estado-Maior. Para os demais, são 30 anos (Lei Complementar 206/2011).",
+          "inst": [
+            "pmse",
+            "bmse"
+          ],
+          "julgado": "2026-03-13",
+          "encerrado": "2026-04-30",
+          "noticia": "stf-valida-norma-que-reduz-o-tempo-para-a-reserva-de-militares-de-sergipe",
+          "novidade": {
+            "em": "2026-03-13",
+            "texto": "O STF manteve a reserva com 25 anos de serviço para coronéis que comandaram a corporação."
+          }
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7480,
+          "titulo": "Sem limite para mulheres em concurso",
+          "texto": "O STF derrubou o trecho da Lei 7.823/2014 que limitava as vagas das mulheres.",
+          "inst": [
+            "pmse"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-05-10"
+        }
+      ]
+    },
+    {
+      "uf": "TO",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5297,
+          "titulo": "Reajuste de delegados sem orçamento",
+          "texto": "O STF derrubou a Lei 2.853/2014, que deu reajuste aos delegados sem previsão no orçamento.",
+          "inst": [
+            "pcto"
+          ],
+          "julgado": "2025-08-14",
+          "encerrado": "2025-12-15",
+          "noticia": "stf-declara-inconstitucional-lei-que-concedia-reajuste-salarial-a-delegados-da-policia-civil-do-tocantins"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7226,
+          "titulo": "Tempo maior para progredir",
+          "texto": "O STF manteve a Lei 2.808/2013, que passou o intervalo da progressão de dois para três anos. O estado pode ter regras diferentes conforme a data de entrada no cargo.",
+          "inst": [
+            "pcto"
+          ],
+          "julgado": "2023-08-21",
+          "encerrado": "2023-09-14",
+          "noticia": "stf-declara-constitucional-lei-do-to-que-altera-criterios-de-progressao-na-policia-civil"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5368,
+          "titulo": "Fundo de saúde não pode ser obrigatório",
+          "texto": "A contribuição só pode ser cobrada de quem quiser participar. O que foi pago até o julgamento não é devolvido (Lei 2.578/2012).",
+          "inst": [
+            "pmto",
+            "bmto"
+          ],
+          "julgado": "2022-10-28",
+          "encerrado": "2022-12-07",
+          "noticia": "stf-afasta-contribuicao-compulsoria-para-fundo-de-assistencia-de-militares-do-to"
+        },
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 7479,
+          "titulo": "Caiu o limite de 10% para mulheres",
+          "texto": "O STF derrubou o limite de 10% da Lei 2.578/2012. Vale para os concursos em andamento e os futuros.",
+          "inst": [
+            "pmto",
+            "bmto"
+          ],
+          "serie": "mulheres",
+          "julgado": "2024-06-04",
+          "noticia": "stf-proibe-restricao-de-vagas-para-mulheres-em-concursos-para-pm-e-bombeiros-em-mais-tres-estados"
+        }
+      ],
+      "dependeDaLei": [
+        {
+          "tema": 1259,
+          "inst": [
+            "pmto",
+            "bmto"
+          ],
+          "texto": "revisão de 4,68% (Leis 2.426/2011 e 2.984/2015)"
+        }
+      ]
+    },
+    {
+      "uf": "BR",
+      "decisoes": [
+        {
+          "tipo": "stf",
+          "classe": "ADI",
+          "numero": 5404,
+          "titulo": "Hora extra sim, adicional noturno não",
+          "texto": "Receber por subsídio não impede a PRF de pagar as horas que passam da jornada. O adicional noturno, porém, não é devido.",
+          "inst": [
+            "prf"
+          ],
+          "julgado": "2023-03-03",
+          "encerrado": "2023-06-15",
+          "noticia": "policiais-rodoviarios-federais-podem-receber-hora-extra-decide-stf"
+        },
+        {
+          "tipo": "stj",
+          "numero": 974,
+          "titulo": "Indenização de fronteira",
+          "texto": "A indenização da Lei 12.855/2013, para quem trabalha em fronteira e em local de difícil fixação, só pode ser paga depois que o governo define os locais por regulamento.",
+          "inst": [
+            "pf",
+            "prf"
+          ],
+          "processo": "REsp 1.617.086/PR"
+        }
+      ]
+    }
+  ]
+}
