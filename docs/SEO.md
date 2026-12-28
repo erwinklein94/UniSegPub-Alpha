@@ -81,7 +81,7 @@ Search Console, por página e consulta.
 
 ## O que mudou
 
-- 59 guias de salário e 8 páginas para quem já está se preparando: cinco
+- 60 guias de salário e 8 páginas para quem já está se preparando: cinco
   concursos, teste físico, prova e enxoval do curso de formação.
 - Ordem dos guias: resposta curta, situação do concurso, uma linha de oferta,
   introdução e tabela. No celular, a oferta fica dentro das duas primeiras telas.

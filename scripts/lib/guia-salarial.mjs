@@ -16,7 +16,7 @@ export function nomeCargo(cargo) {
   const nome = inicio === inicio.toUpperCase() && /[A-ZÀ-Ú]{4}/.test(inicio)
     ? maiuscula(inicio.split(' ').map(p => /^(?:[IVX]+|CF[OSP])$/.test(p) ? p : ESCRITA[p.toLowerCase()] || p.toLowerCase()).join(' ').replace('tenente coronel', 'tenente-coronel').replace('aspirante oficial', 'aspirante a oficial'))
     : inicio.replace(/^Sub-Tenente/, 'Subtenente').replace(/^Tenente Coronel/, 'Tenente-Coronel');
-  return [nome, ...resto.map(r => r.replace(/^nível CL (SUB|ESP|SEN)$/, (_, c) => CLASSE[c]).replace(/^nível (\dª) CLA$/, '$1 classe'))].join(' — ');
+  return [nome, ...resto.map(r => r.replace(/^nível CL (SUB|ESP|SEN)$/, (_, c) => CLASSE[c]).replace(/^nível (\dª) CLA$/, '$1 classe').replace(/^classe ESP$/, 'classe especial'))].join(' — ');
 }
 /* Quadros que a lei publica em separado para o mesmo cargo: não podem virar uma faixa só. */
 const quadro = cargo => (/(?:com|sem) acordo|regime de (?:subsídio|remuneração)/i.exec(cargo) || [''])[0].toLowerCase();
@@ -66,7 +66,8 @@ function notaComum(d) {
 }
 function tabela(g, i, d) {
   const chave = l => `${tipoValor(l)}|${vigencia(l)}`;
-  const uniforme = new Set(d.linhas.map(chave)).size === 1;
+  // Valor lido em edital leva a própria data na observação do cargo e não muda a leitura do resto da tabela.
+  const daLei = d.linhas.filter(l => l.vigencia_inicio), base = daLei.length ? daLei : d.linhas, uniforme = new Set(base.map(chave)).size === 1;
   const notaGeral = notaComum(d);
   // Praças e oficiais vão do menor ao maior valor. Nas civis vale a ordem da fonte, salvo quando ela vem embaralhada (g.ordenar).
   const ordemCargo = [...new Set(d.linhas.map(l => baseCargo(l.cargo)))];
@@ -76,7 +77,7 @@ function tabela(g, i, d) {
   const montar = (corpo, legenda, extra) => `<div class="editorial-table editorial-table--guia" role="region" aria-label="${e(legenda)}" tabindex="0"><table><caption>${e(legenda)}</caption><thead><tr><th scope="col">Cargo e posição</th><th scope="col">Valor bruto</th>${extra ? `<th scope="col">${extra}</th>` : ''}</tr></thead><tbody>${corpo}</tbody></table></div>`;
   const completa = montar(linhas.map(linha).join(''), `Tabela salarial ${g.de} em ${ANO} · ${d.linhas.length} posições`, uniforme ? '' : 'Tipo e período');
   const criterios = [...new Set(d.linhas.map(l => l.criterio).filter(Boolean))];
-  const nota = `<p class="guia-nota">${uniforme ? `<strong>${e(tipoValor(d.linhas[0]))}.</strong> Vigência: ${data(vigencia(d.linhas[0]))}. ` : ''}${criterios.length === 1 ? e(criterios[0]) + ' ' : ''}${e(g.fora || notaGeral)}</p>`;
+  const nota = `<p class="guia-nota">${uniforme ? `<strong>${e(tipoValor(base[0]))}.</strong> Vigência: ${data(vigencia(base[0]))}. ` : ''}${criterios.length === 1 ? e(criterios[0]) + ' ' : ''}${e(g.fora || notaGeral)}</p>`;
   if (d.linhas.length <= LIMITE_TABELA_ABERTA) return completa + nota;
   const grupos = new Map();
   linhas.forEach(l => { const b = baseCargo(l.cargo); grupos.set(b, [...(grupos.get(b) || []), l]); });
@@ -134,7 +135,7 @@ export function conteudoGuia(g, i, d, todos, atualizado, concurso, revisadoEm) {
   const tipo = [...new Set(g.destaques.flatMap(([cargo]) => linhasDe(d, cargo).map(tipoValor)))].join(' e ').toLowerCase(), semArtigo = g.de.replace(/^d[ao] /, ''), compartilhar = rotulo => botaoCompartilhar({ arquivo: g.arquivo, titulo: tituloGuia(g, d), rotulo });
   const secoes = (g.secoes || []).map(([t, ...ps]) => `<section class="inst-card inst-wide"><h2>${e(t)}</h2>${ps.map(p => `<p>${e(p)}</p>`).join('')}</section>`).join('');
   return `<nav class="guia-caminho" aria-label="Caminho da página"><a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/artigos/">Salários</a> <span aria-hidden="true">/</span> <span aria-current="page">${e(g.titulo)}</span></nav><h1>${e(tituloGuia(g, d))}</h1>
-<section class="guia-resumo" aria-labelledby="resumo-titulo"><h2 id="resumo-titulo">Quanto ganha um ${e(g.quem)} ${e(g.de)}?</h2><dl>${cards}</dl><p>Valores brutos (${e(tipo)}). ${conferida ? `Tabela conferida em documento oficial em <time datetime="${d.revisao_dados.data}">${data(d.revisao_dados.data)}</time>. Ela segue valendo em ${+ANO + 1} enquanto não houver nova lei.` : 'Vigência atual a confirmar.'}</p><p class="guia-atalhos"><a href="#tabela">Ver a tabela</a><a href="#materiais">Materiais de estudo</a><a href="#concurso">Prova e teste físico</a>${compartilhar('Enviar no WhatsApp')}</p></section>
+<section class="guia-resumo" aria-labelledby="resumo-titulo"><h2 id="resumo-titulo">Quanto ganha um ${e(g.quem)} ${e(g.de)}?</h2><dl>${cards}</dl><p>Valores brutos (${e(tipo)}). ${conferida ? `Tabela conferida em documento oficial em <time datetime="${d.revisao_dados.data}">${data(d.revisao_dados.data)}</time>. ${e(g.validade || `Ela segue valendo em ${+ANO + 1} enquanto não houver nova lei.`)}` : 'Vigência atual a confirmar.'}</p><p class="guia-atalhos"><a href="#tabela">Ver a tabela</a><a href="#materiais">Materiais de estudo</a><a href="#concurso">Prova e teste físico</a>${compartilhar('Enviar no WhatsApp')}</p></section>
 ${faixaConcurso(concurso, g.de, revisadoEm)}${linhaOfertaTopo}<p class="inst-lead">${e(g.texto)}</p><div class="inst-grid"><section class="inst-card inst-wide" id="tabela"><h2>Tabela salarial ${e(g.de)} ${PERIODO}</h2>${tabela(g, i, d)}<p><a href="/remuneracao.html?inst=${g.id}">Filtrar cargos na consulta de remuneração →</a></p><p class="guia-enviar">Conhece alguém que vai prestar esse concurso? ${compartilhar('Enviar a tabela no WhatsApp')}</p></section>
 ${secaoOfertas({ inst: g.id, uf: i.uf, sigla: semArtigo, titulo: `Vai prestar concurso para ${g.de.startsWith('do ') ? 'o' : 'a'} ${semArtigo}? Comece por aqui`, texto: 'Um curso para estudar e um item para treinar o teste físico, com o que cada um traz e o que falta.' })}
 <section class="inst-card inst-wide" id="duvidas"><h2>Dúvidas sobre o salário ${e(g.de)}</h2>${perguntas(g, d).map(([q, r]) => `<h3>${e(q)}</h3><p>${e(r)}</p>`).join('')}</section>

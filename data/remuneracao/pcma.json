@@ -6,8 +6,25 @@
   "tema": "remuneracao",
   "status": "Referência conferida documentalmente",
   "titulo": "Referências remuneratórias da PCMA",
-  "resumo": "Conferidos 136 subsídios nominais da coluna julho/2026 nos quadros c.1/c.2. A íntegra foi lida em reprodução do Diário Oficial hospedada pela Associação dos Gestores, com origem da cópia explicitada; o índice oficial da Assembleia confirma número, data e objeto da lei. Cargos periciais e em extinção identificam o recorte legal, não uma afirmação de lotação administrativa atual. Funções especiais, cumulações e auxílios não somados.",
+  "resumo": "Conferidos 136 subsídios nominais da coluna julho/2026 nos quadros c.1/c.2. A íntegra foi lida em reprodução do Diário Oficial hospedada pela Associação dos Gestores, com origem da cópia explicitada; o índice oficial da Assembleia confirma número, data e objeto da lei. Cargos periciais e em extinção identificam o recorte legal, não uma afirmação de lotação administrativa atual. Funções especiais, cumulações e auxílios não somados. Em 28/12/2026 entrou o valor inicial do cargo novo de Oficial Investigador, lido no edital da banca. Os editais de 2026 citam as Leis 12.913 (delegado) e 12.915 (oficial investigador), de 9 de junho de 2026, ainda não lidas por nós em fonte oficial.",
   "linhas": [
+    {
+      "cargo": "Oficial Investigador de Polícia — classe I, referência 1",
+      "badge": "I-1",
+      "remuneracao": 6514.3,
+      "beneficios": 0,
+      "total": 6514.3,
+      "classe": "I-1",
+      "criterio": "Edital nº 1 – PCMA – Investigador, de 13/07/2026, item 2.1: subsídio do cargo novo para 40 horas semanais. O edital cita a Lei Estadual 12.915/2026; as demais classes ainda não foram conferidas em fonte oficial.",
+      "benefDesc": "Cargo novo. Valor de entrada no edital de 13/07/2026; as outras classes ainda não foram conferidas.",
+      "fonteKey": "pcma",
+      "fonteNome": "Edital nº 1 – PCMA – Investigador, de 13/07/2026 (Cebraspe)",
+      "fonteUrl": "https://cdn.cebraspe.org.br/concursos/PC_MA_26_INVESTIGADOR/arquivos/AAED06B47981545300F40651E70CBB8BE7667FB9484DF6A09CC437F80DBEC4AB.pdf",
+      "valorPendente": false,
+      "verificacao": "fonte_oficial",
+      "tipo_valor": "subsidio",
+      "referencia_data": "2026-07-13"
+    },
     {
       "cargo": "Delegado de Polícia — classe 3ª",
       "badge": "3ª",
@@ -2336,18 +2353,30 @@
       "tipo": "documento oficial",
       "data_consulta": "2026-10-20",
       "sha256": "75d044ee9ef241f81c1b1bbe6420395cfde0d48e727fd638fad7ef541e9f4af9"
+    },
+    {
+      "titulo": "Edital nº 1 – PCMA – Investigador, de 13/07/2026 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_26_INVESTIGADOR/arquivos/AAED06B47981545300F40651E70CBB8BE7667FB9484DF6A09CC437F80DBEC4AB.pdf",
+      "tipo": "edital oficial da banca",
+      "data_consulta": "2026-12-28"
+    },
+    {
+      "titulo": "Edital nº 1 – PCMA – Delegado, de 13/07/2026 (Cebraspe)",
+      "url": "https://cdn.cebraspe.org.br/concursos/PC_MA_26_DELEGADO/arquivos/EFDB82F2BC4D85E2890C408FAC97465CE87CEF1B7F0808613C328BCE48FE8782.pdf",
+      "tipo": "edital oficial da banca",
+      "data_consulta": "2026-12-28"
     }
   ],
   "ultima_pesquisa": "2026-10-20",
   "classe_atualizacao": "conferida",
   "precisa_revisao_humana": false,
   "alertas": [
-    "Conferidos 136 subsídios nominais da coluna julho/2026 nos quadros c.1/c.2. A íntegra foi lida em reprodução do Diário Oficial hospedada pela Associação dos Gestores, com origem da cópia explicitada; o índice oficial da Assembleia confirma número, data e objeto da lei. Cargos periciais e em extinção identificam o recorte legal, não uma afirmação de lotação administrativa atual. Funções especiais, cumulações e auxílios não somados.",
+    "Conferidos 136 subsídios nominais da coluna julho/2026 nos quadros c.1/c.2. A íntegra foi lida em reprodução do Diário Oficial hospedada pela Associação dos Gestores, com origem da cópia explicitada; o índice oficial da Assembleia confirma número, data e objeto da lei. Cargos periciais e em extinção identificam o recorte legal, não uma afirmação de lotação administrativa atual. Funções especiais, cumulações e auxílios não somados. Em 28/12/2026 entrou o valor inicial do cargo novo de Oficial Investigador, lido no edital da banca. Os editais de 2026 citam as Leis 12.913 (delegado) e 12.915 (oficial investigador), de 9 de junho de 2026, ainda não lidas por nós em fonte oficial.",
     "Valores brutos de referência no recorte descrito. Consulte o tipo de valor, a data e as exclusões; a tabela não representa pagamento líquido individual."
   ],
   "revisao_dados": {
     "data": "2026-10-20",
     "situacao": "conferida",
-    "nota": "Conferidos 136 subsídios nominais da coluna julho/2026 nos quadros c.1/c.2. A íntegra foi lida em reprodução do Diário Oficial hospedada pela Associação dos Gestores, com origem da cópia explicitada; o índice oficial da Assembleia confirma número, data e objeto da lei. Cargos periciais e em extinção identificam o recorte legal, não uma afirmação de lotação administrativa atual. Funções especiais, cumulações e auxílios não somados."
+    "nota": "Conferidos 136 subsídios nominais da coluna julho/2026 nos quadros c.1/c.2. A íntegra foi lida em reprodução do Diário Oficial hospedada pela Associação dos Gestores, com origem da cópia explicitada; o índice oficial da Assembleia confirma número, data e objeto da lei. Cargos periciais e em extinção identificam o recorte legal, não uma afirmação de lotação administrativa atual. Funções especiais, cumulações e auxílios não somados. Em 28/12/2026 entrou o valor inicial do cargo novo de Oficial Investigador, lido no edital da banca. Os editais de 2026 citam as Leis 12.913 (delegado) e 12.915 (oficial investigador), de 9 de junho de 2026, ainda não lidas por nós em fonte oficial."
   }
 }

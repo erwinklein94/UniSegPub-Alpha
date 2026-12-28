@@ -3684,6 +3684,13 @@
       "linhas_antes": 18,
       "linhas_depois": 18,
       "motivo": "Tabela da Lei 8.442/2026, em vigor desde 1º de novembro de 2026."
+    },
+    {
+      "data": "2026-12-28",
+      "instituicao_id": "pcma",
+      "linhas_antes": 136,
+      "linhas_depois": 137,
+      "motivo": "Entrada do cargo novo de Oficial Investigador, com o subsídio informado no edital de 13 de julho de 2026."
     }
   ]
 }

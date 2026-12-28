@@ -2,6 +2,7 @@
    aqui ficam só nomes, textos e quais linhas da tabela aparecem no resumo do topo.
    fora: opcional; diz em linguagem simples o que não entra nos valores, quando a nota da tabela é técnica demais.
    ordenar: opcional; true põe as linhas em ordem de valor dentro de cada cargo, quando a fonte vem fora de ordem.
+   validade: opcional; troca a frase do resumo sobre 2027, quando já existe lei nova que ainda não foi conferida.
    edital: opcional; id de outra instituição em editais.mjs, quando a entrada é pelo concurso dela (bombeiros de SP: pmesp).
    destaques: [linha, rótulo]. A linha é o cargo exato; com * no fim, vale o começo do cargo (vira faixa). */
 import { NOVOS_ARTIGOS } from './novos-artigos-20261025.mjs';
@@ -269,6 +270,16 @@ export const GUIAS = [
   destaques:[['Soldado','Soldado'],['Cabo','Cabo'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
   texto:'A Polícia Militar do Maranhão tem uma tabela direta: um subsídio para cada posto e graduação, sem níveis internos. O valor de soldado é o mesmo informado pela banca do concurso em andamento, de até R$ 6.149,08.',
   contexto:'A tabela vale desde dezembro de 2025, conforme a Lei 12.636/2025. A própria lei absorveu o aumento que estava previsto para julho de 2026; por isso não há outro reajuste a aplicar sobre estes valores. Auxílios e vantagens pessoais não estão somados.'},
+ {id:'pcma',titulo:'PCMA',eixo:'cargo e classe',de:'da PCMA',nome:'Polícia Civil do Maranhão',quem:PC,ordenar:true,
+  destaques:[['Oficial Investigador de Polícia — classe I, referência 1','Oficial investigador · classe I'],['Investigador de Polícia — classe A, referência 1','Investigador e escrivão · classe A, referência 1'],['Delegado de Polícia — classe 3ª','Delegado · 3ª classe'],['Delegado de Polícia — classe ESP','Delegado · classe especial']],
+  texto:'O concurso de 2026 da PCMA é para um cargo novo, o de oficial investigador. Segundo o governo do estado, ele junta os antigos cargos de investigador, escrivão e comissário. Quem entrar agora começa com R$ 6.514,30. Os R$ 8.638,77 são o primeiro nível dos cargos antigos.',
+  contexto:'O valor de oficial investigador vem do edital de 2026. Todos os outros são da Lei 12.121/2023, na coluna de julho de 2026. O edital cita uma lei mais nova, a 12.915, de junho de 2026. Ainda não conseguimos ler essa lei em fonte oficial, e por isso as demais classes do cargo novo não aparecem aqui. Os cargos marcados como extintos valem só para quem já está neles.',
+  validade:'As outras classes do cargo novo ainda não foram conferidas.',
+  futuro:'Quem entrar pelo concurso de 2026 começa com R$ 6.514,30, segundo o edital. Para os outros cargos, a última tabela que conferimos é a de julho de 2026. O edital também cita a Lei 12.915/2026, que ainda não conseguimos ler em fonte oficial. Quando isso acontecer, esta página será atualizada.',
+  faq:[['Por que o edital traz R$ 6.514,30 se a tabela de investigador começa em R$ 8.638,77?','Porque são cargos diferentes. O edital de 2026 é para oficial investigador, cargo novo que começa na classe I, referência 1. Os R$ 8.638,77 são da classe A, referência 1, dos cargos antigos de investigador e escrivão.'],
+   ['Quanto recebe quem está no curso de formação da PCMA?','O edital prevê um auxílio de 50% da remuneração da classe inicial do cargo. Para oficial investigador, são R$ 3.257,15, antes dos descontos. O curso tem de 480 a 560 horas-aula, em tempo integral, em São Luís.'],
+   ['Quanto ganha um delegado da PCMA no começo da carreira?','R$ 22.820,23 por mês, na 3ª classe. O edital de delegado de 2026 informa o mesmo valor da tabela.']],
+  fontes:[['Edital nº 1 – PCMA – Delegado, de 13/07/2026 (Cebraspe)','https://cdn.cebraspe.org.br/concursos/PC_MA_26_DELEGADO/arquivos/EFDB82F2BC4D85E2890C408FAC97465CE87CEF1B7F0808613C328BCE48FE8782.pdf'],['Governo do Maranhão — anúncio da união dos cargos de investigador, escrivão e comissário','https://pddi.secid.ma.gov.br/noticias/governo-anuncia-grande-pacote-de-beneficios-para-os-servidores-publicos-estaduais']]},
  {id:'pmpb',titulo:'PMPB',eixo:'posto e graduação',de:'da PMPB',nome:'Polícia Militar da Paraíba',quem:PM,
   destaques:[['Soldado','Soldado'],['Cabo','Cabo'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
   texto:'A tabela da Polícia Militar da Paraíba mostra um total de referência: soldo, habilitação, anuênio e auxílio-alimentação. O anuênio depende do tempo de serviço, e por isso dois militares da mesma graduação podem receber valores diferentes.',
