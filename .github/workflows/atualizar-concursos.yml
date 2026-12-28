@@ -66,10 +66,13 @@ jobs:
           SEARCH_CONTEXT_SIZE: 'high'
         run: node scripts/atualizar-concursos.mjs
 
+      # Mesmo com falha em alguma instituição, salva as pesquisas concluídas (e já pagas).
       - name: Gerar relatório simples
+        if: ${{ !cancelled() }}
         run: node scripts/gerar-relatorio-concursos.mjs
 
       - name: Salvar alterações no repositório
+        if: ${{ !cancelled() }}
         run: |
           if [ -z "$(git status --porcelain data/concursos docs/RELATORIO-CONCURSOS.md)" ]; then
             echo "Nenhuma alteração detectada."

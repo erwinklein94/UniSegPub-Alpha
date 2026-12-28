@@ -19,10 +19,10 @@ on:
         options:
           - 'false'
           - 'true'
-  schedule:
-    # 07h00 de Brasília, segunda-feira. GitHub Actions usa UTC.
-    # O script só chama a OpenAI se detectar mudança nas fontes oficiais ou se vencer o prazo de revalidação.
-    - cron: '0 10 * * 1'
+  # Sem agendamento: nenhuma página pública lê data/concursos/pmesp.json (concursos.html usa
+  # data/concursos/destaques.json, com revisão editorial). Só reative o cron se o site passar a usar o arquivo:
+  # schedule:
+  #   - cron: '0 10 * * 1'
 
 permissions:
   contents: write

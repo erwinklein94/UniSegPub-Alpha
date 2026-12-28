@@ -65,10 +65,13 @@ jobs:
           SEARCH_CONTEXT_SIZE: 'high'
         run: node scripts/atualizar-remuneracao.mjs
 
+      # Mesmo com falha em alguma instituição, salva as pesquisas concluídas (e já pagas).
       - name: Gerar relatório de remuneração
+        if: ${{ !cancelled() }}
         run: node scripts/gerar-relatorio-remuneracao.mjs
 
       - name: Salvar alterações no repositório
+        if: ${{ !cancelled() }}
         run: |
           if [ -z "$(git status --porcelain data/remuneracao docs/RELATORIO-REMUNERACAO.md)" ]; then
             echo "Nenhuma alteração detectada."

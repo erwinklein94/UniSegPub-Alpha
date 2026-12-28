@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { destinoPesquisaRemuneracao } from './lib/remuneracao-publicacao.mjs';
+import { erroOpenAI, executarLote, ordenarParaPesquisa } from './lib/lote.mjs';
 
 const CONFIG_PATH = process.env.CONFIG_PATH || 'config/remuneracao-instituicoes.json';
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
@@ -131,7 +132,10 @@ async function selecionarInstituicoes(config) {
   const avaliadas = [];
   for (const item of config) {
     const atual = await lerJson(item.arquivo_saida || path.join(DATA_DIR, `${item.id}.json`));
-    avaliadas.push({ item, atual, avaliacao: avaliar(atual) });
+    // Pesquisas novas vão para candidatas/ e não alteram o arquivo publicado: sem olhar a data
+    // da candidata, cada execução escolheria (e pagaria) as mesmas instituições.
+    const candidata = await lerJson(path.join(DATA_DIR, 'candidatas', `${item.id}.json`));
+    avaliadas.push({ item, atual, avaliacao: avaliar(atual), ultimaPesquisa: candidata?.ultima_pesquisa });
   }
   if (GRUPO_ATUALIZACAO === 'instituicao') {
     const alvo = avaliadas.find(x => x.item.id === INSTITUICAO_ID);
@@ -145,7 +149,7 @@ async function selecionarInstituicoes(config) {
     todas: () => true
   };
   const filtro = filtros[GRUPO_ATUALIZACAO] || filtros.pendentes;
-  return avaliadas.filter(filtro).sort((a,b) => a.avaliacao.score - b.avaliacao.score || a.item.id.localeCompare(b.item.id)).slice(0, QUANTIDADE);
+  return ordenarParaPesquisa(avaliadas.filter(filtro)).slice(0, QUANTIDADE);
 }
 function extrairTextoResposta(payload) {
   if (payload.output_text) return payload.output_text;
@@ -262,13 +266,13 @@ Retorne somente JSON válido no schema pedido.`;
     const resposta = await fetch('https://api.openai.com/v1/responses', { method:'POST', headers:{ Authorization:`Bearer ${OPENAI_API_KEY}`, 'Content-Type':'application/json' }, body:JSON.stringify(body) });
     if (resposta.ok) return await resposta.json();
     const erro = await resposta.text();
-    if (resposta.status === 429 && tentativa < 4) {
+    if (resposta.status === 429 && tentativa < 4 && !/insufficient_quota/.test(erro)) {
       const espera = tentativa * 45000;
       console.warn(`Rate limit em ${item.id}. Aguardando ${Math.round(espera/1000)}s e tentando novamente...`);
       await dormir(espera);
       continue;
     }
-    throw new Error(`Erro OpenAI para ${item.id}: HTTP ${resposta.status} - ${erro}`);
+    throw erroOpenAI(item.id, resposta.status, erro);
   }
 }
 async function processar({ item, atual, avaliacao }) {
@@ -301,8 +305,5 @@ if (selecionadas.length === 0) {
   console.log('Nenhuma instituição encontrada para esse grupo.');
   process.exit(0);
 }
-for (let i=0; i<selecionadas.length; i++) {
-  await processar(selecionadas[i]);
-  if (i < selecionadas.length - 1) await dormir(DELAY_ENTRE_INSTITUICOES_MS);
-}
+await executarLote(selecionadas, processar, () => dormir(DELAY_ENTRE_INSTITUICOES_MS));
 console.log('\nExecução finalizada.');

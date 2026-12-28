@@ -28,6 +28,11 @@ const DOMINIOS_OFICIAIS = [
   'al.sp.gov.br'
 ];
 
+const CAMPOS_CONTEUDO = [
+  'resumo', 'edital', 'salario', 'vagas', 'cotas', 'idade', 'escolaridade', 'materias', 'banca',
+  'inscritos', 'etapas', 'cfsd', 'estagio', 'validade', 'previsao', 'site'
+];
+
 const camposObrigatorios = [
   'instituicao_id',
   'instituicao_nome',
@@ -191,27 +196,57 @@ async function coletarFontesOficiais() {
   return paginas;
 }
 
-function resumoMonitoramento(paginas) {
-  return paginas.map((pagina) => ({
-    url: pagina.url,
-    ok: pagina.ok,
-    status: pagina.status,
-    hash: sha256(normalizarTexto(pagina.texto).slice(0, 50000)),
-    tamanho_texto: pagina.texto.length
-  }));
+function paginaLida(pagina) {
+  return Boolean(pagina.ok && pagina.texto);
+}
+
+// Página que não abriu mantém a última leitura válida: falha de rede não é mudança de conteúdo.
+function resumoMonitoramento(paginas, monitorAnterior) {
+  const leituras = leiturasValidas(monitorAnterior);
+
+  return paginas.map((pagina) => {
+    const anterior = leituras.get(pagina.url);
+    const lida = paginaLida(pagina);
+    return {
+      url: pagina.url,
+      ok: pagina.ok,
+      status: pagina.status,
+      hash: lida ? sha256(normalizarTexto(pagina.texto).slice(0, 50000)) : (anterior?.hash || null),
+      tamanho_texto: lida ? pagina.texto.length : (anterior?.tamanho_texto || 0)
+    };
+  });
+}
+
+function leiturasValidas(monitor) {
+  const fontes = Array.isArray(monitor?.fontes_monitoradas) ? monitor.fontes_monitoradas : [];
+  return new Map(fontes.filter((item) => item.tamanho_texto > 0).map((item) => [item.url, item]));
 }
 
 function monitorMudou(monitorAnterior, monitorAtual) {
-  if (!monitorAnterior || !Array.isArray(monitorAnterior.fontes_monitoradas)) return true;
+  const leituras = leiturasValidas(monitorAnterior);
+  return monitorAtual.some((item) => item.hash && leituras.get(item.url)?.hash !== item.hash);
+}
 
-  const anteriorPorUrl = new Map(monitorAnterior.fontes_monitoradas.map((item) => [item.url, item.hash]));
+function semInformacao(valor) {
+  const texto = String(valor ?? '').trim();
+  return !texto || /não (encontrado|localizado|informado)/i.test(texto);
+}
 
-  for (const item of monitorAtual) {
-    if (!anteriorPorUrl.has(item.url)) return true;
-    if (anteriorPorUrl.get(item.url) !== item.hash) return true;
+// "Não encontrado" na coleta de hoje não apaga um dado já publicado.
+function preservarDadosPublicados(novos, publicados) {
+  if (!publicados) return novos;
+
+  const mantidos = CAMPOS_CONTEUDO.filter((campo) => semInformacao(novos[campo]) && !semInformacao(publicados[campo]));
+  for (const campo of mantidos) novos[campo] = publicados[campo];
+  if (!novos.fontes.length && Array.isArray(publicados.fontes) && publicados.fontes.length) {
+    novos.fontes = publicados.fontes;
+    mantidos.push('fontes');
   }
-
-  return false;
+  if (mantidos.length) {
+    novos.alertas.push(`Mantidos da versão anterior por não aparecerem na coleta de ${HOJE}: ${mantidos.join(', ')}.`);
+    novos.precisa_revisao_humana = true;
+  }
+  return novos;
 }
 
 async function lerJson(caminho) {
@@ -326,7 +361,8 @@ const schema = {
 const jsonAtual = await lerJson(ARQUIVO_DESTINO);
 const monitorAnterior = await lerJson(ARQUIVO_MONITORAMENTO);
 const paginasColetadas = await coletarFontesOficiais();
-const monitorAtual = resumoMonitoramento(paginasColetadas);
+const paginasLidas = paginasColetadas.filter(paginaLida);
+const monitorAtual = resumoMonitoramento(paginasColetadas, monitorAnterior);
 const houveMudanca = monitorMudou(monitorAnterior, monitorAtual);
 const diasDesdeUltimaPesquisa = diasDesde(jsonAtual?.ultima_pesquisa);
 const precisaRevalidarPorTempo = diasDesdeUltimaPesquisa >= DIAS_REVALIDACAO_COMPLETA;
@@ -335,9 +371,13 @@ console.log('Modo econômico ativado.');
 console.log(`Modelo configurado: ${OPENAI_MODEL}`);
 console.log(`Web search da OpenAI: ${USAR_WEB_SEARCH ? 'ligado' : 'desligado'}`);
 console.log(`Forçar atualização: ${FORCAR_ATUALIZACAO ? 'sim' : 'não'}`);
-console.log(`Fontes oficiais coletadas: ${paginasColetadas.length}`);
+console.log(`Fontes oficiais lidas: ${paginasLidas.length} de ${paginasColetadas.length}`);
 console.log(`Houve mudança nas fontes monitoradas: ${houveMudanca ? 'sim' : 'não'}`);
 console.log(`Dias desde a última pesquisa completa: ${diasDesdeUltimaPesquisa}`);
+
+if (!paginasLidas.length && !USAR_WEB_SEARCH) {
+  throw new Error('Nenhuma fonte oficial respondeu. A OpenAI não foi chamada e os dados publicados não foram alterados.');
+}
 
 await fs.mkdir('data/concursos', { recursive: true });
 
@@ -362,8 +402,7 @@ if (!OPENAI_API_KEY) {
   throw new Error('Defina o segredo OPENAI_API_KEY no GitHub antes de rodar a automação com IA.');
 }
 
-const conteudoFontes = paginasColetadas
-  .filter((pagina) => pagina.ok && pagina.texto)
+const conteudoFontes = paginasLidas
   .map((pagina, index) => {
     return `FONTE ${index + 1}\nURL: ${pagina.url}\nSTATUS HTTP: ${pagina.status}\nTEXTO EXTRAÍDO:\n${limitar(pagina.texto, MAX_CARACTERES_POR_PAGINA)}`;
   })
@@ -456,7 +495,7 @@ try {
   throw new Error(`A resposta não veio como JSON válido. Resposta recebida: ${texto}`);
 }
 
-const dadosValidados = validarDados(dadosGerados);
+const dadosValidados = validarDados(preservarDadosPublicados(dadosGerados, jsonAtual));
 
 await fs.writeFile(ARQUIVO_DESTINO, `${JSON.stringify(dadosValidados, null, 2)}\n`, 'utf8');
 await fs.writeFile(
