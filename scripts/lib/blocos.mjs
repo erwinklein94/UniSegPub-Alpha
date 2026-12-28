@@ -19,7 +19,7 @@ export function secaoOfertas({ inst = '', uf = '', sigla = '', titulo, texto, te
 export const secaoServico = ({ tema, titulo, texto }) => `<section class="inst-card inst-wide ofertas ofertas--servico" data-ofertas-servico="${e(tema)}" aria-labelledby="servico-titulo" hidden>${AVISO}<h2 id="servico-titulo">${e(titulo)}</h2><p>${e(texto)}</p><div class="ofertas-grade" data-ofertas-grade></div></section>`;
 /* O JavaScript preenche com a indicação principal da página; sem catálogo, o parágrafo some. */
 export const linhaOferta = '<p class="oferta-linha" data-oferta-linha></p>';
-/* No computador, a mesma linha aparece antes da tabela. No celular, quem faz esse papel é a barra fixa. */
+/* A mesma linha aparece antes da tabela. No celular, a barra fixa só entra depois que a pessoa responde ao aviso de cookies. */
 export const linhaOfertaTopo = '<p class="oferta-linha oferta-linha--topo" data-oferta-linha></p>';
 /* Botão que abre o WhatsApp com o título e o endereço da página, marcado para o Analytics reconhecer a visita. */
 export function botaoCompartilhar({ arquivo, titulo, rotulo = 'Enviar no WhatsApp' }) {

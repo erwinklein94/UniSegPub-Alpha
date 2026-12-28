@@ -81,8 +81,12 @@ Search Console, por página e consulta.
 
 ## O que mudou
 
-- 54 guias de salário e 8 páginas para quem já está se preparando: cinco
+- 59 guias de salário e 8 páginas para quem já está se preparando: cinco
   concursos, teste físico, prova e enxoval do curso de formação.
+- Ordem dos guias: resposta curta, situação do concurso, uma linha de oferta,
+  introdução e tabela. No celular, a oferta fica dentro das duas primeiras telas.
+- Aviso de cookies curto, com recusar e aceitar lado a lado e do mesmo tamanho.
+  Enquanto ele está aberto, a barra fixa de oferta não aparece.
 - Títulos com o período 2026/2027. Os endereços não mudaram.
 - Uma imagem própria por página para WhatsApp, redes e Google Discover, com
   `max-image-preview:large` em todas as páginas públicas.

@@ -75,6 +75,12 @@ test('todos os guias têm resposta, tabela inteira, ofertas identificadas e font
   }
   assert.equal(titulos.size, GUIAS.length); assert.equal(descricoes.size, GUIAS.length);
 });
+test('a resposta abre o guia; oferta e introdução vêm antes da tabela', () => {
+  for (const g of GUIAS) {
+    const html = pagina(g), ordem = ['</h1>', 'class="guia-resumo"', 'oferta-linha--topo', 'class="inst-lead"', 'id="tabela"', 'data-ofertas'].map(x => html.indexOf(x));
+    assert.ok(ordem.every((onde, i) => onde > (ordem[i - 1] ?? 0)), `${g.arquivo}: ${ordem}`);
+  }
+});
 test('soldado por estado cobre as 27 polícias militares e separa quem publica só o soldo', () => {
   const html = fs.readFileSync('artigos/salario-soldado-pm-por-estado-2026.html', 'utf8');
   assert.equal((html.match(/: ver tabela<\/a>/g) || []).length, 27);

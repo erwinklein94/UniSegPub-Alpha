@@ -62,9 +62,12 @@
 /* Linha de indicação no meio do texto e produtos citados pelo nome. */
 .oferta-linha { border-left:4px solid #a98518; background:#fffdf6; padding:14px 18px; margin:22px 0; border-radius:0 10px 10px 0; }
 .oferta-linha:empty { display:none; }
-/* Acima da tabela, só no computador. O espaço já fica reservado para a página não pular quando a oferta carrega. */
-.oferta-linha--topo,.oferta-linha--topo:empty { display:none; }
-@media (min-width:861px) { .oferta-linha--topo,.oferta-linha--topo:empty { display:block; min-height:82px; box-sizing:border-box; } .oferta-linha--topo:empty { visibility:hidden; } }
+/* Antes da tabela, dentro das duas primeiras telas. O espaço já fica reservado para a página não pular quando a oferta carrega. */
+.oferta-linha--topo,.oferta-linha--topo:empty { display:block; min-height:82px; box-sizing:border-box; } .oferta-linha--topo:empty { visibility:hidden; }
+.guia-resumo ~ .inst-lead { margin:22px 0 0; }
+@media (max-width:860px) { .oferta-linha--topo,.oferta-linha--topo:empty { min-height:108px; } }
+/* No celular, o link ganha uma linha própria, com altura boa para o toque. */
+@media (max-width:640px) { .oferta-linha--topo,.oferta-linha--topo:empty { min-height:153px; padding:12px 14px 6px; margin-top:16px; font-size:15px; line-height:1.5; } .oferta-linha--topo a { display:flex; align-items:center; min-height:44px; } .guia-resumo ~ .inst-lead { font-size:17px; line-height:1.6; } }
 .oferta-linha small { display:block; font-size:13px; color:#6b5210; font-weight:700; margin-bottom:4px; }
 .oferta-linha a,.produto-ref { font-weight:700; }
 [data-produto-ref] small { font-size:13px; color:#6b5210; }

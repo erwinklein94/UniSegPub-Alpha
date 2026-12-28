@@ -80,6 +80,12 @@ test('não solicita anúncios em localhost, áreas administrativas, erro, polít
   assert.equal(environment({ stored: stored(), redirect: true }).scripts.length, 0);
 });
 
+test('aviso oferece recusar e aceitar com o mesmo botão, escolha por categoria e as políticas', () => {
+  const botao = escolha => privacy.match(new RegExp(`<button type="button" data-choice="${escolha}"([^>]*)>([^<]+)<`));
+  assert.equal(botao('reject')[2], 'Recusar'); assert.equal(botao('accept')[2], 'Aceitar');
+  assert.ok(![botao('reject')[1], botao('accept')[1]].some(x => /class|style/.test(x)), 'nenhum dos dois ganha destaque');
+  for (const trecho of ['/privacidade.html', '/cookies.html', 'Personalizar', 'Salvar minhas escolhas']) assert.ok(privacy.includes(trecho), trecho);
+});
 test('revogar em outra aba limpa a sessão e recarrega para encerrar scripts anteriores', () => {
   const a = environment({ stored: stored() });
   a.storage.set('usp_consent_v2', JSON.stringify(stored(false, false)));
