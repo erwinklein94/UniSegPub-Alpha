@@ -71,6 +71,40 @@
       "revisadoEm": "2026-12-28"
     },
     {
+      "id": "pcto-oficial-2026",
+      "uf": "TO",
+      "cor": "civil",
+      "fim": "2027-02-01T18:00:00-03:00",
+      "acao": "Ver edital",
+      "inst": "pcto",
+      "nome": "Polícia Civil do Tocantins",
+      "tipo": "civil",
+      "banca": "Cebraspe",
+      "etapa": "Provas objetiva e discursiva previstas para 25/04/2027. Taxa de R$ 220,00, com pagamento até 26/02/2027.",
+      "fonte": "https://www.cebraspe.org.br/concursos/pc_to_26_oficial",
+      "prazo": "De 11/01/2027 a 01/02/2027, às 18h",
+      "vagas": "323",
+      "cargos": "Oficial investigador de Polícia Civil",
+      "imagem": "img/CIVIL/pcto.webp",
+      "inicio": "2027-01-11T10:00:00-03:00",
+      "resumo": "Edital publicado para 323 vagas de oficial investigador, com nível superior em qualquer área. As inscrições abrem em 11 de janeiro, às 10h, e terminam em 1º de fevereiro, às 18h de Brasília.",
+      "titulo": "Polícia Civil do Tocantins: 323 vagas para oficial investigador",
+      "salario": "R$ 7.917,97 no edital",
+      "situacao": "inscricoes",
+      "documento": "Edital nº 1 · disponibilizado em 18/12/2026",
+      "fonteNome": "Cebraspe · PC TO 26 Oficial",
+      "imagemAlt": "Brasão da Polícia Civil do Tocantins em capa editorial ilustrativa",
+      "requisitos": "Nível superior em qualquer área, CNH de categoria B e 18 anos completos na posse.",
+      "instituicao": "PCTO",
+      "publicadoEm": "2026-12-18",
+      "fontesComplementares": [
+        "https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf"
+      ],
+      "revisadoEm": "2026-12-28",
+      "faixa": "323 vagas para oficial investigador e 69 para delegado, com inscrições de 11/01/2027 a 01/02/2027.",
+      "pagina": "concurso-pcto.html"
+    },
+    {
       "id": "pcto-delegado-2026",
       "uf": "TO",
       "cor": "civil",
@@ -101,7 +135,8 @@
         "https://cdn.cebraspe.org.br/concursos/pc_to_26_delegado/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf"
       ],
       "revisadoEm": "2026-12-28",
-      "faixa": "69 vagas para delegado, com inscrições de 11/01/2027 a 01/02/2027."
+      "faixa": "69 vagas para delegado, com inscrições de 11/01/2027 a 01/02/2027.",
+      "pagina": "concurso-pcto.html"
     },
     {
       "id": "pmpr-2027",

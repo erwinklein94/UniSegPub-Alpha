@@ -10,7 +10,7 @@ const paginas = paginasConcurso({ guias: GUIAS, lerDados: ler }), html = p => fs
 const texto = h => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
 
 test('cada página de concurso tem um H1, título e descrição que cabem no Google e endereço próprio', () => {
-  assert.equal(paginas.length, 8);
+  assert.equal(paginas.length, 9);
   assert.equal(new Set(paginas.map(p => p.titulo)).size, paginas.length); assert.equal(new Set(paginas.map(p => p.desc)).size, paginas.length);
   for (const p of paginas) {
     const h = html(p);
@@ -58,7 +58,7 @@ test('nenhuma página convida a salvar na agenda um prazo vencido na data da con
 test('quem procura concurso chega às páginas novas pelo índice, pelos guias e pelos concursos', () => {
   const indice = fs.readFileSync('artigos/index.html', 'utf8');
   for (const p of paginas) assert.ok(indice.includes(`href="${p.arquivo}"`), p.arquivo);
-  for (const sigla of ['pmmg', 'pcmg', 'pmpr', 'pmerj', 'pppe']) {
+  for (const sigla of ['pmmg', 'pcmg', 'pmpr', 'pmerj', 'pppe', 'pcto']) {
     const guia = GUIAS.find(g => g.id === sigla), h = fs.readFileSync('artigos/' + guia.arquivo, 'utf8');
     assert.ok(h.includes(`href="concurso-${sigla}.html"`), sigla);
     assert.ok(fs.readFileSync('concursos.html', 'utf8').includes(`href="artigos/concurso-${sigla}.html"`), sigla);

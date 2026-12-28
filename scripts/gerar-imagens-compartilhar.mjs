@@ -17,7 +17,7 @@ const concurso = (id, sigla) => ({ slug: `concurso-${id}`, etiqueta: 'Concurso',
 const portal = (nome, etiqueta, titulo, texto) => ({ slug: nome, etiqueta, titulo, texto, imagem: LOGO });
 const paginas = [
   ...GUIAS.map(g => ({ slug: slug(g.arquivo), etiqueta: 'Tabela salarial', titulo: `Salários ${g.titulo}`, periodo: PERIODO, texto: `Por ${g.eixo}, com a fonte oficial`, imagem: brasao(g.id) })),
-  concurso('pcmg', 'PCMG'), concurso('pmmg', 'PMMG'), concurso('pmpr', 'PMPR'), concurso('pmerj', 'PMERJ'), concurso('pppe', 'Polícia Penal PE'),
+  concurso('pcmg', 'PCMG'), concurso('pmmg', 'PMMG'), concurso('pmpr', 'PMPR'), concurso('pmerj', 'PMERJ'), concurso('pppe', 'Polícia Penal PE'), concurso('pcto', 'PCTO'),
   portal(slug(ARQUIVO_TAF), 'Teste físico', 'TAF da polícia', 'Barra, corrida e abdominal em cada concurso'),
   portal(slug(ARQUIVO_PROVAS), 'Prova', 'Quantas questões e nota mínima', 'As provas dos concursos policiais, lado a lado'),
   portal(slug(ARQUIVO_ENXOVAL), 'Curso de formação', 'Enxoval da PM', 'Lista item por item e como escolher o coturno'),
