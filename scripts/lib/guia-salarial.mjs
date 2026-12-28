@@ -1,11 +1,11 @@
 /* Monta os guias de salário a partir da tabela conferida de cada instituição.
-   Ordem da página: resposta curta, tabela, materiais, dúvidas, leitura da tabela e fontes. */
+   Ordem da página: resposta curta, situação do concurso, tabela, materiais, dúvidas, leitura da tabela,
+   última prova, itens para o serviço e fontes. */
 import { fonteSegura, tipoValor, referenciaLinha } from '../../js/pages/comparador-modelo.js';
-import { ANO, ARQUIVO_SOLDADOS } from './guias-salariais.mjs';
-const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
-const data = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v.split('-').reverse().join('/') : 'não informada';
+import { ANO, ARQUIVO_SOLDADOS, PERIODO } from './guias-salariais.mjs';
+import { EDITAIS } from './editais.mjs';
+import { ARQUIVO_ENXOVAL, ARQUIVO_PROVAS, ARQUIVO_TAF, botaoCompartilhar, data, e, externo, faixaConcurso, linhaOferta, linhasTaf, linkEdital, maiuscula, secaoOfertas, secaoServico, tabelaIndices, totalEditais } from './blocos.mjs';
 export const moeda = v => Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
-const maiuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 const vigencia = l => l.vigencia_inicio || l.referencia_data || '';
 const LIMITE_TABELA_ABERTA = 36;
 /* Algumas fontes publicam os cargos em caixa alta. */
@@ -24,14 +24,14 @@ export function faixa(linhas) {
   return min === max ? moeda(min) : `${moeda(min)} a ${moeda(max)}`;
 }
 const somenteSoldo = d => d.linhas.every(l => l.tipo_valor === 'soldo');
-export const tituloGuia = (g, d) => `Salários ${g.titulo} ${ANO}: tabela${somenteSoldo(d) ? ' de soldo' : ''} por ${g.eixo}`;
+export const tituloGuia = (g, d) => `Salários ${g.titulo} ${PERIODO}: tabela${somenteSoldo(d) ? ' de soldo' : ''} por ${g.eixo}`;
 /* Texto que aparece no Google: nome por extenso, valores reais e o tipo do valor quando ele é só uma parte do pagamento. */
 export function descricaoGuia(g, d) {
   if (g.desc) return g.desc;
   const curto = r => r.replace(' · ', ', ').replace('Agente, escrivão e papiloscopista', 'agente').replace('Investigador, escrivão e papiloscopista', 'investigador').replace(/^(Agente|Inspetor|Investigador) e (escrivão|papiloscopista)/, '$1').replace('Oficial investigador e papiloscopista', 'oficial investigador').replace(/^./, x => x.toLowerCase());
   const itens = g.destaques.filter(([, r]) => !/alun/i.test(r)).map(([c, r]) => `${curto(r)} (${faixa(linhasDe(d, c))})`);
   const parcial = d.linhas.every(l => l.tipo_valor === 'soldo') ? ', só o soldo' : d.linhas.every(l => /b[aá]sico/i.test(tipoValor(l))) ? ', vencimento básico' : '';
-  const inicio = `${parcial === ', só o soldo' ? 'Soldo' : 'Salário'} ${g.nome.startsWith('Corpo') ? 'do' : 'da'} ${g.nome} em ${ANO}${parcial.replace(', só o soldo', '')}`;
+  const inicio = `${parcial === ', só o soldo' ? 'Soldo' : 'Salário'} ${g.nome.startsWith('Corpo') ? 'do' : 'da'} ${g.nome} em ${PERIODO}${parcial.replace(', só o soldo', '')}`;
   const opcoes = [`${inicio}: ${itens[0]} a ${itens.at(-1)}. Tabela por ${g.eixo}, vigência e fonte oficial.`, `${inicio}: ${itens[0]} a ${itens.at(-1)}. Tabela completa e fonte.`,
     `${inicio}: ${itens[0]}. Tabela por ${g.eixo}, vigência e fonte oficial.`, `${inicio}: ${itens[0]}. Veja a tabela completa e a fonte oficial.`, `${inicio}: tabela por ${g.eixo}, vigência e fonte oficial.`];
   return (opcoes.find(t => t.length <= 160) || opcoes.at(-1)).replace(/\u00a0/g, ' ');
@@ -45,7 +45,7 @@ const TIPO = { 'policial militar':'Polícia militar', 'policial civil':'Polícia
 /* Cartões da página inicial, com o valor de entrada de cada tabela. */
 export function cartoesInicio(ids, guias, lerDados) {
   return ids.map(id => { const g = guias.find(x => x.id === id), d = lerDados(id);
-    return `          <a class="usp-consulta-card" href="artigos/${g.arquivo}"><small>${e(TIPO[g.quem] || 'Carreira federal')}${d.uf ? ' · ' + e(d.uf) : ''}</small><h3>Salários ${e(g.titulo)} ${ANO}</h3><p>${e(entradaGuia(g, d))}</p><strong>Ver a tabela <span aria-hidden="true">→</span></strong></a>`; }).join('\n')
+    return `          <a class="usp-consulta-card" href="artigos/${g.arquivo}"><small>${e(TIPO[g.quem] || 'Carreira federal')}${d.uf ? ' · ' + e(d.uf) : ''}</small><h3>Salários ${e(g.titulo)} ${PERIODO}</h3><p>${e(entradaGuia(g, d))}</p><strong>Ver a tabela <span aria-hidden="true">→</span></strong></a>`; }).join('\n')
     + `\n          <a class="usp-consulta-card" href="artigos/${ARQUIVO_SOLDADOS}"><small>Polícias militares</small><h3>Soldado da PM por estado</h3><p>Os valores dos 26 estados e do DF em uma só página.</p><strong>Ver a tabela <span aria-hidden="true">→</span></strong></a>`;
 }
 /* Lista completa de guias na página de remuneração. */
@@ -69,21 +69,30 @@ function tabela(g, i, d) {
   const resumo = montar([...grupos].map(([cargo, ls]) => `<tr><th scope="row">${e(cargo)}<small>${ls.length === 1 ? '1 posição' : ls.length + ' posições'}</small></th><td>${faixa(ls)}</td></tr>`).join(''), `Menor e maior valor por cargo ${g.de} em ${ANO}`, '');
   return `${resumo}${nota}<details class="guia-completa"><summary>Ver as ${d.linhas.length} posições da tabela completa</summary>${completa}</details>`;
 }
+const PAPEL = { 'policial militar':'soldado', 'bombeiro militar':'soldado', 'policial penal':'policial penal', 'policial rodoviário federal':'policial rodoviário federal' };
+/* Responde na primeira linha o que a pessoa digitou na busca: "quanto ganha um soldado da PMMG". */
+function respostaDireta(g, d) {
+  const cargos = g.destaques.filter(([, r]) => !/alun/i.test(r)), [cargo, rotulo] = cargos[0], [nome, posicao] = rotulo.split(' · ');
+  const papel = PAPEL[g.quem] || nome.split(/,| e /)[0].toLowerCase(), linhas = linhasDe(d, cargo), valor = faixa(linhas), varia = / a R/.test(valor);
+  const onde = posicao ? `, na referência ${posicao}` : nome.toLowerCase() !== papel ? `, como ${nome.charAt(0).toLowerCase() + nome.slice(1)}` : '';
+  const parcela = linhas[0].tipo_valor === 'soldo' ? ' Esse número é só o soldo: gratificações entram à parte.' : /b[aá]sico/i.test(tipoValor(linhas[0])) ? ' Esse número é só o vencimento básico: outras parcelas entram à parte.' : '';
+  const aluno = g.destaques.find(([, r]) => /alun/i.test(r)), [ultimo, nomeUltimo] = cargos.at(-1);
+  return [`Quanto ganha um ${papel} ${g.de}?`, `O valor bruto é de ${valor} por mês${onde}${varia ? ', conforme a posição na tabela' : ''}.${parcela}${aluno ? ` Durante o curso de formação, é de ${faixa(linhasDe(d, aluno[0]))}.` : ''} A tabela chega a ${faixa(linhasDe(d, ultimo)).split(' a R').map((v, i) => i ? 'R' + v : v).at(-1)} (${nomeUltimo.replace(' · ', ', ')}).`];
+}
 function perguntas(g, d) {
   const artigo = g.de.startsWith('do ') ? 'do' : 'da', valores = [...d.linhas].sort((a, b) => a.remuneracao - b.remuneracao), maior = valores.at(-1);
   const alunos = d.linhas.filter(l => /alun[oa]|cadete/i.test(l.cargo));
   const pracas = d.linhas.filter(l => /soldado|cabo|sargento|subtenente/i.test(l.cargo) && !/alun/i.test(l.cargo)), oficiais = d.linhas.filter(l => /tenente|capitão|major|coronel/i.test(l.cargo) && !/subtenente|alun|cadete|aspirante/i.test(l.cargo));
   const notas = [...new Set(d.linhas.map(l => l.benefDesc))][0], ultima = d.linhas.map(vigencia).sort().at(-1);
-  const itens = [];
+  const itens = [respostaDireta(g, d)];
   if (militar(g) && pracas.length && oficiais.length) itens.push([`Qual é a diferença de salário entre praças e oficiais ${g.de}?`, `Entre as praças, de soldado a subtenente, a tabela vai de ${faixa(pracas)}. Entre os oficiais, de tenente a coronel, vai de ${faixa(oficiais)}. São carreiras com formas de ingresso diferentes: confira no edital qual delas está sendo oferecida.`]);
   if (alunos.length) itens.push([`Quem está no curso de formação ${g.de} recebe salário?`, `A tabela conferida traz ${alunos.length === 1 ? 'uma referência' : 'referências'} para o período de curso: ${alunos.length <= 4 ? alunos.map(l => `${nomeCargo(l.cargo)}, ${moeda(l.remuneracao)}`).join('; ') : `de ${faixa(alunos)}, conforme o curso e o ano`}. Esse valor é diferente do pago depois da formatura.`]);
   itens.push([`O valor da tabela é bruto ou líquido?`, `É bruto. O valor líquido depende de previdência, imposto de renda, dependentes e outros descontos de cada pessoa, e por isso não é calculado aqui.`]);
   itens.push([`O que não está incluído nos valores?`, notas]);
   itens.push([`Qual é o maior salário na tabela ${g.de}?`, `${nomeCargo(maior.cargo)}, com ${moeda(maior.remuneracao)}. É uma posição do fim da carreira ou de comando, e não o valor de quem acabou de entrar.`]);
-  itens.push([`Qual será o salário ${g.de} em ${+ANO + 1}?`, `Na última conferência, em ${data(d.revisao_dados.data)}, a tabela usada aqui valia desde ${data(ultima)}. Um valor novo depende de lei ou ato oficial. Antes de usar estes números em ${+ANO + 1}, confirme na fonte oficial indicada no fim da página.`]);
+  itens.push([`Qual é o salário ${g.de} em ${+ANO + 1}?`, g.futuro || `Até sair uma nova lei ou tabela oficial, continua valendo a tabela desta página, em vigor desde ${data(ultima)}. Na última conferência, em ${data(d.revisao_dados.data)}, não localizamos valor oficial novo para ${+ANO + 1}. Quando houver, esta página será atualizada.`]);
   return [...itens, ...(g.faq || [])];
 }
-export const secaoOfertas = ({ inst = '', uf = '', titulo, texto }) => `<section class="inst-card inst-wide ofertas" id="materiais" data-ofertas data-inst="${e(inst)}" data-uf="${e(uf)}" aria-labelledby="materiais-titulo"><p class="ofertas-aviso">Publicidade · links de afiliado</p><h2 id="materiais-titulo">${e(titulo)}</h2><p>${e(texto)}</p><div class="ofertas-grade" data-ofertas-grade></div><p class="ofertas-rodape"><a class="ofertas-todas" href="/produtos.html${inst ? '?inst=' + e(inst) : ''}">Ver todos os cursos e materiais →</a><small>Podemos receber comissão pela compra, sem custo a mais para você. O pagamento é feito na loja. Compras pela internet têm 7 dias para arrependimento (art. 49 do Código de Defesa do Consumidor).</small></p></section>`;
 export function relacionados(g, todos) {
   const familia = x => x.quem, uf = x => x.uf;
   const outros = todos.filter(x => x.id !== g.id);
@@ -91,20 +100,31 @@ export function relacionados(g, todos) {
   // Quem tem poucos parentes diretos recebe os guias federais e os de polícia civil como complemento.
   return [...new Set([...lista.slice(0, 6), ...outros.filter(x => x.uf === 'BR'), ...outros.filter(x => x.quem === 'policial civil')])].slice(0, 6);
 }
-export function conteudoGuia(g, i, d, todos, atualizado) {
+/* Situação do dia, última prova com edital oficial e teste físico da instituição. */
+function secaoConcurso(g, concurso, revisadoEm) {
+  const ed = EDITAIS[g.id], situacao = concurso?.faixa
+    ? `<p><strong>Situação em ${data(concurso.revisadoEm || revisadoEm)}:</strong> ${e(concurso.faixa)} Fonte: <a href="${e(concurso.fonte)}" ${externo}>${e(concurso.fonteNome)} ↗</a>.</p>`
+    : '<p>Os cargos desta tabela não significam inscrições abertas. Vagas, idade, escolaridade, etapas e remuneração inicial são definidas em cada edital.</p>';
+  const comparar = `<a href="${ARQUIVO_TAF}">teste físico em ${totalEditais} concursos policiais</a>`, provas = `<a href="${ARQUIVO_PROVAS}">quantas questões e que nota mínima cada prova pediu</a>`;
+  const prova = ed ? `<h3>Última prova que conferimos no edital: ${e(ed.cargo)} (${ed.ano})</h3><p>Banca ${e(ed.prova.banca)}, ${e(ed.prova.questoes)} de ${e(ed.prova.tipo.toLowerCase())}. Mínimo para continuar: ${e(ed.prova.minimo)}. ${e(ed.prova.detalhe)}</p>${linhaOferta}<h3>Teste físico do mesmo edital</h3>${tabelaIndices(linhasTaf(ed), `Índices mínimos do TAF ${g.de} · ${ed.cargo}, ${ed.ano}`)}<p class="guia-nota">${e(ed.taf.regra)} Fonte: ${linkEdital(ed)}. O próximo edital pode mudar estes números.</p><p>Compare o ${comparar} e veja ${provas}.</p>`
+    : `${linhaOferta}<p>Para ter uma ideia do que costuma ser cobrado, compare o ${comparar} e veja ${provas}.</p>`;
+  return `<section class="inst-card inst-wide" id="concurso"><h2>Concurso ${e(g.de)}</h2>${situacao}${prova}<p>${concurso?.pagina ? `<a href="${e(concurso.pagina)}"><strong>Ler o guia do concurso ${e(g.de)} →</strong></a> · ` : ''}<a href="/concursos.html?inst=${g.id}">Acompanhar ${concurso?.pagina ? 'os outros concursos' : 'o concurso ' + e(g.de)} →</a>${militar(g) ? ` · <a href="${ARQUIVO_ENXOVAL}">Enxoval do curso de formação →</a>` : ''}</p></section>`;
+}
+export function conteudoGuia(g, i, d, todos, atualizado, concurso, revisadoEm) {
   const conferida = d.revisao_dados.situacao === 'conferida';
   const fontes = [...new Map(d.linhas.filter(l => fonteSegura(l.fonteUrl)).map(l => [fonteSegura(l.fonteUrl), l.fonteNome || 'Documento de referência'])).entries()].map(([url, nome]) => [nome, url]);
   (g.fontes || []).forEach(([nome, url]) => { if (!fontes.some(f => f[1] === url)) fontes.push([nome, url]); });
   const cards = g.destaques.map(([cargo, rotulo]) => `<div><dt>${e(rotulo)}</dt><dd>${faixa(linhasDe(d, cargo))}</dd></div>`).join('');
-  const tipo = tipoValor(d.linhas[0]).toLowerCase();
+  const tipo = tipoValor(d.linhas[0]).toLowerCase(), semArtigo = g.de.replace(/^d[ao] /, ''), compartilhar = rotulo => botaoCompartilhar({ arquivo: g.arquivo, titulo: tituloGuia(g, d), rotulo });
   const secoes = (g.secoes || []).map(([t, ...ps]) => `<section class="inst-card inst-wide"><h2>${e(t)}</h2>${ps.map(p => `<p>${e(p)}</p>`).join('')}</section>`).join('');
   return `<nav class="guia-caminho" aria-label="Caminho da página"><a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/artigos/">Salários</a> <span aria-hidden="true">/</span> <span aria-current="page">${e(g.titulo)}</span></nav><h1>${e(tituloGuia(g, d))}</h1><p class="inst-lead">${e(g.texto)}</p>
-<section class="guia-resumo" aria-labelledby="resumo-titulo"><h2 id="resumo-titulo">Quanto ganha um ${e(g.quem)} ${e(g.de)} em ${ANO}?</h2><dl>${cards}</dl><p>Valores brutos (${e(tipo)}). ${conferida ? `Tabela conferida em documento oficial em <time datetime="${d.revisao_dados.data}">${data(d.revisao_dados.data)}</time>.` : 'Vigência atual a confirmar.'}</p><p class="guia-atalhos"><a href="#tabela">Ver a tabela</a><a href="#materiais">Materiais de estudo</a><a href="#duvidas">Dúvidas</a></p></section>
-<div class="inst-grid"><section class="inst-card inst-wide" id="tabela"><h2>Tabela salarial ${e(g.de)} ${ANO}</h2>${tabela(g, i, d)}<p><a href="/remuneracao.html?inst=${g.id}">Filtrar cargos na consulta de remuneração →</a></p></section>
-${secaoOfertas({ inst: g.id, uf: i.uf, titulo: `Vai prestar concurso? Comece a estudar por aqui`, texto: `Cursos, apostilas e itens de treino para quem estuda para ${g.de.startsWith('do ') ? 'o' : 'a'} ${g.de.replace(/^d[ao] /, '')} e outras carreiras policiais.` })}
+<section class="guia-resumo" aria-labelledby="resumo-titulo"><h2 id="resumo-titulo">Quanto ganha um ${e(g.quem)} ${e(g.de)}?</h2><dl>${cards}</dl><p>Valores brutos (${e(tipo)}). ${conferida ? `Tabela conferida em documento oficial em <time datetime="${d.revisao_dados.data}">${data(d.revisao_dados.data)}</time>. Ela segue valendo em ${+ANO + 1} enquanto não houver nova lei.` : 'Vigência atual a confirmar.'}</p><p class="guia-atalhos"><a href="#tabela">Ver a tabela</a><a href="#materiais">Materiais de estudo</a><a href="#concurso">Prova e teste físico</a>${compartilhar('Enviar no WhatsApp')}</p></section>
+${faixaConcurso(concurso, g.de, revisadoEm)}<div class="inst-grid"><section class="inst-card inst-wide" id="tabela"><h2>Tabela salarial ${e(g.de)} ${PERIODO}</h2>${tabela(g, i, d)}<p><a href="/remuneracao.html?inst=${g.id}">Filtrar cargos na consulta de remuneração →</a></p><p class="guia-enviar">Conhece alguém que vai prestar esse concurso? ${compartilhar('Enviar a tabela no WhatsApp')}</p></section>
+${secaoOfertas({ inst: g.id, uf: i.uf, sigla: semArtigo, titulo: `Vai prestar concurso para ${g.de.startsWith('do ') ? 'o' : 'a'} ${semArtigo}? Comece por aqui`, texto: 'Um curso para estudar e um item para treinar o teste físico, com o que cada um traz e o que falta.' })}
 <section class="inst-card inst-wide" id="duvidas"><h2>Dúvidas sobre o salário ${e(g.de)}</h2>${perguntas(g, d).map(([q, r]) => `<h3>${e(q)}</h3><p>${e(r)}</p>`).join('')}</section>
 ${secoes}${g.contexto ? `<section class="inst-card inst-wide"><h2>Como ler a tabela ${e(g.de)}</h2><p>${e(g.contexto)}</p><p>Para comparar com outra instituição, use a mesma etapa da carreira e o mesmo tipo de valor no <a href="/comparar-carreiras.html?inst=${g.id}">comparador de carreiras</a>. O <a href="/artigos/como-comparar-remuneracao.html">guia de leitura das tabelas</a> explica a diferença entre subsídio, soldo, vencimento e remuneração.</p></section>` : ''}
-<section class="inst-card inst-wide"><h2>Concurso ${e(g.de)}</h2><p>Os cargos desta tabela não significam inscrições abertas. Vagas, idade, escolaridade, etapas e remuneração inicial são definidas em cada edital.</p><p><a href="/concursos.html?inst=${g.id}">Acompanhar o concurso ${e(g.de)} →</a></p></section>
+${secaoConcurso(g, concurso, revisadoEm)}
+${secaoServico({ tema: militar(g) ? 'militar' : 'civil', titulo: 'Já está na carreira? Itens para o serviço', texto: 'Confira o padrão de uniforme e equipamento da sua unidade antes de comprar.' })}
 <section class="inst-card inst-wide" id="fontes"><h2>Fontes oficiais e correções</h2><ul>${fontes.map(([nome, url]) => `<li><a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(nome)} ↗</a></li>`).join('')}</ul><p>${e(d.revisao_dados.nota)}</p><p>Encontrou diferença? Envie o cargo, o trecho e o documento oficial pelo <a href="/contato.html">canal de correções</a>. Veja também <a href="/metodologia.html">como os dados são conferidos</a>. O portal é independente e não representa a instituição.</p></section>
 <section class="inst-card inst-wide guia-relacionados"><h2>Compare com outras carreiras</h2><ul>${relacionados({ ...g, uf: i.uf }, todos).map(r => `<li><a href="${r.arquivo}">Salários ${e(r.titulo)}</a></li>`).join('')}</ul><p><a href="${ARQUIVO_SOLDADOS}">Salário de soldado da PM em cada estado</a> · <a href="/artigos/">Todos os guias de salário</a></p></section></div>
 <p class="inst-note">Por Universo Segurança Pública. Publicado em <time datetime="${g.publicado}">${data(g.publicado)}</time> e atualizado em <time datetime="${atualizado}">${data(atualizado)}</time>.</p>`;

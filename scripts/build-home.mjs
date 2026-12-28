@@ -9,14 +9,17 @@ const atributos = item => `data-inicio-item="${e(item.id)}" data-situacao="${e(i
 const estado = item => situacaoInicio({ ...item, revisadoEm: dados.revisadoEm }, dados.revisadoEm + 'T12:00:00-03:00');
 const badge = item => `<span class="inicio-status inicio-status--${estado(item).chave}" data-inicio-status>${estado(item).texto}</span>`;
 const externo = 'target="_blank" rel="noopener noreferrer"';
+/* Quem tem guia no portal lê o guia primeiro; a fonte continua à vista, com link próprio. */
+const destino = item => item.pagina ? `href="artigos/${e(item.pagina)}"` : `href="${e(item.fonte)}" ${externo}`;
+const chamada = item => item.pagina ? 'Ver o guia do concurso <span aria-hidden="true">→</span>' : `${e(item.acao)} <span aria-hidden="true">↗</span>`;
 const cards = dados.itens.map((item, i) => `          <article class="inicio-noticia${i === 0 ? ' inicio-noticia--principal' : ''}" ${atributos(item)}>
-            <a class="inicio-noticia-link" href="${e(item.fonte)}" ${externo}>
+            <a class="inicio-noticia-link" ${destino(item)}>
               <div class="inicio-noticia-imagem inicio-capa--${e(item.cor)}"><span class="inicio-capa-texto"><small>SEGURANÇA PÚBLICA</small><strong>${e(item.instituicao)}</strong><em>${e(item.uf)} · CONCURSOS</em></span><img src="${e(item.imagem)}" alt="${e(item.imagemAlt)}" width="200" height="200" loading="lazy" decoding="async" /><span class="inicio-capa-legenda">Capa editorial · brasão institucional</span></div>
-              <div class="inicio-noticia-conteudo"><div class="inicio-noticia-meta">${badge(item)}<span>${e(item.uf)}</span></div><h3>${e(item.titulo)}</h3><p>${e(item.resumo)}</p><span class="inicio-noticia-cta">${e(item.acao)} <span aria-hidden="true">↗</span></span></div>
+              <div class="inicio-noticia-conteudo"><div class="inicio-noticia-meta">${badge(item)}<span>${e(item.uf)}</span></div><h3>${e(item.titulo)}</h3><p>${e(item.resumo)}</p><span class="inicio-noticia-cta">${chamada(item)}</span></div>
             </a>
-            <div class="inicio-noticia-fonte"><span>Fonte: ${e(item.fonteNome)}</span><time datetime="${item.publicadoEm}">Documento: ${data(item.publicadoEm)}</time>${item.fim ? `<span data-inicio-prazo>${e(item.prazo)}</span>` : ''}${item.id === 'pmpe-2026' || item.id === 'cbmpe-2026' ? `<a href="${e(item.fontesComplementares[0])}" ${externo}>Ver prorrogação divulgada pela banca ↗</a>` : ''}</div>
+            <div class="inicio-noticia-fonte"><a href="${e(item.fonte)}" ${externo}>Fonte: ${e(item.fonteNome)} ↗</a><time datetime="${item.publicadoEm}">Documento: ${data(item.publicadoEm)}</time>${item.fim ? `<span data-inicio-prazo>${e(item.prazo)}</span>` : ''}${item.id === 'pmpe-2026' || item.id === 'cbmpe-2026' ? `<a href="${e(item.fontesComplementares[0])}" ${externo}>Ver prorrogação divulgada pela banca ↗</a>` : ''}</div>
           </article>`).join('\n');
-const rows = dados.itens.map(item => `              <tr ${atributos(item)}><td>${badge(item)}</td><td><strong>${e(item.instituicao)} · ${e(item.uf)}</strong><small>${e(item.cargos)}</small></td><td>${e(item.vagas)}</td><td><span data-inicio-prazo>${e(item.prazo)}</span><small>${e(item.banca)}</small></td><td><a class="inicio-fonte-link" href="${e(item.fonte)}" ${externo}>Fonte oficial ↗</a></td></tr>`).join('\n');
+const rows = dados.itens.map(item => `              <tr ${atributos(item)}><td>${badge(item)}</td><td><strong>${e(item.instituicao)} · ${e(item.uf)}</strong><small>${e(item.cargos)}</small></td><td>${e(item.vagas)}</td><td><span data-inicio-prazo>${e(item.prazo)}</span><small>${e(item.banca)}</small></td><td>${item.pagina ? `<a class="inicio-fonte-link" href="artigos/${e(item.pagina)}">Guia do concurso →</a><br>` : ''}<a class="inicio-fonte-link" href="${e(item.fonte)}" ${externo}>${item.situacao === 'anuncio' ? 'Fonte' : 'Fonte oficial'} ↗</a></td></tr>`).join('\n');
 let html = fs.readFileSync('index.html', 'utf8').replaceAll('\r\n', '\n');
 /* Guias em destaque: a PMMG é a página mais visitada; os demais têm concurso em andamento ou busca alta. */
 const instituicoes = JSON.parse(fs.readFileSync('config/remuneracao-instituicoes.json', 'utf8'));

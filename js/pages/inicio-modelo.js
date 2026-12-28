@@ -43,6 +43,7 @@ export function situacaoInicio(item, agora = new Date()) {
     if (instante < inicio) return { chave: 'previsto', grupo: 'preparacao', texto: 'Inscrições em breve' };
     return { chave: 'aberto', grupo: 'abertas', texto: 'Inscrições abertas' };
   }
+  if (item.situacao === 'anuncio') return { chave: 'previsto', grupo: 'preparacao', texto: 'Anunciado · sem edital' };
   if (item.situacao === 'preparacao') return { chave: 'previsto', grupo: 'preparacao', texto: 'Preparação · comunicado oficial' };
   return { chave: 'andamento', grupo: 'andamento', texto: 'Em andamento' };
 }

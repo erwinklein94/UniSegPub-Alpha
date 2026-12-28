@@ -3,16 +3,18 @@
 (function(root){
   'use strict';
   const relevancia=()=>root.UNISEGPUB_RELEVANCIA;
-  function selecionar(catalogo,inst,permitido,limite=3){
-    return relevancia()?relevancia().selecionar(catalogo,{inst,limite,permitido}):[];
+  function selecionar(catalogo,inst,permitido,limite=3,extra={}){
+    return relevancia()?relevancia().selecionar(catalogo,{inst,limite,permitido,...extra}):[];
   }
   root.UNISEGPUB_ANUNCIOS=Object.freeze({selecionar});
   if(!root.document)return;
   const doc=root.document,permitido=href=>Boolean(root.UNISEGPUB_LINKS_PRODUTOS?.permitido(href));
   const raiz=/\/artigos\//.test(root.location.pathname)?'../':'';
+  const apresentar=p=>relevancia().apresentar(p,p.categoria);
   let assinatura='';
   function criar(tag,classe,texto){const el=doc.createElement(tag);if(classe)el.className=classe;if(texto)el.textContent=texto;return el;}
-  function linkAfiliado(p,classe){const a=criar('a',classe);a.href=p.href;a.target='_blank';a.rel='sponsored noopener noreferrer';return a;}
+  function linkAfiliado(p,classe,texto){const a=criar('a',classe,texto);a.href=p.href;a.target='_blank';a.rel='sponsored noopener noreferrer';return a;}
+  function lista(itens,classe){const ul=criar('ul',classe);ul.append(...itens.map(t=>criar('li','',t)));return ul;}
   function foto(p,tamanho){
     const img=criar('img');img.src=/^https?:|^\//.test(p.imagem.src)?p.imagem.src:raiz+p.imagem.src;img.alt='';
     img.width=tamanho;img.height=tamanho;img.loading='lazy';img.decoding='async';
@@ -26,19 +28,81 @@
     const valor=escolhida??new URLSearchParams(root.location.search).get('inst')??'';
     return /^[a-z]{2,8}$/i.test(valor)?valor.toLowerCase():'';
   }
-  function ofertas(grade,produtos){
-    grade.replaceChildren(...produtos.map(p=>{
-      const v=relevancia().apresentar(p,p.categoria),card=linkAfiliado(p,'oferta-card'),corpo=criar('span','oferta-corpo');
-      corpo.append(criar('small','',`${v.rotulo} · ${v.loja}`),criar('strong','',v.titulo));
-      if(p.descricao)corpo.append(criar('span','oferta-texto',p.descricao));
-      card.append(foto(p,112),corpo,criar('span','oferta-botao',v.cta));return card;
-    }));
-    grade.closest('[data-ofertas]').classList.toggle('ofertas--com-itens',produtos.length>0);
+  /* No teste físico, vale mais o que o edital da instituição pediu do que o texto genérico da loja. */
+  function textoItem(p,v,secao){
+    return (['treino','corrida'].includes(v.tipo)&&secao?.dataset.treinoTexto)||v.motivo||p.descricao||'';
+  }
+  /* Indicação principal: por que serve, o que vem no curso e o que conferir antes de pagar. */
+  function principal(p,secao){
+    const v=apresentar(p),card=criar('article','oferta-card oferta-card--principal'),corpo=criar('div','oferta-corpo');
+    const daCasa=relevancia().classificar(p).instituicoes.includes(secao.dataset.inst);
+    corpo.append(criar('small','',`${daCasa?`Indicação para ${secao.dataset.sigla||'esta carreira'}`:'Serve para qualquer edital'} · ${v.rotulo}`),
+      criar('h3','oferta-titulo',v.titulo),criar('p','oferta-motivo',textoItem(p,v,secao)));
+    if(v.fatos.length)corpo.append(lista(v.fatos,'oferta-fatos'));
+    if(v.cuidado){const aviso=criar('p','oferta-cuidado');aviso.append(criar('strong','','Antes de comprar: '),v.cuidado);corpo.append(aviso);}
+    const link=linkAfiliado(p,'oferta-botao',`${v.cta}${v.loja==='Hotmart'?' na Hotmart':''}`);
+    link.setAttribute('aria-label',`${link.textContent}: ${v.titulo}`);
+    card.append(foto(p,180),corpo,link);return card;
+  }
+  function cartao(p,secao){
+    const v=apresentar(p),card=linkAfiliado(p,'oferta-card'),corpo=criar('span','oferta-corpo'),texto=textoItem(p,v,secao);
+    corpo.append(criar('small','',`${v.rotulo} · ${v.loja}`),criar('strong','',v.titulo));
+    if(texto)corpo.append(criar('span','oferta-texto',texto));
+    if(v.fatos.length)corpo.append(criar('span','oferta-mini',v.fatos.slice(0,2).join(' · ')));
+    if(v.alerta)corpo.append(criar('span','oferta-cuidado',v.alerta));
+    card.append(foto(p,112),corpo,criar('span','oferta-botao',v.cta));return card;
+  }
+  function ofertas(secao,produtos,comPrincipal){
+    secao.querySelector('[data-ofertas-grade]').replaceChildren(...produtos.map((p,i)=>comPrincipal&&i===0?principal(p,secao):cartao(p,secao)));
+    secao.classList.toggle('ofertas--com-itens',produtos.length>0);
+  }
+  /* Uma linha com a indicação principal no ponto do texto em que se fala da prova. */
+  function linha(alvo,p){
+    const v=apresentar(p),texto=criar('span');
+    texto.append(criar('strong','',v.titulo),v.fatos[0]?`: ${v.fatos[0].charAt(0).toLowerCase()+v.fatos[0].slice(1)}. `:'. ',linkAfiliado(p,'',`${v.cta} →`));
+    alvo.replaceChildren(criar('small','','Publicidade · link de afiliado'),texto);
+  }
+  /* Produto citado no texto pelo código do link. Pausado ou retirado do painel, sobra só o texto. */
+  function referencias(catalogo){
+    const ativos=new Map(Object.values(catalogo).filter(Array.isArray).flat().filter(p=>p.ativo!==false&&permitido(p.href)).map(p=>[relevancia().codigo(p.href),p]));
+    doc.querySelectorAll('[data-produto-ref]').forEach(el=>{
+      const p=ativos.get(el.dataset.produtoRef.toLowerCase()),fileira=el.closest('[data-linha-produto]');
+      el.dataset.rotulo??=el.textContent;
+      if(fileira)fileira.hidden=!p;
+      if(!p)return el.replaceChildren(el.dataset.rotulo);
+      el.replaceChildren(linkAfiliado(p,'produto-ref',el.dataset.rotulo));
+      if(!fileira)el.append(criar('small','',' (link de afiliado)'));
+    });
+  }
+  /* Barra discreta no celular. Some perto das ofertas, com o aviso de cookies aberto, com o anúncio
+     fixo do Google na tela e pelo resto da visita quando a pessoa fecha. */
+  let desligarBarra=null;
+  function barra(p){
+    desligarBarra?.();
+    const inicio=doc.querySelector('.guia-resumo'),estreita=root.matchMedia?.('(max-width:860px)').matches;
+    if(!p||!inicio||!estreita||!root.IntersectionObserver)return;
+    try{if(root.sessionStorage.getItem('usp_oferta_fixa')==='fechada')return;}catch{ /* Sem armazenamento: mostra. */ }
+    const v=apresentar(p),faixa=criar('aside','oferta-fixa'),texto=criar('div'),link=linkAfiliado(p,'oferta-fixa__link',v.tipo==='curso'?'Ver curso':'Ver preço'),fechar=criar('button','oferta-fixa__fechar','×');
+    faixa.hidden=true;faixa.setAttribute('aria-label','Publicidade de produto afiliado');
+    texto.append(criar('small','',`Publicidade · ${v.loja}`),criar('strong','',v.titulo));
+    link.setAttribute('aria-label',`${link.textContent}: ${v.titulo}`);
+    fechar.type='button';fechar.setAttribute('aria-label','Fechar publicidade');
+    faixa.append(texto,link,fechar);doc.body.append(faixa);
+    let passou=false,pedido=0;const naTela=new Set();
+    const atualizar=()=>{pedido=0;faixa.hidden=!passou||naTela.size>0||Boolean(doc.querySelector('.usp-consent,ins[data-anchor-status="displayed"]'));};
+    const agendar=()=>{pedido=pedido||root.requestAnimationFrame(atualizar);};
+    const olho=new root.IntersectionObserver(entradas=>{
+      entradas.forEach(e=>{if(e.target===inicio)passou=!e.isIntersecting&&e.boundingClientRect.bottom<=0;else naTela[e.isIntersecting?'add':'delete'](e.target);});agendar();
+    });
+    [inicio,...doc.querySelectorAll('[data-ofertas],[data-ofertas-servico],[data-oferta-linha],.inst-footer')].forEach(el=>olho.observe(el));
+    root.addEventListener('scroll',agendar,{passive:true});root.addEventListener('usp:consent-change',agendar);
+    desligarBarra=()=>{olho.disconnect();root.removeEventListener('scroll',agendar);root.removeEventListener('usp:consent-change',agendar);root.cancelAnimationFrame(pedido);faixa.remove();desligarBarra=null;};
+    fechar.addEventListener('click',()=>{try{root.sessionStorage.setItem('usp_oferta_fixa','fechada');}catch{ /* Fecha só nesta página. */ }desligarBarra();});
   }
   function vitrineInicio(grid,produtos){
     if(!produtos.length)return;
     grid.replaceChildren(...produtos.map(p=>{
-      const v=relevancia().apresentar(p,p.categoria),card=criar('article','usp-product'),link=linkAfiliado(p),quadro=criar('div','usp-product__image');
+      const v=apresentar(p),card=criar('article','usp-product'),link=linkAfiliado(p),quadro=criar('div','usp-product__image');
       quadro.append(foto(p,260));
       link.append(quadro,criar('h3','',v.titulo),criar('small','',`${v.rotulo} · ${v.loja}`),criar('strong','',v.cta+' →'));
       card.append(link);return card;
@@ -48,13 +112,15 @@
     doc.querySelectorAll('[data-anuncios-catalogo]').forEach(e=>e.remove());
     const alvos=[...main.children].filter(e=>e.tagName==='SECTION'&&!e.hidden);
     produtos.forEach((p,i)=>{
-      const v=relevancia().apresentar(p,p.categoria);
+      const v=apresentar(p);
       const faixa=criar('aside','usp-anuncio');faixa.dataset.anunciosCatalogo='true';faixa.setAttribute('aria-label','Publicidade de produto afiliado');
       const conteudo=criar('div');
       conteudo.append(criar('small','','PUBLICIDADE · LINK DE AFILIADO'),criar('h2','',v.titulo),
-        criar('p','',p.descricao||'Confira este produto e as condições na loja.'),
-        criar('small','',`${v.rotulo}. Compra feita na ${v.loja}; podemos receber comissão, sem custo a mais para você.`));
-      const link=linkAfiliado(p,'usp-anuncio__link');link.textContent=v.cta;link.setAttribute('aria-label',`${v.cta}: ${v.titulo}`);
+        criar('p','',v.motivo||p.descricao||'Confira este produto e as condições na loja.'));
+      if(v.fatos.length)conteudo.append(lista(v.fatos.slice(0,3),'usp-anuncio__fatos'));
+      if(v.alerta)conteudo.append(criar('p','usp-anuncio__alerta',v.alerta));
+      conteudo.append(criar('small','',`${v.rotulo}. Compra feita na ${v.loja}; podemos receber comissão, sem custo a mais para você.`));
+      const link=linkAfiliado(p,'usp-anuncio__link',v.cta);link.setAttribute('aria-label',`${v.cta}: ${v.titulo}`);
       if(root.UNISEGPUB_CAMPANHAS)link.href=root.UNISEGPUB_CAMPANHAS.campanha(link.href,root.location.pathname,'out'+(i+1));
       faixa.append(foto(p,100),conteudo,link);
       const alvo=alvos[Math.min(1+i*2,alvos.length-1)];
@@ -63,10 +129,17 @@
   }
   function renderizar(){
     const main=doc.querySelector('main'),base=root.UNISEGPUB_PRODUTOS;if(!main||!base||!relevancia())return;
-    const grade=doc.querySelector('[data-ofertas-grade]'),inicio=doc.querySelector('.usp-product-grid'),inst=instituicaoAtual();
-    const produtos=selecionar(base,inst,permitido,inicio?4:3);
-    const nova=JSON.stringify(produtos);if(nova===assinatura)return;assinatura=nova;
-    if(grade)return ofertas(grade,produtos);
+    const secao=doc.querySelector('[data-ofertas]'),servico=doc.querySelector('[data-ofertas-servico]'),inicio=doc.querySelector('.usp-product-grid'),inst=instituicaoAtual();
+    const produtos=selecionar(base,inst,permitido,inicio?4:Number(secao?.dataset.limite)||3,{treino:secao?.dataset.treino,tema:secao?.dataset.tema});
+    const daRotina=servico?selecionar(base,inst,permitido,3,{tema:servico.dataset.ofertasServico,fora:produtos.map(p=>p.href)}):[];
+    const nova=JSON.stringify([produtos,daRotina]);if(nova===assinatura)return;assinatura=nova;
+    referencias(base);
+    if(secao){
+      ofertas(secao,produtos,!secao.dataset.tema);
+      if(servico){ofertas(servico,daRotina,false);servico.hidden=!daRotina.length;}
+      if(produtos[0]){doc.querySelectorAll('[data-oferta-linha]').forEach(el=>linha(el,produtos[0]));barra(produtos[0]);}
+      return;
+    }
     if(!inicio)return faixas(main,produtos);
     // Início: o item mais indicado abre a página; a vitrine do fim repete a seleção completa.
     vitrineInicio(inicio,produtos.slice(0,3));

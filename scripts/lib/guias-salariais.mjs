@@ -2,8 +2,9 @@
    aqui ficam só nomes, textos e quais linhas da tabela aparecem no resumo do topo.
    destaques: [linha, rótulo]. A linha é o cargo exato; com * no fim, vale o começo do cargo (vira faixa). */
 import { NOVOS_ARTIGOS } from './novos-artigos-20261025.mjs';
-export const ANO = '2026';
-// O endereço fica fixo: trocar a URL faria a página perder a posição na busca.
+/* ANO é o da tabela; PERIODO vai nos títulos, para atender também quem já busca o ano seguinte.
+   O endereço fica fixo: trocar a URL faria a página perder a posição na busca. */
+export const ANO = '2026', PERIODO = '2026/2027';
 export const ARQUIVO_SOLDADOS = 'salario-soldado-pm-por-estado-2026.html';
 const PM = 'policial militar', PC = 'policial civil', PP = 'policial penal', BM = 'bombeiro militar';
 const antigo = id => { const a = NOVOS_ARTIGOS.find(x => x.id === id); return { arquivo: a.arquivo, texto: a.texto, secoes: a.secoes, faq: a.faq, fontes: a.fontes, publicado: '2026-10-25' }; };
@@ -49,7 +50,7 @@ export const GUIAS = [
   destaques:[['Soldado-Aluno BM — somente soldo','Soldado aluno'],['Soldado A/B/C BM — somente soldo','Soldado'],['2º Tenente BM — somente soldo','2º tenente'],['Coronel BM — somente soldo','Coronel']],
   texto:'O CBMERJ possui caminhos de formação e referências que não podem ser comparados apenas pelo título do posto. Uma quantia publicada em edital para aluno, cadete ou aspirante descreve uma etapa específica e não comprova, por si só, a tabela integral de toda a carreira.',
   contexto:'A conferência de 20/10/2026 usa 15 referências de soldo no Caderno de Remuneração de janeiro/2026, página 16. Os valores representam somente soldo: GRET, GHP, GRAM, tempo de serviço e auxílios não foram somados. A composição total depende das condições descritas no documento. Janeiro/2026 é a referência do caderno.'},
- // Minas Gerais: o guia da PMMG é o mais acessado do portal; título, descrição, H1 e endereço não mudam.
+ // Minas Gerais: o guia da PMMG é o mais acessado do portal; descrição e endereço não mudam, e o título só acompanha o ano.
  {id:'pmmg',arquivo:'salario-pmmg-2026-tabela-completa.html',titulo:'PMMG',eixo:'posto e graduação',de:'da PMMG',nome:'Polícia Militar de Minas Gerais',quem:PM,publicado:'2026-05-12',
   desc:'Consulte os salários da Polícia Militar de Minas Gerais por posto e graduação. Confira composição, vigência e fontes das referências brutas.',
   destaques:[['Soldado de 2ª Classe (aluno)','Soldado de 2ª classe (aluno)'],['Soldado de 1ª Classe','Soldado de 1ª classe'],['2º Tenente','2º tenente'],['Coronel','Coronel']],

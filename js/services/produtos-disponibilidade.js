@@ -23,7 +23,9 @@
     'https://go.hotmart.com/F105805837A',
     'https://go.hotmart.com/J105560541A',
     'https://go.hotmart.com/K105562484Y',
-    'https://go.hotmart.com/W105806928K'
+    'https://go.hotmart.com/W105806928K',
+    // Página de venda inexistente (erro 404), conferida em 28/12/2026.
+    'https://go.hotmart.com/M105563187S'
   ]);
 
   function permitido(href) {

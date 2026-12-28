@@ -95,7 +95,8 @@
       corpo.appendChild(createElement('span', 'ad-label', produto.adLabel));
     }
 
-    if (Array.isArray(produto.badges)) {
+    /* Com ficha conferida, o cartão mostra os dados do produto no lugar das etiquetas do painel. */
+    if (!vitrine.fatos.length && Array.isArray(produto.badges)) {
       produto.badges.forEach(badge => {
         if (badge) corpo.appendChild(createElement('span', 'curso-badge', badge));
       });
@@ -104,7 +105,7 @@
     corpo.appendChild(createElement('h3', '', vitrine.titulo));
 
     const descricao = document.createElement('p');
-    descricao.appendChild(document.createTextNode(produto.descricao || ''));
+    descricao.appendChild(document.createTextNode(vitrine.motivo || produto.descricao || ''));
     const avisoAfiliado = produto.avisoAfiliado || AVISO_AFILIADO_PADRAO;
     if (avisoAfiliado) {
       descricao.appendChild(document.createTextNode(' '));
@@ -112,7 +113,16 @@
     }
     corpo.appendChild(descricao);
 
-    if (Array.isArray(produto.meta) && produto.meta.length) {
+    if (vitrine.fatos.length) {
+      const fatos = createElement('ul', 'vitrine-fatos');
+      fatos.append(...vitrine.fatos.map(fato => createElement('li', '', fato)));
+      corpo.appendChild(fatos);
+      if (vitrine.cuidado) {
+        const cuidado = createElement('p', 'vitrine-cuidado');
+        cuidado.append(createElement('strong', '', 'Antes de comprar: '), vitrine.cuidado);
+        corpo.appendChild(cuidado);
+      }
+    } else if (Array.isArray(produto.meta) && produto.meta.length) {
       const meta = createElement('div', 'curso-meta');
       setAttr(meta, 'aria-label', produto.metaAriaLabel || 'Destaques do produto');
       produto.meta.forEach(item => {

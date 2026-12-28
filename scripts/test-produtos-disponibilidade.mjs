@@ -5,6 +5,8 @@ import vm from 'node:vm';
 const audit=JSON.parse(fs.readFileSync('data/produtos/auditoria-links-2026-10-18.json','utf8'));
 const hotmart=JSON.parse(fs.readFileSync('data/produtos/auditoria-hotmart-2026-10-18.json','utf8'));
 const indisponiveis=new Set(hotmart.links.map(l=>l.url));
+// Link que respondia em outubro e deu página inexistente na conferência de 28/12/2026.
+indisponiveis.add('https://go.hotmart.com/M105563187S');
 const window={};
 vm.runInNewContext(fs.readFileSync('js/services/produtos-disponibilidade.js','utf8'),{window,URL});
 const {permitido}=window.UNISEGPUB_LINKS_PRODUTOS;
@@ -26,6 +28,9 @@ test('destinos acessíveis e verificações inconclusivas continuam disponíveis
 });
 test('vendas suspensas e destino inexistente são bloqueados com ou sem campanha',()=>{
   for(const l of hotmart.links){assert.equal(permitido(l.url),false);assert.equal(permitido(l.url+'?dp=1&src=usp%7Cvitr%7Cout'),false);}
+});
+test('página de venda que saiu do ar depois da auditoria não vira anúncio',()=>{
+  assert.equal(permitido('https://go.hotmart.com/M105563187S?dp=1'),false);
 });
 test('links vazios, exemplos de afiliado e protocolos executáveis não viram anúncio',()=>{
   for(const href of ['',null,'#','javascript:alert(1)','data:text/html,x','https://go.hotmart.com/SEU_LINK_AFILIADO_AQUI'])assert.equal(permitido(href),false);

@@ -1,24 +1,28 @@
 /* Decide quais produtos do catálogo combinam com a página e como apresentá-los.
    Regras: primeiro o que é da instituição consultada, depois estudo, depois treino.
-   O catálogo do painel continua mandando: texto, imagem, link, destaque e pausa vêm dele. */
+   O catálogo do painel continua mandando: texto, imagem, link, destaque e pausa vêm dele.
+   Um produto novo entra sozinho na página certa quando a sigla está no nome dele (ex.: "Curso PMMG"). */
 (function (root) {
   'use strict';
   const FEDERAIS = new Set(['pf', 'prf']);
-  const UFS = new Set('ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split(' '));
+  const ESTADOS = { ac: 'acre', al: 'alagoas', am: 'amazonas', ap: 'amapa', ba: 'bahia', ce: 'ceara', df: 'distrito federal',
+    es: 'espirito santo', go: 'goias', ma: 'maranhao', mg: 'minas gerais', ms: 'mato grosso do sul', mt: 'mato grosso(?! do sul)',
+    pa: 'para', pb: 'paraiba', pe: 'pernambuco', pi: 'piaui', pr: 'parana', rj: 'rio de janeiro', rn: 'rio grande do norte',
+    ro: 'rondonia', rr: 'roraima', rs: 'rio grande do sul', sc: 'santa catarina', se: 'sergipe', sp: 'sao paulo', to: 'tocantins' };
+  const UFS = new Set(Object.keys(ESTADOS));
+  const CORPOS = [['pm', 'pme?', 'policia militar'], ['pc', 'pce?', 'policia civil'], ['pp', 'ppe?', 'policia penal'],
+    ['bm', 'c?bme?', '(?:corpo de )?bombeiros?(?: militar(?:es)?)?']];
+  const IDS = { pmsp: 'pmesp', pmrj: 'pmerj', pcrj: 'pcerj' };
+  const palavra = padrao => new RegExp(`(?:^|\\s)(?:${padrao})(?=\\s|$)`);
+  /* [id, uf, padrão em qualquer texto, padrão que só vale no título]. "PM MG" e "Polícia Militar SP"
+     ficam restritos ao título porque "se", "to" e "pa" também são palavras comuns. */
   const REGRAS = [
-    ['prf', 'br', ['policia rodoviaria federal', 'prf']],
-    ['pf', 'br', ['policia federal', 'pf']],
-    ['pmesp', 'sp', ['pmesp', 'pm sp', 'policia militar sp', 'policia militar de sao paulo', 'padrao policia militar sp']],
-    ['pcsp', 'sp', ['pcsp', 'policia civil de sao paulo']],
-    ['pmto', 'to', ['pmto', 'policia militar de tocantins', 'policia militar do tocantins', 'tocantins']],
-    ['pmerj', 'rj', ['pmerj', 'pm rj', 'pmrj', 'policia militar do rio de janeiro', 'policia militar do estado do rio de janeiro']],
-    ['bmrj', 'rj', ['cbmerj', 'cbm rj', 'bombeiro rj', 'corpo de bombeiros militar do rio de janeiro', 'corpo de bombeiros militar do estado do rio de janeiro']],
-    ['pcal', 'al', ['pcal', 'pc al', 'policia civil de alagoas']],
-    ['pcmg', 'mg', ['pcmg', 'pc mg', 'policia civil de minas gerais']],
-    ['ppdf', 'df', ['ppdf', 'policia penal do distrito federal', 'policia penal df']],
-    ['pcdf', 'df', ['pcdf', 'pc df', 'policia civil do distrito federal']]
+    ['prf', 'br', palavra('prf|policia rodoviaria federal'), null], ['pf', 'br', palavra('pf|policia federal'), null],
+    ['pmrs', 'rs', palavra('brigada militar'), null],
+    ...CORPOS.flatMap(([corpo, sigla, nome]) => Object.entries(ESTADOS).map(([uf, estado]) => [IDS[corpo + uf] || corpo + uf, uf,
+      palavra(`${sigla}${uf}|${nome}(?: do estado)? d[aeo] ${estado}`), palavra(`${sigla} ${uf}|${nome} ${uf}`)]))
   ];
-  const ROTULOS = { curso: 'Curso online', apostila: 'Apostila', livro: 'Material digital', treino: 'Treino para o TAF', equipamento: 'Equipamento' };
+  const ROTULOS = { curso: 'Curso online', apostila: 'Apostila', livro: 'Material digital', treino: 'Treino para o TAF', corrida: 'Treino de corrida', equipamento: 'Equipamento' };
   /* Nomes de vitrine para títulos longos da loja. Só valem enquanto o título do painel for exatamente este. */
   const NOMES = {
     'Mochila Militar Tática Impermeável 50 L Grande Reforçada c/ 2 Bandeiras Brasil/EUA': 'Mochila tática impermeável de 50 litros',
@@ -30,6 +34,7 @@
     'Boné De Beisebol Masculino Camuflado Com Caveira, Chapéu Tático Para Pesca E Caminhada Ao Ar Livre O Verão': 'Boné camuflado com caveira',
     'Lanterna Led Militar 3 Em 1 T9 Tática Potente Forte Longo Alcance USB Recarregável Pesca Camping': 'Lanterna tática LED T9 recarregável',
     'Presilha Cinto Tático Preto Nylon Belt Keeper Coldre PM Polícia Militar Segurança': 'Presilhas de nylon para cinto tático',
+    'Cinto Premium com Fivela de Liga Metálica - Cinto Militar Largo em Nylon com Fivela Unissex de Engate Rápido Resistente': 'Cinto militar em nylon com fivela metálica',
     'Cinto Modular Tático Modular Militar Coyote Original Unistar': 'Cinto modular tático Unistar coyote',
     'Bota Coturno Acero Militar Tático Zíper Moto Resistente Couro': 'Coturno Acero em couro com zíper',
     'Tênis Masculino e Feminino Militar Tático Acero Botas Ripstop Ponto .40': 'Tênis tático Acero Ponto .40',
@@ -69,6 +74,72 @@
     'Curso Preparatório - SARGENTO PMESP': 'Curso para Sargento PMESP (concurso interno)',
     'PCSP - Curso de Informática - Edital Completo': 'Curso de Informática para a PCSP'
   };
+  /* O que a página de venda informava em 28/12/2026. A chave é o código do link: se o link mudar no
+     painel, a ficha deixa de aparecer. `nota` = [média, avaliações] e só é mostrada com 5 avaliações
+     ou mais. `baixa` tira o curso da indicação principal. `interno` é concurso para quem já é policial.
+     `tambem` lista as instituições vizinhas em que o curso ainda faz sentido. */
+  const FICHAS = {
+    k105806643y: { tambem: ['pmmg', 'ppmg', 'bmmg'], motivo: 'Feito para Investigador da Polícia Civil de Minas. Os módulos cobrem matérias que somaram 60 das 70 questões da última prova.',
+      fatos: ['279 aulas em vídeo, com PDFs', 'Lei Orgânica da PCMG, Medicina Legal e Criminologia', 'Bônus com aulas de TAF', '1 ano de acesso, certificado e 7 dias de garantia'],
+      cuidado: 'Não vimos módulo de Raciocínio Lógico nem de legislação extravagante. Pergunte se o conteúdo será atualizado quando sair o novo edital.' },
+    q108086691j: { motivo: 'Ensina a estudar: foco, anotações, revisões e memorização. Serve para qualquer edital, mesmo antes de ele sair.',
+      fatos: ['145 aulas (22 horas)', 'Exercícios e um calendário de revisões', 'Acesso vitalício, certificado e 7 dias de garantia'], nota: [5, 16],
+      cuidado: 'É um curso de método. Ele não traz as matérias da prova.' },
+    a105806523r: { tambem: ['bmrj'], motivo: 'Curso para Soldado da PMERJ, com as matérias da prova, simulado e aulas de TAF.', baixa: true,
+      fatos: ['211 aulas em vídeo, com PDFs', '11 módulos, com a legislação da PMERJ', '1 ano de acesso, certificado e 7 dias de garantia'],
+      cuidado: 'A média é 2,3 em 3 avaliações. Leia os comentários na Hotmart antes de decidir.' },
+    r105806577i: { tambem: ['pmerj'], motivo: 'Curso para Soldado do CBMERJ, com foco nas matérias básicas da prova.',
+      fatos: ['173 aulas em vídeo, com PDFs', 'Português, Matemática e Raciocínio Lógico', '1 ano de acesso, certificado e 7 dias de garantia'],
+      cuidado: 'Compare os módulos com o edital do seu cargo antes de comprar.' },
+    a105806621r: { motivo: 'Curso para Agente e Escrivão da Polícia Civil de Alagoas, com Português e as matérias de Direito.',
+      fatos: ['225 aulas em vídeo, com PDFs', '8 módulos, com Penal e Processo Penal', '1 ano de acesso e 7 dias de garantia'],
+      cuidado: 'Pergunte se o conteúdo será atualizado quando sair o novo edital.' },
+    s105806340x: { motivo: 'Na prova de 2025, os blocos I e II (96 dos 120 itens) tinham o mesmo conteúdo para papiloscopista, agente e escrivão.',
+      fatos: ['390 aulas em vídeo, com PDFs', 'Biologia, Física e Química, só do papiloscopista', 'Certificado e 7 dias de garantia'],
+      cuidado: 'Para agente e escrivão falta Contabilidade. Confira também se as aulas seguem o edital de 2025.' },
+    u105806117i: { motivo: 'Para revisar pouco por dia: perguntas e respostas curtas no aplicativo Anki.',
+      fatos: ['Cerca de 2.500 cartões', 'Separados por matéria e assunto', '7 dias de garantia'],
+      cuidado: 'O material segue o edital de 2021. Compare com o edital mais recente.' },
+    k105806028d: { motivo: 'Para revisar pouco por dia: perguntas e respostas curtas no aplicativo Anki.',
+      fatos: ['Cerca de 2.500 cartões', 'Inclui Arquivologia, cobrada do escrivão', '7 dias de garantia'],
+      cuidado: 'O material segue o edital de 2021. Compare com o edital mais recente.' },
+    s105806487w: { motivo: 'Para revisar pouco por dia: perguntas e respostas curtas no aplicativo Anki.',
+      fatos: ['Cerca de 2.500 cartões', 'Com Trânsito, Física e Geopolítica', '7 dias de garantia'],
+      cuidado: 'O material segue o edital de 2021, o último da PRF.' },
+    k105806438n: { motivo: 'Junta videoaulas, revisão e simulados, com um cronograma de metas.',
+      fatos: ['Vídeos, PDFs, flashcards e mapas mentais', 'Encontros ao vivo e grupo de alunos', '7 dias de garantia'],
+      cuidado: 'Ainda não tem avaliações na Hotmart. Pergunte quais aulas já estão liberadas.' },
+    p105806761u: { tambem: ['pcdf'], motivo: 'Preparatório completo para a Polícia Penal do DF, da prova objetiva ao teste físico.',
+      fatos: ['100 aulas, apostilas em PDF e simulados', 'Aulas de TAF, exames médicos e investigação social', 'Promete atualização depois do edital', '1 ano de acesso, certificado e 7 dias de garantia'],
+      cuidado: 'Ainda tem poucas avaliações (3).' },
+    p105806831o: { tambem: ['ppdf'], motivo: 'Para o cargo administrativo da PCDF, com as matérias básicas da prova.',
+      fatos: ['Português, Raciocínio Lógico e Informática', 'Direito Administrativo e Constitucional', '1 ano de acesso e 7 dias de garantia'],
+      cuidado: 'Não é o curso de Agente nem o de Escrivão de Polícia.' },
+    a105806871q: { tambem: ['ppdf'], motivo: 'Para Agente Policial de Custódia da PCDF, com Português, Informática e as matérias de Direito.',
+      fatos: ['7 módulos, com Penal e Processo Penal', 'Bônus com aulas de TAF', '1 ano de acesso e 7 dias de garantia'],
+      cuidado: 'Pergunte se o conteúdo será atualizado quando sair o novo edital.' },
+    p105668763h: { motivo: 'Curso para a PM do Tocantins, com aulas curtas e as leis em áudio.',
+      fatos: ['PDFs, mapas mentais e grupo de suporte', 'Bônus de redação e de cronograma de estudos', '1 ano de acesso e 7 dias de garantia'] },
+    k105562579s: { motivo: 'Só Informática, com teoria e exercícios no estilo da banca VUNESP.',
+      fatos: ['24 horas de aula', 'Vídeos, PDFs e listas de questões', '7 dias de garantia'],
+      cuidado: 'Confira se a próxima prova será da mesma banca.' },
+    q105560013f: { motivo: 'Para o soldado ou cabo que vai prestar o concurso interno de Sargento.', interno: true,
+      fatos: ['100 aulas (200 horas)', 'Análise do edital, Penal e Português', '7 dias de garantia'],
+      cuidado: 'Não serve para o concurso de Soldado, aberto ao público.' },
+    u105563061c: { motivo: 'Livro digital sobre memória, concentração e organização do tempo para concursos.',
+      fatos: ['PDF de 119 páginas', '7 dias de garantia'] },
+    c105562969m: { motivo: 'Para quem começa a estudar e não consegue manter a rotina.',
+      fatos: ['PDF de 78 páginas e 4 textos extras', '21 dias de garantia'] }
+  };
+  /* Assuntos das páginas sem instituição e da parte "já está na carreira". Cada padrão rende um item. */
+  const BOTA = /^(?!.*motociclista).*(?:coturno|\bbota\b)/;
+  const TEMAS = {
+    taf: [/barra fixa|paralelas/, /cronometro/, /corrida/, /cantil/, /smartwatch/],
+    calcado: [BOTA, /meia militar/, /palmilha/],
+    enxoval: [BOTA, /meia militar/, /cinto.*fivela/, /organizador/, /mochila/, /lanterna/],
+    militar: [BOTA, /meia militar/, /palmilha/, /lanterna/],
+    civil: [/mochila/, /lanterna/, BOTA, /organizador/]
+  };
   const normalizar = texto => String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[()[\]{}.,;:|/\\_+\-–—]+/g, ' ').replace(/\s+/g, ' ').trim();
   const lista = valor => (Array.isArray(valor) ? valor : String(valor || '').split(',')).map(v => String(v || '').trim().toLowerCase()).filter(Boolean);
@@ -76,13 +147,16 @@
     return normalizar([produto?.titulo, produto?.descricao, ...(Array.isArray(produto?.meta) ? produto.meta : []),
       ...(Array.isArray(produto?.badges) ? produto.badges : []), produto?.imagem?.alt].filter(Boolean).join(' '));
   }
-  const contem = (base, termo) => /^[a-z]{2,6}$/.test(termo) ? new RegExp(`(^|\\s)${termo}(\\s|$)`).test(base) : base.includes(termo);
+  /* Código do link, igual ao que a Hotmart e a Shopee mostram no fim do endereço. */
+  const codigo = href => String(href || '').split(/[?#]/)[0].split('/').filter(Boolean).pop()?.toLowerCase() || '';
+  const ficha = produto => FICHAS[codigo(produto?.href)] || null;
   function uf(inst) {
     const valor = String(inst || '').toLowerCase().trim();
     if (FEDERAIS.has(valor)) return 'br';
     // PMERJ, PMESP e CBMERJ terminam na sigla do estado; o mesmo vale para as demais.
     return UFS.has(valor.slice(-2)) ? valor.slice(-2) : '';
   }
+  const classificados = new Map();
   function classificar(produto) {
     const filtro = produto?.filtro || produto?.filter;
     if (filtro) {
@@ -90,8 +164,12 @@
       const geral = filtro.geral === true || filtro.escopo === 'geral' || filtro.scope === 'general';
       return { geral: geral || (!instituicoes.length && !ufs.length), instituicoes, ufs };
     }
-    const base = texto(produto), regras = REGRAS.filter(regra => regra[2].some(termo => contem(base, termo)));
-    return { geral: !regras.length, instituicoes: regras.map(r => r[0]), ufs: [...new Set(regras.map(r => r[1]))] };
+    const base = texto(produto), titulo = normalizar(produto?.titulo), chave = titulo + '|' + base;
+    if (!classificados.has(chave)) {
+      const regras = REGRAS.filter(([, , geral, noTitulo]) => geral.test(base) || noTitulo?.test(titulo));
+      classificados.set(chave, { geral: !regras.length, instituicoes: [...new Set(regras.map(r => r[0]))], ufs: [...new Set(regras.map(r => r[1]))] });
+    }
+    return classificados.get(chave);
   }
   function tipo(produto, categoria = '') {
     const base = texto(produto);
@@ -99,39 +177,50 @@
     if (/^livros/.test(categoria)) return 'livro';
     if (/apostila|questoes comentadas/.test(base)) return 'apostila';
     if (/barra fixa|paralelas|\btaf\b/.test(base)) return 'treino';
+    if (/corrida|cronometro|smartwatch/.test(normalizar(produto?.titulo))) return 'corrida';
     return 'equipamento';
   }
   function loja(href) {
     try { const host = new URL(href).hostname; return /shopee|shope\.ee/.test(host) ? 'Shopee' : /hotmart/.test(host) ? 'Hotmart' : 'loja parceira'; } catch { return 'loja parceira'; }
   }
   function apresentar(produto, categoria) {
-    const grupo = tipo(produto, categoria), nomeLoja = loja(produto.href);
+    const grupo = tipo(produto, categoria), nomeLoja = loja(produto.href), f = ficha(produto);
     const cta = produto.cta && !/^(ver na loja|conhecer o produto)/i.test(produto.cta) ? produto.cta
-      : nomeLoja === 'Hotmart' ? 'Ver conteúdo e preço' : nomeLoja === 'Shopee' ? 'Ver preço na Shopee' : 'Ver preço na loja';
-    return { tipo: grupo, rotulo: ROTULOS[grupo], loja: nomeLoja, titulo: NOMES[produto.titulo] || produto.titulo || 'Produto', cta };
+      : nomeLoja === 'Hotmart' ? (grupo === 'curso' ? 'Ver aulas e preço' : 'Ver conteúdo e preço') : nomeLoja === 'Shopee' ? 'Ver preço na Shopee' : 'Ver preço na loja';
+    const nota = f?.nota && f.nota[1] >= 5 ? [`Nota ${f.nota[0].toLocaleString('pt-BR', { minimumFractionDigits: 1 })} em ${f.nota[1]} avaliações na Hotmart`] : [];
+    return { tipo: grupo, rotulo: ROTULOS[grupo], loja: nomeLoja, titulo: NOMES[produto.titulo] || produto.titulo || 'Produto', cta,
+      motivo: f?.motivo || '', fatos: f ? [...f.fatos.slice(0, 1), ...nota, ...f.fatos.slice(1)] : [], cuidado: f?.cuidado || '', alerta: f?.baixa ? f.cuidado : '' };
   }
+  const interno = produto => Boolean(ficha(produto)?.interno) || /concursos? internos?/.test(texto(produto));
   /* Quanto maior, mais perto do topo. Produto de outra instituição não é oferecido fora dela. */
   function pontuar(produto, categoria, inst = '') {
     const c = classificar(produto), grupo = tipo(produto, categoria), base = texto(produto);
-    let pontos = { curso: 50, apostila: 44, livro: /concurs/.test(base) ? 43 : /estud|memor|procrastin/.test(base) ? 40 : 24, treino: 36, equipamento: 10 }[grupo];
+    let pontos = { curso: 50, apostila: 44, livro: /concurs/.test(base) ? 43 : /estud|memor|procrastin/.test(base) ? 40 : 24, treino: 36, corrida: 20, equipamento: 10 }[grupo];
     if (produto.destaque) pontos += 15;
-    if (/concursos? internos?/.test(base)) pontos -= 12;
+    if (ficha(produto)?.baixa) pontos -= 20;
+    if (interno(produto)) pontos -= 12;
     if (/administrativo/.test(base)) pontos -= 4;
+    if (/delegado|perito/.test(normalizar(produto.titulo))) pontos -= 3;
+    if (/cronometro/.test(normalizar(produto.titulo))) pontos += 2;
     if (!inst) return c.geral ? pontos + 20 : pontos;
     if (c.instituicoes.includes(inst)) return pontos + 100;
     if (c.geral) return pontos + 20;
-    return c.ufs.includes(uf(inst)) && uf(inst) !== 'br' && grupo !== 'equipamento' ? pontos : -1;
+    const f = ficha(produto);
+    if (f) return f.tambem?.includes(inst) ? pontos : -1;
+    return c.ufs.includes(uf(inst)) && uf(inst) !== 'br' && !['equipamento', 'corrida'].includes(grupo) ? pontos : -1;
   }
   function ordenar(produtos, categoria, inst = '') {
     return produtos.map((produto, i) => ({ produto, i, pontos: pontuar(produto, categoria, inst) }))
       .sort((a, b) => b.pontos - a.pontos || a.i - b.i).map(item => item.produto);
   }
-  /* Até `limite` itens variados: específicos da instituição, estudo geral e treino, sem repetir link. */
-  function selecionar(catalogo, { inst = '', limite = 3, permitido = () => true } = {}) {
+  /* Até `limite` itens variados, sem repetir link. O primeiro é a indicação principal.
+     `treino: 'corrida'` serve às instituições cujo teste físico não cobra barra fixa.
+     `tema` troca a seleção pelos assuntos de TEMAS e `fora` recebe links já mostrados na página. */
+  function selecionar(catalogo, { inst = '', limite = 3, permitido = () => true, treino = 'treino', tema = '', fora = [] } = {}) {
     const itens = Object.entries(catalogo || {}).filter(([, v]) => Array.isArray(v))
       .flatMap(([categoria, produtos]) => produtos.map(produto => ({ ...produto, categoria })))
-      .filter(p => p.ativo !== false && p.titulo && p.imagem?.src && permitido(p.href))
-      .map((p, i) => ({ p, i, pontos: pontuar(p, p.categoria, inst), grupo: tipo(p, p.categoria), c: classificar(p) }))
+      .filter(p => p.ativo !== false && p.titulo && p.imagem?.src && permitido(p.href) && !fora.includes(p.href))
+      .map((p, i) => ({ p, i, pontos: pontuar(p, p.categoria, inst), grupo: tipo(p, p.categoria), c: classificar(p), titulo: normalizar(p.titulo), interno: interno(p), baixa: Boolean(ficha(p)?.baixa) }))
       .filter(item => item.pontos >= 0 && (inst || item.c.geral))
       .sort((a, b) => b.pontos - a.pontos || a.i - b.i);
     const escolhidos = [], vistos = new Set();
@@ -142,15 +231,21 @@
         vistos.add(item.p.href); escolhidos.push(item.p); maximo--;
       }
     };
-    const doOrgao = item => Boolean(inst) && item.c.instituicoes.includes(inst) && item.grupo !== 'equipamento';
+    const material = item => !['equipamento', 'corrida'].includes(item.grupo);
+    const daCasa = item => Boolean(inst) && item.c.instituicoes.includes(inst);
+    if (TEMAS[tema]) {
+      if (tema === 'militar' || tema === 'civil') { incluir(item => daCasa(item) && item.interno, 1); incluir(item => daCasa(item) && item.grupo === 'equipamento', 1); }
+      for (let volta = 0; volta < 2; volta++) TEMAS[tema].forEach(padrao => { if (!escolhidos.some(p => padrao.test(normalizar(p.titulo))) || volta) incluir(item => item.c.geral && padrao.test(item.titulo), 1); });
+      return escolhidos;
+    }
     const estudo = item => item.c.geral && ['curso', 'apostila', 'livro'].includes(item.grupo);
-    incluir(doOrgao, 2);
+    incluir(item => daCasa(item) && material(item) && !item.interno && !item.baixa, 2);
     incluir(estudo, 1);
-    incluir(item => item.c.geral && item.grupo === 'treino', 1);
-    incluir(item => !item.c.geral && item.grupo !== 'equipamento', 1);
+    incluir(item => item.c.geral && item.grupo === (treino === 'corrida' ? 'corrida' : 'treino'), 1);
+    incluir(item => !item.c.geral && material(item) && !item.interno, 1);
     incluir(estudo, limite);
     incluir(() => true, limite);
     return escolhidos;
   }
-  root.UNISEGPUB_RELEVANCIA = Object.freeze({ normalizar, texto, uf, classificar, tipo, apresentar, pontuar, ordenar, selecionar });
+  root.UNISEGPUB_RELEVANCIA = Object.freeze({ normalizar, texto, uf, codigo, ficha, classificar, tipo, apresentar, pontuar, ordenar, selecionar });
 })(typeof window === 'undefined' ? globalThis : window);

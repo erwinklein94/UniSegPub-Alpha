@@ -31,7 +31,10 @@
 /* Materiais recomendados dentro dos guias. */
 .ofertas { border-color:#d7c48a; background:#fffdf6; }
 .ofertas-aviso { margin:0 0 8px; font-size:13px; font-weight:700; color:#6b5210; }
-.ofertas-grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.ofertas-grade { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px; }
+.ofertas-grade > * { grid-column:span 2; }
+.ofertas-grade > .oferta-card--principal { grid-column:1/-1; }
+.ofertas-grade > .oferta-card--principal ~ * { grid-column:span 3; }
 .ofertas-grade:empty { display:none; }
 .oferta-card { display:flex; flex-direction:column; gap:14px; padding:18px; background:#fff; border:1px solid #dbe1e9; border-radius:14px; color:#172033; text-decoration:none; }
 .oferta-card:hover { border-color:#a98518; box-shadow:0 10px 26px #172b4d1a; }
@@ -40,13 +43,69 @@
 .oferta-corpo small { font-size:13px; color:#52627a; }
 .oferta-corpo strong { font-size:17px; line-height:1.35; color:#172b4d; }
 .oferta-texto { font-size:14px; line-height:1.55; color:#485971; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.oferta-mini { font-size:13px; line-height:1.5; color:#214b39; font-weight:600; }
+.oferta-cuidado { font-size:14px; line-height:1.55; color:#604600; margin:0; }
+.oferta-corpo .oferta-cuidado strong { font-size:inherit; color:inherit; }
+/* Indicação principal: foto, motivo e fatos lado a lado; o cartão inteiro leva à loja. */
+.oferta-card--principal { position:relative; display:grid; grid-template-columns:180px minmax(0,1fr) 210px; align-items:center; gap:24px; padding:24px; border:2px solid #a98518; }
+.oferta-card--principal img { height:180px; }
+.oferta-card--principal.sem-foto { grid-template-columns:minmax(0,1fr) 210px; }
+.oferta-titulo { margin:0; font-size:21px; line-height:1.3; }
+.oferta-motivo { margin:0; font-size:16px; line-height:1.55; }
+.oferta-fatos { list-style:none; margin:4px 0; padding:0; display:grid; gap:6px; font-size:15px; line-height:1.45; }
+.oferta-fatos li { padding-left:24px; position:relative; }
+.oferta-fatos li::before { content:"✓"; position:absolute; left:0; color:#155640; font-weight:800; }
+.oferta-card--principal .oferta-botao { text-decoration:none; font-size:16px; padding:16px 14px; background:#155640; }
+.oferta-card--principal .oferta-botao::after { content:""; position:absolute; inset:0; border-radius:14px; }
+.oferta-card--principal:hover .oferta-botao { background:#0e3f2e; }
+.ofertas--servico { border-color:#dbe1e9; background:#fff; }
+/* Linha de indicação no meio do texto e produtos citados pelo nome. */
+.oferta-linha { border-left:4px solid #a98518; background:#fffdf6; padding:14px 18px; margin:22px 0; border-radius:0 10px 10px 0; }
+.oferta-linha:empty { display:none; }
+.oferta-linha small { display:block; font-size:13px; color:#6b5210; font-weight:700; margin-bottom:4px; }
+.oferta-linha a,.produto-ref { font-weight:700; }
+[data-produto-ref] small { font-size:13px; color:#6b5210; }
+[data-linha-produto][hidden] { display:none; }
+/* Barra do celular; no computador ela não aparece. */
+.oferta-fixa { display:none; }
+@media(max-width:860px) { .oferta-fixa:not([hidden]) { position:fixed; z-index:900; left:0; right:0; bottom:0; display:grid; grid-template-columns:minmax(0,1fr) auto 44px; align-items:center; gap:10px; padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px)) 14px; background:#fffdf6; border-top:2px solid #a98518; box-shadow:0 -6px 20px #172b4d2b; } }
+.oferta-fixa small { display:block; font-size:12px; color:#6b5210; }
+.oferta-fixa strong { display:block; font-size:15px; line-height:1.3; color:#172b4d; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.oferta-fixa__link { background:#155640; color:#fff; font-weight:700; font-size:15px; text-decoration:none; border-radius:9px; padding:12px 14px; white-space:nowrap; }
+.oferta-fixa__fechar { width:44px; height:44px; border:0; background:transparent; color:#485971; font-size:26px; line-height:1; cursor:pointer; }
+/* Tabelas curtas de concurso, prova e teste físico: cabem na tela do celular sem rolar para o lado. */
+.editorial-table--indices { max-height:none; overflow-x:auto; }
+.editorial-table--indices table { min-width:0; font-size:15px; }
+.editorial-table--indices caption { text-align:left; }
+.editorial-table--indices thead th { position:static; }
+.editorial-table--indices tbody th { font-weight:600; }
+.editorial-table--indices tbody tr:nth-child(even) { background:#f5f7fa; }
+.editorial-table--indices tbody tr:last-child > * { border-bottom:0; }
+.editorial-table--indices small { margin-top:3px; font-size:13px; font-weight:400; }
+.inst-card li { line-height:1.65; margin-bottom:8px; }
+.guia-lista li,.guia-relacionados li,.oferta-fatos li { margin-bottom:0; }
+/* Envio da página pelo WhatsApp. */
+.guia-enviar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:20px 0 0; padding:14px 16px; background:#f1f8f4; border-radius:10px; }
+.compartilhar { display:inline-block; background:#155640; color:#fff; font-size:15px; font-weight:700; line-height:1.3; text-decoration:none; border-radius:999px; padding:11px 18px; }
+.compartilhar:hover { background:#0e3f2e; color:#fff; }
+.guia-atalhos .compartilhar { background:#1d7a55; border-color:#1d7a55; font:inherit; font-weight:600; padding:9px 16px; }
+.guia-atalhos .compartilhar:hover { background:#fff; color:#111d32; }
+/* Situação do concurso logo abaixo dos valores. */
+.guia-situacao { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 24px; margin:16px 0 0; padding:18px 22px; background:#fff; border:1px solid #cfd8e4; border-left:5px solid #175299; border-radius:12px; }
+.guia-situacao p { margin:0; font-size:16px; line-height:1.55; }
+.guia-situacao strong { color:#172b4d; }
+.guia-situacao small { display:block; font-size:13px; color:#52627a; margin-top:4px; }
+.guia-situacao a { font-weight:700; }
+.guia-situacao--aberta { border-left-color:#155640; background:#f1f8f4; }
+.guia-situacao--aberta strong { color:#155640; }
 .oferta-botao { display:block; text-align:center; background:#172b4d; color:#fff; font-weight:700; font-size:15px; line-height:1.35; border-radius:9px; padding:13px 12px; }
 .oferta-card:hover .oferta-botao { background:#7a5c0c; }
 .ofertas-todas { font-weight:700; }
 .ofertas-rodape small { display:block; margin-top:12px; font-size:13px; line-height:1.6; color:#52627a; }
-.guia-resumo a:focus-visible,.oferta-card:focus-visible,.guia-completa summary:focus-visible { outline:3px solid #b89943; outline-offset:3px; }
-@media(max-width:860px) { .ofertas-grade { grid-template-columns:1fr; }
-.oferta-card { display:grid; grid-template-columns:96px minmax(0,1fr); }.oferta-card img { height:96px; }.oferta-card.sem-foto { grid-template-columns:minmax(0,1fr); }.oferta-botao { grid-column:1/-1; }.oferta-texto { -webkit-line-clamp:2; } }
-@media(max-width:640px) { .inst-header { padding:16px 20px; }.inst-nav { gap:8px 18px; margin-top:12px; font-size:15px; }main { padding-top:24px; }.guia-resumo { padding:20px 16px; margin-top:22px; }.guia-resumo dl { grid-template-columns:1fr; gap:8px; }.guia-resumo dl > div { flex-direction:row; align-items:center; padding:12px 14px; }.guia-resumo dd { font-size:18px; text-align:right; }.guia-resumo dl > div > * { flex:1; }
-.editorial-table--guia table { font-size:14px; }.editorial-table--guia td:nth-child(2) { white-space:normal; }.editorial-table--guia th,.editorial-table--guia td { padding:12px 10px; }.guia-relacionados ul,.guia-lista { grid-template-columns:1fr; }
+.oferta-card--principal .oferta-botao:focus-visible,.oferta-fixa :focus-visible,.oferta-linha a:focus-visible,.produto-ref:focus-visible,.guia-situacao a:focus-visible,.compartilhar:focus-visible,.guia-resumo a:focus-visible,.oferta-card:focus-visible,.guia-completa summary:focus-visible { outline:3px solid #b89943; outline-offset:3px; }
+@media(max-width:860px) { .ofertas-grade { grid-template-columns:1fr; }.ofertas-grade > *,.ofertas-grade > .oferta-card--principal ~ * { grid-column:1/-1; }
+.oferta-card { display:grid; grid-template-columns:96px minmax(0,1fr); }.oferta-card img { height:96px; }.oferta-card.sem-foto { grid-template-columns:minmax(0,1fr); }.oferta-botao { grid-column:1/-1; }.oferta-texto { -webkit-line-clamp:3; }
+.oferta-card--principal,.oferta-card--principal.sem-foto { grid-template-columns:minmax(0,1fr); gap:16px; padding:18px; }.oferta-card--principal img { height:150px; width:100%; } }
+@media(max-width:640px) { .guia-situacao { grid-template-columns:1fr; padding:16px; }.inst-header { padding:16px 20px; }.inst-nav { gap:8px 18px; margin-top:12px; font-size:15px; }main { padding-top:24px; }.guia-resumo { padding:20px 16px; margin-top:22px; }.guia-resumo dl { grid-template-columns:1fr; gap:8px; }.guia-resumo dl > div { flex-direction:row; align-items:center; padding:12px 14px; }.guia-resumo dd { font-size:18px; text-align:right; }.guia-resumo dl > div > * { flex:1; }
+.editorial-table--guia table { font-size:14px; }.editorial-table--guia td:nth-child(2) { white-space:normal; }.editorial-table--guia th,.editorial-table--guia td { padding:12px 10px; }.editorial-table--indices table { font-size:14px; }.editorial-table--indices th,.editorial-table--indices td { padding:11px 9px; overflow-wrap:break-word; }.guia-relacionados ul,.guia-lista { grid-template-columns:1fr; }
 .editorial-table--guia tr:has(> :nth-child(3)) { display:grid; grid-template-columns:minmax(0,1fr) auto; }.editorial-table--guia tr > :nth-child(3) { grid-column:1/-1; padding-top:0; }.editorial-table--guia tr:has(> :nth-child(3)) > :nth-child(-n+2) { border-bottom:0; }.editorial-table--guia thead tr > :nth-child(3) { display:none; } }

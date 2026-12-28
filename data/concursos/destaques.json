@@ -30,7 +30,45 @@
       "fontesComplementares": [
         "https://cdn.cebraspe.org.br/concursos/SEAP_PE_26/arquivos/2327822CE642EE75B289D1FEF1BD0A9FCD699F971AC65A85CA07D3786DCF7AC4.pdf"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-28",
+      "faixa": "700 vagas para policial penal, com inscrições até 04/01/2027, às 18h.",
+      "pagina": "concurso-pppe.html"
+    },
+    {
+      "id": "pmerj-cfo-2027",
+      "uf": "RJ",
+      "cor": "militar",
+      "fim": "2027-01-12T23:59:59-03:00",
+      "acao": "Ver edital e inscrições",
+      "inst": "pmerj",
+      "nome": "Polícia Militar do Rio de Janeiro",
+      "tipo": "militar",
+      "banca": "Fundação Cesgranrio",
+      "etapa": "Prova objetiva prevista para 20/02/2027 e discursiva para 21/02/2027. Taxa de R$ 173,89, com pagamento até 14/01/2027.",
+      "fonte": "https://concursos.sepm.rj.gov.br/",
+      "prazo": "De 16/12/2026 a 12/01/2027, às 23h59",
+      "vagas": "100",
+      "cargos": "Oficial (CFO)",
+      "imagem": "img/MILITAR/pmerj.webp",
+      "inicio": "2026-12-16T10:00:00-03:00",
+      "resumo": "O Curso de Formação de Oficiais tem 100 vagas e cadastro de reserva. As inscrições vão até 12 de janeiro, no site da Fundação Cesgranrio.",
+      "titulo": "PMERJ: 100 vagas para oficial com inscrições até 12 de janeiro",
+      "salario": "Consultar edital; a tabela atual está no guia de salário",
+      "situacao": "inscricoes",
+      "documento": "Edital do CFO 2027 · portal de concursos da SEPM",
+      "fonteNome": "SEPM/RJ · portal de concursos",
+      "imagemAlt": "Brasão da Polícia Militar do Rio de Janeiro em capa editorial ilustrativa",
+      "requisitos": "Bacharelado em Direito e idade de 18 a 32 anos.",
+      "instituicao": "PMERJ",
+      "publicadoEm": "2026-12-15",
+      "fontesComplementares": [
+        "https://concursos.cesgranrio.org.br/portal/avaliacoes/31",
+        "https://www.cesgranrio.org.br/policia-militar-do-rio-de-janeiro-lanca-concurso-com-100-vagas-para-oficiais-e-salarios-que-podem-chegar-a-r-115-mil/"
+      ],
+      "notaConferencia": "O cronograma do edital trata as datas das provas como previsão. Confirme na página da banca antes de se programar.",
+      "faixa": "oficial (CFO) tem 100 vagas e inscrições até 12/01/2027. Para soldado, ainda não há edital.",
+      "pagina": "concurso-pmerj.html",
+      "revisadoEm": "2026-12-28"
     },
     {
       "id": "pcto-delegado-2026",
@@ -62,7 +100,138 @@
       "fontesComplementares": [
         "https://cdn.cebraspe.org.br/concursos/pc_to_26_delegado/arquivos/20F85C2861FDA6790000B75AB78FB5EB2F52852F2C4A79DD9485CB5CF670254D.pdf"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-28",
+      "faixa": "69 vagas para delegado, com inscrições de 11/01/2027 a 01/02/2027."
+    },
+    {
+      "id": "pmpr-2027",
+      "uf": "PR",
+      "cor": "previsao",
+      "acao": "Ler o anúncio oficial",
+      "inst": "pmpr",
+      "nome": "Polícia Militar do Paraná",
+      "tipo": "militar",
+      "banca": "FGV (provas) e Fundaseg (demais etapas)",
+      "etapa": "Edital previsto para janeiro de 2027 e provas no primeiro semestre, em Curitiba, Londrina e Foz do Iguaçu.",
+      "fonte": "https://www.pmpr.pr.gov.br/Noticia/PMPR-define-banca-examinadora-para-concurso-com-previsao-de-mil-vagas-para-soldado",
+      "prazo": "Edital previsto para janeiro de 2027",
+      "vagas": "1.000 previstas",
+      "cargos": "Soldado",
+      "imagem": "img/MILITAR/pmpr.webp",
+      "resumo": "A PMPR escolheu a FGV como banca e prevê 1.000 vagas para soldado, divididas em sete regiões. O edital está previsto para janeiro de 2027.",
+      "titulo": "PMPR define a FGV como banca e prevê 1.000 vagas para soldado",
+      "salario": "R$ 6.856,06 para soldado de 1ª classe, mais R$ 876,47 de auxílio-alimentação",
+      "situacao": "preparacao",
+      "documento": "Notícia oficial da PMPR · 27/11/2026",
+      "fonteNome": "PMPR · notícia oficial",
+      "imagemAlt": "Brasão da Polícia Militar do Paraná em capa editorial ilustrativa",
+      "requisitos": "Superior completo em qualquer área, até 30 anos no primeiro dia de inscrição e CNH B.",
+      "instituicao": "PMPR",
+      "publicadoEm": "2026-11-27",
+      "fontesComplementares": [
+        "https://www.pmpr.pr.gov.br/Pagina/Concursos-em-Andamento"
+      ],
+      "faixa": "1.000 vagas para soldado previstas, com edital em janeiro de 2027 e provas da FGV.",
+      "pagina": "concurso-pmpr.html",
+      "revisadoEm": "2026-12-28"
+    },
+    {
+      "id": "pcmg-anuncio-2026",
+      "uf": "MG",
+      "cor": "previsao",
+      "acao": "Ler sobre o anúncio",
+      "inst": "pcmg",
+      "nome": "Polícia Civil de Minas Gerais",
+      "tipo": "civil",
+      "banca": "Não contratada",
+      "etapa": "Sem edital, sem banca contratada e sem data de prova até 28/12/2026. Em outubro, a chefia da Polícia Civil informou que o processo estava na fase de estudo técnico.",
+      "fonte": "https://www.otempo.com.br/eleicoes/2026/governadores/2026/10/6/simoes-anuncia-nomeacoes-na-seguranca-e-3-mil-vagas-na-policia-civil-durante-transicao-de-governo",
+      "prazo": "Sem data de inscrição",
+      "vagas": "3.000 anunciadas",
+      "cargos": "Delegado, escrivão, investigador e outros",
+      "imagem": "img/CIVIL/pcmg.webp",
+      "resumo": "O governador anunciou em 6 de outubro um concurso com 3 mil vagas para a Polícia Civil de Minas. Ainda não há edital, banca contratada nem data.",
+      "titulo": "PCMG: 3 mil vagas anunciadas, ainda sem edital",
+      "salario": "R$ 5.332,62 para investigador no último edital",
+      "situacao": "anuncio",
+      "documento": "Anúncio do governador · 06/10/2026",
+      "fonteNome": "O Tempo · 06/10/2026",
+      "imagemAlt": "Brasão da Polícia Civil de Minas Gerais em capa editorial ilustrativa",
+      "requisitos": "No último edital de investigador: superior em qualquer área e 18 anos na posse.",
+      "instituicao": "PCMG",
+      "publicadoEm": "2026-10-06",
+      "notaConferencia": "O anúncio foi noticiado pela imprensa. Não localizamos nota no site oficial do governo, e a troca de governo em janeiro de 2027 pode mudar o plano.",
+      "fontesComplementares": [
+        "https://www.itatiaia.com.br/emprego-e-concursos/governo-de-minas-anuncia-concurso-com-3-mil-vagas-para-a-policia-civil-veja-detalhes/",
+        "https://sindpolmg.org.br/governo-anuncia-3-mil-vagas-para-a-policia-civil-mas-deficit-de-investigadores-ultrapassa-5-mil-em-minas-gerais/"
+      ],
+      "faixa": "3 mil vagas anunciadas em outubro de 2026, ainda sem edital nem banca.",
+      "pagina": "concurso-pcmg.html",
+      "revisadoEm": "2026-12-28"
+    },
+    {
+      "id": "pmmg-anuncio-2026",
+      "uf": "MG",
+      "cor": "previsao",
+      "acao": "Ler sobre o anúncio",
+      "inst": "pmmg",
+      "nome": "Polícia Militar de Minas Gerais",
+      "tipo": "militar",
+      "banca": "Não informada",
+      "etapa": "Sem edital de soldado até 28/12/2026. O concurso de oficiais (CFO 2027) já encerrou as inscrições e tem prova prevista para 10/01/2027.",
+      "fonte": "https://www.otempo.com.br/politica/2026/5/22/simoes-forma-maior-turma-de-soldados-da-historia-da-policia-militar-de-mg-e-preve-novo-concurso",
+      "prazo": "Sem data de inscrição",
+      "vagas": "Não confirmadas",
+      "cargos": "Soldado",
+      "imagem": "img/MILITAR/pmmg.webp",
+      "resumo": "Em maio de 2026, o governador previu novo concurso da PMMG para o fim do ano ou começo de 2027. O edital de soldado ainda não saiu.",
+      "titulo": "PMMG: novo concurso para soldado previsto, ainda sem edital",
+      "salario": "Consultar a tabela no guia de salário",
+      "situacao": "anuncio",
+      "documento": "Declaração do governador · 22/05/2026",
+      "fonteNome": "O Tempo · 22/05/2026",
+      "imagemAlt": "Brasão da Polícia Militar de Minas Gerais em capa editorial ilustrativa",
+      "requisitos": "Aguardar o edital.",
+      "instituicao": "PMMG",
+      "publicadoEm": "2026-05-22",
+      "notaConferencia": "A previsão foi noticiada pela imprensa. Não localizamos ato oficial com número de vagas ou data.",
+      "fontesComplementares": [
+        "https://www.hojeemdia.com.br/minas/governo-de-minas-promete-novo-concurso-da-pm-ate-o-inicio-de-2027-1.1118241",
+        "https://portalg37.com.br/minas-gerais/pmmg-abre-inscricoes-para-concurso-com-90-vagas-no-curso-de-formacao-de-oficiais-2027/"
+      ],
+      "faixa": "o governo previu novo edital para soldado até o começo de 2027, mas ele ainda não saiu.",
+      "pagina": "concurso-pmmg.html",
+      "revisadoEm": "2026-12-28"
+    },
+    {
+      "id": "cbmmg-2027",
+      "uf": "MG",
+      "cor": "bombeiros",
+      "inst": "bmmg",
+      "nome": "Corpo de Bombeiros Militar de Minas Gerais",
+      "tipo": "bombeiros",
+      "banca": "IDECAN (1ª fase)",
+      "etapa": "Terceira fase (exames admissionais). Curso previsto para começar em 12/04/2027.",
+      "fonte": "https://bombeiros.mg.gov.br/cfsd2027",
+      "prazo": "Inscrições encerradas · provas aplicadas",
+      "vagas": "321",
+      "cargos": "Soldado",
+      "imagem": "img/BOMBEIRO/bmmg.webp",
+      "resumo": "O concurso para soldado tem 321 vagas e está nos exames admissionais. O curso de formação está previsto para 12 de abril de 2027.",
+      "titulo": "Bombeiros de Minas: concurso para soldado está nos exames admissionais",
+      "salario": "R$ 4.562,30 durante o curso, no edital",
+      "situacao": "andamento",
+      "documento": "Edital nº 10/2026 · avisos até 18/12/2026",
+      "fonteNome": "CBMMG · página do CFSd 2027",
+      "imagemAlt": "Brasão do Corpo de Bombeiros Militar de Minas Gerais em capa editorial ilustrativa",
+      "requisitos": "Nível superior, 18 anos na matrícula e até 30 anos na inscrição.",
+      "instituicao": "CBMMG",
+      "publicadoEm": "2026-12-18",
+      "fontesComplementares": [
+        "https://bombeiros.mg.gov.br/storage/files/303/EDITAL%2010%20de%202026_CFSD__2027.pdf"
+      ],
+      "faixa": "321 vagas para soldado, inscrições encerradas e curso previsto para abril de 2027.",
+      "revisadoEm": "2026-12-28"
     },
     {
       "id": "pmal-2026",
@@ -87,11 +256,12 @@
       "fonteNome": "Cebraspe · PM AL 26",
       "requisitos": "Consultar edital atualizado por cargo.",
       "instituicao": "PMAL",
-      "revisadoEm": "2026-12-27",
+      "revisadoEm": "2026-12-28",
       "fontesComplementares": [
         "https://cdn.cebraspe.org.br/concursos/PM_AL_26/arquivos/0C936C22C10E1FFA24889E80DBEDC85FB06BA86F3DD3B645A767CB80D9E17A7F.pdf",
         "https://cdn.cebraspe.org.br/concursos/PM_AL_26/arquivos/44E30DEAE7489E77981B1838435A67BCC2570FC9B5C1C701B78D163483F6CE9B.pdf"
-      ]
+      ],
+      "faixa": "inscrições encerradas e provas previstas para 17/01/2027."
     },
     {
       "id": "cbmal-2026",
@@ -120,7 +290,8 @@
         "https://cdn.cebraspe.org.br/concursos/CBM_AL_26/arquivos/4ACB52AF3CF32C7145F3F02FA50B9A5DF520BE7CABC37D98774476DBDDE781E5.pdf",
         "https://cdn.cebraspe.org.br/concursos/CBM_AL_26/arquivos/419E5590AE16FA1199025338D239304B71A408AA70746A6FF3AC31DBE13F46DF.pdf"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-28",
+      "faixa": "inscrições encerradas e provas previstas para 24/01/2027."
     },
     {
       "id": "pmpe-2026",
@@ -155,7 +326,8 @@
         "https://noticias.institutoaocp.org.br/blog/policia-militar-de-pernambuco-reabre-inscricoes-para-medicos/",
         "https://noticias.institutoaocp.org.br/blog/pm-e-bombeiros-de-pernambuco-tem-prazo-de-inscricao-estendido/"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-27",
+      "faixa": "1.320 vagas, inscrições encerradas e prova objetiva prevista para 21/02/2027."
     },
     {
       "id": "cbmpe-2026",
@@ -190,7 +362,8 @@
         "https://noticias.institutoaocp.org.br/blog/pm-e-bombeiros-de-pernambuco-tem-prazo-de-inscricao-estendido/",
         "https://noticias.institutoaocp.org.br/blog/concursos-pmpe-e-cbmpe-oferecem-1890-vagas-com-salarios-de-ate-r-129-mil/"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-27",
+      "faixa": "570 vagas, inscrições encerradas e prova objetiva prevista para 28/02/2027."
     },
     {
       "id": "pcpe-2026",
@@ -225,7 +398,8 @@
         "https://cdn.cebraspe.org.br/concursos/pc_pe_26/arquivos/283947222CFD31F3688C2BAC1539C60DEABAF86A27597D203A4AD896636A5B50.pdf",
         "https://cdn.cebraspe.org.br/concursos/pc_pe_26/arquivos/19E649EFD47D414D072E0EBB585FDBE3E315F1A3D8F6C94626FB29E70ECB66FB.pdf"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-28",
+      "faixa": "1.315 vagas, inscrições encerradas e provas previstas para 07/03/2027 e 14/03/2027."
     },
     {
       "id": "pmma-2026",
@@ -248,10 +422,11 @@
       "fonteNome": "Cebraspe · PM MA 26",
       "requisitos": "Consultar edital e regras específicas das especialidades.",
       "instituicao": "PMMA",
-      "revisadoEm": "2026-12-27",
+      "revisadoEm": "2026-12-28",
       "fontesComplementares": [
         "https://cdn.cebraspe.org.br/concursos/PM_MA_26/arquivos/4DFD1B322E24350C19171D1B0E85AEACAB15062458CC4F07CB448DD6B1507D1F.pdf"
-      ]
+      ],
+      "faixa": "1.000 vagas, inscrições encerradas e convocação para o teste físico prevista para 21/01/2027."
     },
     {
       "id": "pcpr-andamento",
@@ -282,8 +457,9 @@
         "https://conhecimento.fgv.br/sites/default/files/concursos/edital_003_2026_pcpr_convocacao_prova_discursiva_delegado.docx-2.pdf",
         "https://conhecimento.fgv.br/sites/default/files/concursos/pcpr2026-resultado-definitivo-prova-objetiva.pdf"
       ],
-      "revisadoEm": "2026-12-27",
-      "fonteConfirmacao": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_003_2026_pcpr_convocacao_prova_discursiva_delegado.docx-2.pdf"
+      "revisadoEm": "2026-12-28",
+      "fonteConfirmacao": "https://conhecimento.fgv.br/sites/default/files/concursos/edital_003_2026_pcpr_convocacao_prova_discursiva_delegado.docx-2.pdf",
+      "faixa": "as provas de 2026 já foram aplicadas e o concurso segue nas próximas etapas."
     },
     {
       "id": "camara-plf-2026",
@@ -306,7 +482,7 @@
       "fonteNome": "Cebraspe · CD 26 PL",
       "requisitos": "Exigências e etapas conforme edital da Câmara.",
       "instituicao": "Polícia Legislativa",
-      "revisadoEm": "2026-12-27",
+      "revisadoEm": "2026-12-28",
       "fontesComplementares": [
         "https://cdn.cebraspe.org.br/concursos/CD_26_PL/arquivos/C733DEC2324DF9E79527EC287088AE55F577269C8CA99A935A8F5D78441635B0.pdf",
         "https://cdn.cebraspe.org.br/concursos/CD_26_PL/arquivos/6035C6A35DF01F637B85EBE905E8D6D7020A5F6D403540AFBCAD404F0B0344F2.pdf"
@@ -333,10 +509,11 @@
       "fonteNome": "Cebraspe · PF 25",
       "requisitos": "Nível superior e requisitos específicos de cada cargo no edital.",
       "instituicao": "PF",
-      "revisadoEm": "2026-12-27",
+      "revisadoEm": "2026-12-28",
       "fontesComplementares": [
         "https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/BF4F84FACBD885FD278879E451B9F2DC11DB2D591966D470F417FA355D7CE166.pdf"
-      ]
+      ],
+      "faixa": "o concurso de 2025 segue em andamento, sem novas inscrições."
     },
     {
       "id": "pmerj-preparacao",
@@ -347,14 +524,14 @@
       "nome": "Polícia Militar do Rio de Janeiro",
       "tipo": "militar",
       "banca": "Não informada na fonte",
-      "etapa": "Comunicado de abril informa tramitação; não confirma inscrições, vagas ou banca atuais.",
+      "etapa": "O comunicado de abril informa tramitação. Não confirma inscrições, vagas nem banca.",
       "fonte": "https://sepm.rj.gov.br/2026/04/comunicado/",
       "prazo": "Acompanhar publicação do edital",
       "vagas": "Não confirmadas neste comunicado",
       "cargos": "Soldado · preparação do processo",
       "imagem": "img/MILITAR/pmerj.webp",
-      "resumo": "A SEPM informou tramitação do processo entre a corporação e o governo. O comunicado é de abril: acompanhe novos atos no Diário Oficial, sem confundir preparação com inscrições abertas.",
-      "titulo": "PMERJ: comunicado oficial informa preparação de novo concurso",
+      "resumo": "Em abril, a SEPM informou que o processo do novo concurso de soldado tramitava entre a corporação e o governo. O portal oficial de concursos ainda não traz edital para soldado.",
+      "titulo": "PMERJ: edital para soldado segue em preparação",
       "salario": "Sem valor confirmado neste comunicado",
       "situacao": "preparacao",
       "documento": "Comunicado histórico · 06/04/2026",
@@ -363,13 +540,13 @@
       "requisitos": "Aguardar requisitos do novo edital.",
       "instituicao": "PMERJ",
       "publicadoEm": "2026-04-06",
-      "notaConferencia": "Revisão limitada ao comunicado de abril, que segue publicado. O portal de concursos da corporação não pôde ser conferido nesta revisão; consulte nele os editais de outros quadros.",
+      "notaConferencia": "O portal de concursos da SEPM lista o CFO 2027 como concurso aberto e não traz edital novo para soldado.",
       "fontesComplementares": [
         "https://concursos.sepm.rj.gov.br/"
       ],
-      "revisadoEm": "2026-12-27"
+      "revisadoEm": "2026-12-28"
     }
   ],
   "criterio": "Seleção editorial com fontes primárias. Não representa todos os concursos do Brasil. Valores são referências do edital ou da página da banca, não a tabela salarial atual da carreira.",
-  "revisadoEm": "2026-12-27"
+  "revisadoEm": "2026-12-28"
 }

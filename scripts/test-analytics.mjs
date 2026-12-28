@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const codigo = fs.readFileSync(new URL('../js/ui/analytics.js', import.meta.url), 'utf8');
 function ambiente(hostname = 'universosegpub.com.br', pathname = '/produtos.html', consentimento = true, search = '') {
-  const eventos = {}, scripts = [];
+  const eventos = {}, cliques = [], scripts = [];
   const autorizacao = { analytics: consentimento };
   const requisicoes = [];
   const window = { location: { hostname, pathname, origin: 'https://' + hostname, search },
@@ -16,7 +16,7 @@ function ambiente(hostname = 'universosegpub.com.br', pathname = '/produtos.html
     fetch: (...args) => { requisicoes.push(args); return Promise.resolve(); }, document: {
     referrer: 'https://origem.example/pagina?email=nao-transmitir#segredo',
     querySelector: () => null, createElement: () => ({}), head: { append: s => scripts.push(s) },
-    addEventListener: (nome, callback) => { eventos[nome] = callback; }
+    addEventListener: (nome, callback) => { eventos[nome] = callback; if (nome === 'click') cliques.push(callback); }
   } };
   const context = vm.createContext({ window, URL });
   vm.runInContext(codigo, context);
@@ -26,7 +26,7 @@ function ambiente(hostname = 'universosegpub.com.br', pathname = '/produtos.html
     const link = { href, closest: seletor => seletor === '.produto-card' || seletor.includes(',') ? card : null };
     eventos[tipo]?.({ type: tipo, button, target: { closest: () => link } });
   }
-  return { window, context, scripts, eventos, dados, clicar, autorizacao, requisicoes };
+  return { window, context, scripts, eventos, cliques, dados, clicar, autorizacao, requisicoes };
 }
 
 test('sem consentimento não carrega GA4, não registra acessos e não mede cliques', () => {
@@ -57,6 +57,29 @@ test('campanha conhecida identifica Google CPC após consentimento, sem enviar q
   assert.equal(config.page_location, 'https://universosegpub.com.br/');
   assert.equal(JSON.stringify(a.dados()).includes('nao-transmitir'), false);
   assert.equal(JSON.stringify(a.requisicoes).includes('usp_home_100_202610'), false);
+});
+test('visita vinda do botão de compartilhar é reconhecida, sem repassar outros parâmetros', () => {
+  const a = ambiente('universosegpub.com.br', '/artigos/concurso-pcmg.html', true, '?utm_source=whatsapp&utm_medium=compartilhar&email=nao-transmitir');
+  const config = a.dados().find(e => e[0] === 'config')[2];
+  assert.equal(config.campaign_source, 'whatsapp'); assert.equal(config.campaign_name, 'botao_compartilhar');
+  assert.equal(JSON.stringify(a.dados()).includes('nao-transmitir'), false);
+});
+test('botão de compartilhar conta o uso só com consentimento', () => {
+  const a = ambiente('universosegpub.com.br', '/artigos/concurso-pcmg.html', false), alvo = { closest: s => s === '[data-compartilhar]' ? {} : null };
+  a.cliques.forEach(ouvinte => ouvinte({ type: 'click', button: 0, target: alvo }));
+  assert.equal(a.dados().filter(e => e[1] === 'share').length, 0);
+  a.autorizacao.analytics = true;
+  a.cliques.forEach(ouvinte => ouvinte({ type: 'click', button: 0, target: alvo }));
+  const envios = a.dados().filter(e => e[1] === 'share');
+  assert.equal(envios.length, 1); assert.equal(envios[0][2].method, 'whatsapp'); assert.equal(envios[0][2].item_id, '/artigos/concurso-pcmg.html');
+});
+test('clique na barra fixa, no texto e nos itens da rotina é medido em posições separadas', () => {
+  for (const [seletor, posicao] of [['.oferta-fixa', 'oferta_fixa'], ['[data-ofertas-servico]', 'oferta_servico'], ['[data-oferta-linha]', 'oferta_texto'], ['[data-produto-ref]', 'oferta_texto'], ['.oferta-card', 'oferta_guia']]) {
+    const a = ambiente(), card = { querySelector: () => ({ textContent: 'Produto' }) };
+    const link = { href: 'https://go.hotmart.com/ABC123', closest: s => s === seletor || s.includes(',') ? card : null };
+    a.eventos.click({ type: 'click', button: 0, target: { closest: () => link } });
+    assert.ok(JSON.stringify(a.dados().find(e => e[1] === 'select_item')).includes(posicao), posicao);
+  }
 });
 test('rótulos desconhecidos ou adulterados não viram atribuição da campanha', () => {
   for (const search of ['?utm_source=google&utm_medium=cpc&utm_campaign=email@exemplo.com', '?utm_source=outro&utm_medium=cpc&utm_campaign=usp_home_100_202610']) {

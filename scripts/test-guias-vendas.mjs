@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import '../js/services/produtos-relevancia.js';
 import '../js/services/campanhas-hotmart.js';
-import { GUIAS, ANO } from './lib/guias-salariais.mjs';
+import { GUIAS, PERIODO } from './lib/guias-salariais.mjs';
 import { linhasDe, tituloGuia, descricaoGuia } from './lib/guia-salarial.mjs';
 const R = globalThis.UNISEGPUB_RELEVANCIA, { campanha } = globalThis.UNISEGPUB_CAMPANHAS;
 const ler = id => JSON.parse(fs.readFileSync(`data/remuneracao/${id}.json`, 'utf8'));
@@ -45,8 +45,8 @@ test('campanha identifica o guia pela sigla e respeita os 30 caracteres da Hotma
 });
 test('a página da PMMG, a mais visitada, mantém título, H1 e endereço', () => {
   const html = pagina(GUIAS.find(g => g.id === 'pmmg'));
-  assert.match(html, /<title>Salários PMMG 2026: tabela por posto e graduação — Universo Segurança Pública<\/title>/);
-  assert.match(html, /<h1>Salários PMMG 2026: tabela por posto e graduação<\/h1>/);
+  assert.match(html, /<title>Salários PMMG 2026\/2027: tabela por posto e graduação — Universo Segurança Pública<\/title>/);
+  assert.match(html, /<h1>Salários PMMG 2026\/2027: tabela por posto e graduação<\/h1>/);
   assert.match(html, /rel="canonical" href="https:\/\/universosegpub\.com\.br\/artigos\/salario-pmmg-2026-tabela-completa\.html"/);
 });
 test('todos os guias têm resposta, tabela inteira, ofertas identificadas e fonte', () => {
@@ -54,7 +54,7 @@ test('todos os guias têm resposta, tabela inteira, ofertas identificadas e font
   for (const g of GUIAS) {
     const d = ler(g.id), html = pagina(g), titulo = tituloGuia(g, d), descricao = descricaoGuia(g, d);
     for (const [cargo] of g.destaques) assert.ok(linhasDe(d, cargo).length, `${g.id}: ${cargo}`);
-    assert.ok(titulo.startsWith('Salários ') && titulo.includes(ANO), titulo);
+    assert.ok(titulo.startsWith('Salários ') && titulo.includes(PERIODO), titulo);
     assert.ok(descricao.length <= 160, `${g.id}: ${descricao.length}`);
     titulos.add(titulo); descricoes.add(descricao);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
@@ -80,6 +80,32 @@ test('as regras de produto carregam depois da lista de suspensos e antes dos an�
     paginas++; assert.ok(posicao('produtos-disponibilidade') >= 0 && posicao('produtos-disponibilidade') < posicao('produtos-relevancia') && posicao('produtos-relevancia') < uso, arquivo);
   }
   assert.ok(paginas >= GUIAS.length + 11, String(paginas));
+});
+test('ficha conferida mostra o que o curso traz e o que falta; com link novo, vale só o texto do painel', () => {
+  const pcmg = R.apresentar(p('https://go.hotmart.com/K105806643Y?dp=1', 'PC MG (Polícia Civil de Minas Gerais) - Investigador'), 'cursosGerais');
+  assert.equal(pcmg.titulo, 'Curso PCMG para Investigador'); assert.equal(pcmg.fatos[0], '279 aulas em vídeo, com PDFs');
+  assert.match(pcmg.motivo, /Investigador/); assert.match(pcmg.cuidado, /Raciocínio Lógico/); assert.equal(pcmg.alerta, '');
+  assert.ok(R.apresentar(p('https://go.hotmart.com/Q108086691J', 'Hiper-Estudo'), 'cursosGerais').fatos.includes('Nota 5,0 em 16 avaliações na Hotmart'));
+  const novo = R.apresentar(p('https://go.hotmart.com/CODIGONOVO', 'PC MG (Polícia Civil de Minas Gerais) - Investigador'), 'cursosGerais');
+  assert.deepEqual([novo.fatos, novo.motivo, novo.cuidado], [[], '', '']);
+});
+test('curso com nota baixa nunca é a indicação principal e aparece com o alerta', () => {
+  const baixa = p('https://go.hotmart.com/A105806523R', 'PM RJ (Polícia Militar do Rio de Janeiro) - Soldado');
+  const itens = R.selecionar({ cursosGerais: [baixa, p('https://go.hotmart.com/Q108086691J', 'Hiper-Estudo & Hiper-Inteligência', { destaque: true })], produtosFisicos: catalogo.produtosFisicos }, { inst: 'pmerj' });
+  assert.notEqual(itens[0].href, baixa.href); assert.ok(itens.some(x => x.href === baixa.href));
+  assert.match(R.apresentar(baixa, 'cursosGerais').alerta, /2,3/);
+});
+test('curso para concurso interno fica com quem já está na carreira', () => {
+  const interno = p('https://go.hotmart.com/Q105560013F', 'Curso Preparatório - SARGENTO PMESP'), base = { cursosPmesp: [interno], cursosGerais: [p('hiper', 'Hiper-Estudo', { destaque: true })], produtosFisicos: [p('bota', 'Bota tática')] };
+  assert.equal(R.selecionar(base, { inst: 'pmesp' })[0].href, 'hiper');
+  assert.equal(R.selecionar(base, { inst: 'pmesp', tema: 'militar' })[0].href, interno.href);
+});
+test('tema troca a seleção pelos itens do assunto, sem repetir o que já está na página', () => {
+  const fisicos = [p('mochila', 'Mochila tática'), p('bota', 'Coturno em couro'), p('meia', 'Meia militar'), p('moto', 'Bota motociclista'), p('organizador', 'Organizador de armário'), p('barra', 'Barra fixa para porta')];
+  const escolher = extra => R.selecionar({ produtosFisicos: fisicos }, extra).map(x => x.href);
+  assert.deepEqual(escolher({ tema: 'enxoval', limite: 4 }), ['bota', 'meia', 'organizador', 'mochila']);
+  assert.equal(escolher({ tema: 'taf', limite: 1 })[0], 'barra');
+  assert.ok(!escolher({ tema: 'enxoval', limite: 6, fora: ['bota'] }).includes('bota'));
 });
 test('loja mostra cursos antes de equipamentos', () => {
   const html = fs.readFileSync('produtos.html', 'utf8');

@@ -32,6 +32,8 @@
   function campanha() {
     try {
       const parametros = new URL(root.location.origin + root.location.pathname + (root.location.search || '')).searchParams;
+      // Links do botão de compartilhar do próprio site.
+      if (parametros.get('utm_source') === 'whatsapp' && parametros.get('utm_medium') === 'compartilhar') return { campaign_source: 'whatsapp', campaign_medium: 'compartilhar', campaign_name: 'botao_compartilhar' };
       if (parametros.get('utm_source') !== 'google' || parametros.get('utm_medium') !== 'cpc' || parametros.get('utm_campaign') !== 'usp_home_100_202610') return {};
       const dados = { campaign_source: 'google', campaign_medium: 'cpc', campaign_name: 'usp_home_100_202610' };
       const grupo = parametros.get('utm_content');
@@ -83,9 +85,13 @@
         const item = itens.find(p => identidade(p.href)?.id === produto.id);
         if (item) { if (item.ativo === false) return; titulo = item.titulo; categoria = grupo; break; }
       }
-      const card = link.closest('.usp-anuncio, .oferta-card, .produto-card, .usp-product, .usp-affiliate-card, .usp-affiliate-mobile-card');
+      const card = link.closest('.usp-anuncio, .oferta-card, .oferta-fixa, .produto-card, .usp-product, .usp-affiliate-card, .usp-affiliate-mobile-card');
       titulo = titulo || card?.querySelector('h2,h3,strong')?.textContent || card?.querySelector('img[alt]')?.alt || produto.id;
       const posicao = link.closest('.usp-anuncio') ? 'anuncio_conteudo'
+        : link.closest('.oferta-fixa') ? 'oferta_fixa'
+        : link.closest('[data-ofertas-servico]') ? 'oferta_servico'
+        : link.closest('[data-oferta-linha]') ? 'oferta_texto'
+        : link.closest('[data-produto-ref]') ? 'oferta_texto'
         : link.closest('.oferta-card') ? 'oferta_guia'
         : link.closest('.usp-affiliate-mobile-card') ? 'anuncio_mobile'
         : link.closest('.usp-affiliate-card') ? 'anuncio_lateral'
@@ -101,6 +107,12 @@
       });
     } catch { /* A medição nunca impede a abertura do produto. */ }
   }
+  /* Só a contagem de quem usou o botão; não registra para quem a pessoa enviou. */
+  function compartilhar(event) {
+    if (!root.USPConsent?.get().analytics || !event.target?.closest?.('[data-compartilhar]')) return;
+    root.gtag('event', 'share', { send_to: destino, method: 'whatsapp', content_type: 'pagina', item_id: root.location.pathname.slice(0, 100) });
+  }
+  doc.addEventListener('click', compartilhar, true);
   doc.addEventListener('click', selecionar, true);
   doc.addEventListener('auxclick', selecionar, true);
 })(window);
