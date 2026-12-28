@@ -1,6 +1,6 @@
 import { ganho } from './admin-produtos-modelo.js?v=20261228painel1';
 
-/* Cursos da Hotmart que a dona do site aprovou (data/produtos/candidatos.json) e que ainda esperam o link de
+/* Cursos da Hotmart que a pessoa dona do site aprovou (data/produtos/candidatos.json) e que ainda esperam o link de
    afiliado ou o ganho por venda. Aqui só há leitura de texto e montagem dos dados; a tela está em
    admin-aprovados.js. O ganho vai para a tabela privada do painel: nunca para o repositório, que é público, nem
    para o site. */

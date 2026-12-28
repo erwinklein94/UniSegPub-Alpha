@@ -1,5 +1,5 @@
 {
-  "sobre": "Cursos escolhidos para a loja. `aprovado` é o dia em que a dona do site aprovou: só esses aparecem no painel, em Produtos, para receber o link de afiliado. A ordem é a do pedido de afiliação. Textos escritos só com o que a página de venda informava em 'conferido_em'. A chave é o código do produto na Hotmart e `numero` é o número dele no mercado de afiliação. Uso: docs/REVISAO-PRODUTOS.md.",
+  "sobre": "Cursos escolhidos para a loja. `aprovado` é o dia em que a pessoa dona do site aprovou: só esses aparecem no painel, em Produtos, para receber o link de afiliado. A ordem é a do pedido de afiliação. Textos escritos só com o que a página de venda informava em 'conferido_em'. A chave é o código do produto na Hotmart e `numero` é o número dele no mercado de afiliação. Uso: docs/REVISAO-PRODUTOS.md.",
   "conferido_em": "2026-12-28",
   "candidatos": {
     "I106704164G": {
