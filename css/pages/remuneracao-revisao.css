@@ -62,10 +62,16 @@
 .remu-fonte-nota a { display: inline-block; margin-top: 14px; color: var(--usp-ink); text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
 html[data-theme="dark"] .remu-aviso-dados { background: #302919; color: #f1d398; }
 html[data-theme="dark"] .remu-aviso-dados[data-situacao="conferida"] { background: #17342b; color: #b6e2d2; }
+/* Tema escuro: busca, siglas e botão escolhido legíveis. */
+html[data-theme="dark"] body.usp-home .usp-remu-search { background: var(--usp-dark-page-2); border-color: var(--usp-dark-border); color: var(--usp-dark-muted); }
+html[data-theme="dark"] body.usp-home .usp-remu-badge { background: transparent; border-color: var(--usp-dark-gold); }
+html[data-theme="dark"] body.usp-home .usp-remu-toolbar :is(.usp-remu-chip-group, .usp-remu-sort) button.is-active, html[data-theme="dark"] body.usp-home .usp-remu-toolbar button.is-active small { background: var(--usp-dark-gold) !important; border-color: var(--usp-dark-gold) !important; color: #06101c !important; -webkit-text-fill-color: #06101c !important; }
 .remu-revelar { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.65,.25,1); }
 .remu-revelado, .remu-revelar:focus-within { opacity: 1; transform: none; }
 .remu-revelar:focus-within { transition: none; }
 .remu-progresso { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--usp-gold); transform: scaleX(0); transform-origin: left; z-index: 1000; pointer-events: none; }
+/* Aviso e fonte comuns a todos os cargos: só no celular, no lugar da repetição em cada linha. */
+.remu-comum { display: none; }
 @media (max-width: 900px) { .remu-section-head { display: block; } .remu-section-head > p { margin-top: 16px; max-width: 600px; } .remu-guia-grid { grid-template-columns: 1fr; } .usp-remuneracao .usp-remu-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 600px) {
   .usp-remuneracao .usp-remu-hero { padding-top: 32px; }
@@ -81,6 +87,9 @@ html[data-theme="dark"] .remu-aviso-dados[data-situacao="conferida"] { backgroun
   .usp-remuneracao .usp-remu-table td:nth-child(3)::before { content: 'Adicionais e auxílios'; display: block; font-size: 11px; color: var(--usp-muted); margin-bottom: 8px; }
   .usp-remuneracao .usp-remu-table td:nth-child(4)::before { content: 'Critério / fonte'; display: block; font-size: 11px; color: var(--usp-muted); margin-bottom: 8px; }
   .usp-remuneracao .usp-remu-value small, .usp-remuneracao .usp-remu-source small { max-width: none; }
+  .usp-remuneracao .usp-remu-table.is-nota-comum td:nth-child(3), .usp-remuneracao .usp-remu-table.is-fonte-comum td:nth-child(4) { display: none; }
+  .remu-comum:not([hidden]) { display: block; margin: 0 0 16px; padding: 16px 18px; border: 1px solid var(--usp-line); border-radius: 12px; background: var(--usp-soft); color: var(--usp-muted); font-size: 13px; line-height: 1.6; }
+  .remu-comum strong { color: var(--usp-ink); font-size: 14px; } .remu-comum p { margin: 6px 0 0; } .remu-comum small { display: block; font-size: 12px; } .remu-comum a { color: var(--usp-ink); text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { html.usp-desktop-remuneracao { scroll-behavior: auto !important; } .remu-revelar { opacity: 1; transform: none; transition: none; } }
 @media print { .remu-revelar { opacity: 1; transform: none; } .remu-progresso, .remu-atalhos { display: none; } }

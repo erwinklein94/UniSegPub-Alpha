@@ -35,6 +35,10 @@ for(const [nome,conteudo] of Object.entries({DESTAQUES:secoes,DIRETORIO:diretori
 }
 const resumo=resumoConcursos(dados.itens,dados.revisadoEm,instante);
 for(const [id,valor] of Object.entries({'concurso-total':resumo.total,'concurso-abertas':resumo.abertas,'concurso-vagas':resumo.vagas.toLocaleString('pt-BR'),'concurso-andamento':resumo.andamento})) html=html.replace(new RegExp(`(id="${id}">)[^<]*`),(_m,inicio)=>inicio+valor);
+/* Data da conferência e total: os mesmos do arquivo de destaques, em todos os pontos da página. */
+html=html.replace(/(Seleção editorial conferida em <time datetime=")[^"]*(">)[^<]*/,(_m,a,b)=>a+dados.revisadoEm+b+data(dados.revisadoEm))
+  .replace(/(A seleção abaixo foi conferida em |Seleção editorial revisada em )\d{2}\/\d{2}\/\d{4}/g,(_m,texto)=>texto+data(dados.revisadoEm))
+  .replace(/\d+ (concursos nesta seleção editorial\.)/,(_m,texto)=>resumo.total+' '+texto);
 const head=html.indexOf('<head>'),body=html.indexOf('<body '),main=html.indexOf('  <main '),afterMain=html.indexOf('  </main>')+'  </main>'.length,end=html.lastIndexOf('</body>');
 const pre=html.slice(body,main).replace(/\n+$/,'\n');
 const partes={head:html.slice(head,body),'pre-main':pre,main:html.slice(body+pre.length,main)+html.slice(main,afterMain),'post-main':html.slice(afterMain,end)};

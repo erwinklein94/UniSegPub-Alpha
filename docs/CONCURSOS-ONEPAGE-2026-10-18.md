@@ -1,5 +1,7 @@
 # Concursos — revisão de 18/10/2026
 
+> Atualização de 28/12/2026: a seleção abaixo é a de outubro. A atual está em `data/concursos/destaques.json`, que também alimenta a faixa "Concurso" dos guias de salário (campo `faixa`) e o link para a página do concurso (campo `pagina`). As datas de conferência da página saem do campo `revisadoEm`. Veja "Onde editar" em `docs/SEO.md`.
+
 ## Página
 
 Nova apresentação alinhada à home e à remuneração: hero, navegação interna, indicadores que acompanham filtros, seções de inscrições, andamento e preparação, capas com brasões, fontes expansíveis, diretório por UF, guia e perguntas frequentes. Conteúdo estático disponível sem JavaScript. Respeita movimento reduzido, foco pelo teclado e impressão.

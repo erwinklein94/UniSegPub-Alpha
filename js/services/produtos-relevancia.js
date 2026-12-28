@@ -77,12 +77,13 @@
   /* O que a página de venda informava em 28/12/2026. A chave é o código do link: se o link mudar no
      painel, a ficha deixa de aparecer. `nota` = [média, avaliações] e só é mostrada com 5 avaliações
      ou mais. `baixa` tira o curso da indicação principal. `interno` é concurso para quem já é policial.
-     `tambem` lista as instituições vizinhas em que o curso ainda faz sentido. */
+     `tambem` lista as instituições vizinhas em que o curso ainda faz sentido. `chamada` diz em poucas
+     palavras o que é o produto, quando o nome não diz: vai na linha do texto e na barra do celular. */
   const FICHAS = {
     k105806643y: { tambem: ['pmmg', 'ppmg', 'bmmg'], motivo: 'Feito para Investigador da Polícia Civil de Minas. Os módulos cobrem matérias que somaram 60 das 70 questões da última prova.',
       fatos: ['279 aulas em vídeo, com PDFs', 'Lei Orgânica da PCMG, Medicina Legal e Criminologia', 'Bônus com aulas de TAF', '1 ano de acesso, certificado e 7 dias de garantia'],
       cuidado: 'Não vimos módulo de Raciocínio Lógico nem de legislação extravagante. Pergunte se o conteúdo será atualizado quando sair o novo edital.' },
-    q108086691j: { motivo: 'Ensina a estudar: foco, anotações, revisões e memorização. Serve para qualquer edital, mesmo antes de ele sair.',
+    q108086691j: { chamada: 'Curso que ensina a estudar', motivo: 'Ensina a estudar: foco, anotações, revisões e memorização. Serve para qualquer edital, mesmo antes de ele sair.',
       fatos: ['145 aulas (22 horas)', 'Exercícios e um calendário de revisões', 'Acesso vitalício, certificado e 7 dias de garantia'], nota: [5, 16],
       cuidado: 'É um curso de método. Ele não traz as matérias da prova.' },
     a105806523r: { tambem: ['bmrj'], motivo: 'Curso para Soldado da PMERJ, com as matérias da prova, simulado e aulas de TAF.', baixa: true,
@@ -189,7 +190,7 @@
       : nomeLoja === 'Hotmart' ? (grupo === 'curso' ? 'Ver aulas e preço' : 'Ver conteúdo e preço') : nomeLoja === 'Shopee' ? 'Ver preço na Shopee' : 'Ver preço na loja';
     const nota = f?.nota && f.nota[1] >= 5 ? [`Nota ${f.nota[0].toLocaleString('pt-BR', { minimumFractionDigits: 1 })} em ${f.nota[1]} avaliações na Hotmart`] : [];
     return { tipo: grupo, rotulo: ROTULOS[grupo], loja: nomeLoja, titulo: NOMES[produto.titulo] || produto.titulo || 'Produto', cta,
-      motivo: f?.motivo || '', fatos: f ? [...f.fatos.slice(0, 1), ...nota, ...f.fatos.slice(1)] : [], cuidado: f?.cuidado || '', alerta: f?.baixa ? f.cuidado : '' };
+      chamada: f?.chamada || '', motivo: f?.motivo || '', fatos: f ? [...f.fatos.slice(0, 1), ...nota, ...f.fatos.slice(1)] : [], cuidado: f?.cuidado || '', alerta: f?.baixa ? f.cuidado : '' };
   }
   const interno = produto => Boolean(ficha(produto)?.interno) || /concursos? internos?/.test(texto(produto));
   /* Quanto maior, mais perto do topo. Produto de outra instituição não é oferecido fora dela. */

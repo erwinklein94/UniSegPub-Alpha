@@ -15,6 +15,7 @@
 .vitrine-categorias button { color: var(--usp-muted); background: var(--usp-bg); border: 1px solid var(--usp-line); border-radius: 999px; padding: 12px 18px; font: 600 12px var(--usp-sans); cursor: pointer; transition: background .2s,border-color .2s; }
 .vitrine-categorias button:hover { border-color: var(--usp-gold); }
 .vitrine-categorias button.is-active { background: var(--usp-ink); border-color: var(--usp-ink); color: var(--usp-bg); }
+html[data-theme="dark"] body.usp-home.usp-produtos .vitrine-categorias button.is-active { background: #d4b44d !important; border-color: #d4b44d !important; color: #102034 !important; -webkit-text-fill-color: #102034 !important; }
 .vitrine-toolbar { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 18px; padding: 22px; border: 1px solid var(--usp-line); border-radius: 14px; background: var(--usp-soft); align-items: end; }
 .vitrine-toolbar label { display: grid; gap: 9px; min-width: 0; margin: 0; }
 .vitrine-toolbar label > span { color: var(--usp-muted); font: 600 11px var(--usp-sans); letter-spacing: 0; text-transform: none; }

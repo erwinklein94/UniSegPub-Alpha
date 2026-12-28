@@ -1,5 +1,8 @@
 /* Conteúdo dos guias de salário. Os valores vêm sempre de data/remuneracao/<id>.json:
    aqui ficam só nomes, textos e quais linhas da tabela aparecem no resumo do topo.
+   fora: opcional; diz em linguagem simples o que não entra nos valores, quando a nota da tabela é técnica demais.
+   ordenar: opcional; true põe as linhas em ordem de valor dentro de cada cargo, quando a fonte vem fora de ordem.
+   edital: opcional; id de outra instituição em editais.mjs, quando a entrada é pelo concurso dela (bombeiros de SP: pmesp).
    destaques: [linha, rótulo]. A linha é o cargo exato; com * no fim, vale o começo do cargo (vira faixa). */
 import { NOVOS_ARTIGOS } from './novos-artigos-20261025.mjs';
 /* ANO é o da tabela; PERIODO vai nos títulos, para atender também quem já busca o ano seguinte.
@@ -32,6 +35,16 @@ export const GUIAS = [
   destaques:[['Soldado PM de 2ª Classe','Soldado de 2ª classe'],['Soldado PM de 1ª Classe','Soldado de 1ª classe'],['2º Tenente PM','2º tenente'],['Coronel PM','Coronel']]},
  {id:'pcsp',titulo:'PCSP',eixo:'cargo e classe',de:'da PCSP',nome:'Polícia Civil do Estado de São Paulo',quem:PC,...antigo('pcsp'),
   destaques:[['Investigador de Polícia de 3ª Classe','Investigador e escrivão · 3ª classe'],['Investigador de Polícia de Classe Especial','Investigador e escrivão · classe especial'],['Delegado de Polícia de 3ª Classe','Delegado · 3ª classe'],['Delegado de Polícia de Classe Especial','Delegado · classe especial']]},
+ {id:'bmsp',edital:'pmesp',arquivo:'salario-cbpmesp-2026-tabela-completa.html',titulo:'Bombeiros SP (CBPMESP)',eixo:'posto e graduação',de:'do CBPMESP',nome:'Corpo de Bombeiros da Polícia Militar de São Paulo',quem:BM,
+  destaques:[['Soldado PM de 2ª Classe','Soldado de 2ª classe'],['Soldado PM de 1ª Classe','Soldado de 1ª classe'],['2º Tenente PM','2º tenente'],['Coronel PM','Coronel']],
+  texto:'Em São Paulo, os bombeiros fazem parte da Polícia Militar. Por isso, um bombeiro recebe pela mesma tabela de um policial militar do mesmo posto, com os nomes de cargo da PM. A diferença pode vir da insalubridade, que depende da atividade e não está incluída aqui.',
+  contexto:'O valor de cada linha soma o salário-base, o RETP (parcela do regime especial de trabalho policial) e a representação, quando há. O edital de soldado de 2024 fazia outra conta: incluía a insalubridade, de R$ 785,67, para chegar a R$ 4.852,21. Por isso, confira o que entra no total antes de comparar um edital com esta tabela.',
+  faq:[['Tem concurso só para bombeiro em São Paulo?','Para soldado, a entrada é pelo concurso da Polícia Militar. O edital de soldado que lemos não separa vagas para o Corpo de Bombeiros. A ida para os bombeiros acontece depois, dentro da própria PM, conforme as vagas e as regras internas.']]},
+ {id:'ppsp',titulo:'Polícia Penal SP (PPSP)',eixo:'nível e categoria',de:'da PPSP',nome:'Polícia Penal de São Paulo',quem:PP,
+  destaques:[['Policial Penal - Nível I, Categoria Ingresso','Nível I · categoria de ingresso'],['Policial Penal - Nível II, Categoria A','Nível II · categoria A'],['Policial Penal - Nível IV, Categoria A','Nível IV · categoria A'],['Policial Penal - Nível VII, Categoria C','Nível VII · categoria C']],
+  texto:'A carreira da Polícia Penal de São Paulo tem sete níveis. O primeiro reúne a categoria de ingresso e a categoria A; do segundo ao sétimo, são três categorias, de A a C. A tabela vale desde julho de 2025, e não encontramos reajuste de 2026 para ela.',
+  contexto:'Os subsídios são da Lei Complementar 1.416/2024, com a redação da Lei Complementar 1.425/2025. Insalubridade, bonificação por resultados, diária por jornada extra (DEJEP) e funções de chefia são pagas à parte e não foram somadas. O concurso aberto em 2025 oferece 1.100 vagas: acompanhe as etapas no Diário Oficial do Estado.',
+  fontes:[['Agência SP · concurso da Polícia Penal com 1,1 mil vagas','https://www.agenciasp.sp.gov.br/seguranca-publica/concurso-da-policia-penal-de-sp-para-11-mil-vagas-tem-inscricoes-prorrogadas-ate-dia-22-de-dezembro/']]},
  // Rio de Janeiro
  {id:'pmerj',arquivo:'salario-pmerj-2026-tabela-completa.html',titulo:'PMERJ',eixo:'posto e graduação',de:'da PMERJ',nome:'Polícia Militar do Rio de Janeiro',quem:PM,publicado:'2026-05-12',
   desc:'Veja as referências salariais da Polícia Militar do Rio de Janeiro por posto e graduação, com composição, condições e fontes para conferência.',
@@ -83,6 +96,10 @@ export const GUIAS = [
   destaques:[['Agente da Autoridade Policial Classe I','Agente da autoridade policial · classe I'],['Agente da Autoridade Policial Classe VIII','Agente da autoridade policial · classe VIII'],['Delegado de Polícia Substituto','Delegado substituto'],['Delegado de Polícia Entrância Especial','Delegado · entrância especial']],
   texto:'A Polícia Civil catarinense separa os delegados, organizados por entrância, do grupo dos agentes da autoridade policial, que reúne oito classes. As duas escalas são independentes: a classe VIII dos agentes não é um degrau para chegar à carreira de delegado, que tem concurso próprio.',
   contexto:'A tabela usa os subsídios de abril de 2026, com todas as etapas do reajuste da Lei Complementar 872/2025. A classe em que cada cargo ingressa depende da lei da carreira e do edital. Alimentação e outras indenizações não foram incluídas.'},
+ {id:'bmsc',arquivo:'salario-cbmsc-2026-tabela-completa.html',titulo:'Bombeiros SC (CBMSC)',eixo:'posto e graduação',de:'do CBMSC',nome:'Corpo de Bombeiros Militar de Santa Catarina',quem:BM,
+  destaques:[['Soldado de 3ª Classe','Soldado de 3ª classe'],['Soldado de 1ª Classe','Soldado de 1ª classe'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
+  texto:'O bombeiro militar de Santa Catarina entra na tabela como soldado de 3ª classe e passa pela 2ª e pela 1ª antes de cabo. No curso de oficiais, o aluno recebe o mesmo subsídio de aspirante nos quatro períodos, valor maior que o de subtenente.',
+  contexto:'A lei é a mesma dos policiais militares do estado: a Lei Complementar 765/2020, com os ajustes de 2021 e 2025. O reajuste de 21,5% foi dividido em três parcelas, a última em abril de 2026, e já está nos valores. Auxílio-alimentação e vantagens pessoais são pagos à parte.'},
  // Rio Grande do Sul
  {id:'pmrs',arquivo:'salario-brigada-militar-rs-2026-tabela-completa.html',titulo:'Brigada Militar RS',eixo:'posto e graduação',de:'da Brigada Militar',nome:'Brigada Militar do Rio Grande do Sul',quem:PM,
   destaques:[['Soldado de Primeira Classe — nível II na referência do guia','Soldado de primeira classe · nível II'],['Soldado — nível I na referência do guia','Soldado · nível I'],['Capitão','Capitão'],['Coronel','Coronel']],
@@ -106,6 +123,25 @@ export const GUIAS = [
   destaques:[['Agente de Polícia — 3ª classe I','Agente, escrivão e papiloscopista · 3ª classe, padrão I'],['Agente de Polícia — Especial','Agente, escrivão e papiloscopista · classe especial'],['Delegado de Polícia — Substituto','Delegado substituto'],['Delegado de Polícia — 1ª classe','Delegado · 1ª classe']],
   texto:'Agente, escrivão e papiloscopista da Polícia Civil de Goiás seguem a mesma escala de subsídio, com três classes de três padrões e a classe especial. A carreira de delegado tem tabela separada, que começa na posição de substituto.',
   contexto:'Os valores têm efeitos a partir de julho de 2026, conforme as Leis 24.401 e 24.406/2026, e já incluem a revisão geral. O padrão II da classe especial de delegado depende dos requisitos de progressão. Quadros transitórios de outros cargos não entraram neste recorte.'},
+ // Mato Grosso
+ {id:'pmmt',titulo:'PMMT',eixo:'posto e graduação',de:'da PMMT',nome:'Polícia Militar de Mato Grosso',quem:PM,
+  destaques:[['ALUNO SOLDADO LC 541/2014 — *','Aluno soldado'],['SOLDADO LC 541/2014 — *','Soldado'],['SEGUNDO TENENTE LC 541/2014 — *','2º tenente'],['CORONEL LC 541/2014 — *','Coronel']],
+  texto:'Na Polícia Militar de Mato Grosso, cada posto ou graduação tem três referências, de N-001 a N-003. Entre os soldados, a diferença da primeira para a última é grande; nos outros postos, é pequena. O aluno soldado tem um valor próprio durante o curso.',
+  contexto:'Os números são da tabela da Secretaria de Planejamento e Gestão do estado, para jornada de 40 horas, em vigor desde janeiro de 2026. A revisão da Lei 13.220/2026 já está neles: não some o percentual outra vez. Auxílios, funções comissionadas, vantagens pessoais e indenizações ficaram de fora.'},
+ {id:'pcmt',titulo:'PCMT',eixo:'cargo e referência',de:'da PCMT',nome:'Polícia Civil de Mato Grosso',quem:PC,
+  destaques:[['INVESTIGADOR DE POLICIA/LC344/407 — referência A-001 (40H)','Investigador e escrivão · A-001'],['INVESTIGADOR DE POLICIA/LC344/407 — referência E-010 (40H)','Investigador e escrivão · E-010'],['DELEGADO DE POLICIA SUBST LC575/2016 — referência A-000 (40H)','Delegado substituto'],['DELEGADO DE POLICIA — referência E-000 (40H)','Delegado · E-000']],
+  texto:'Investigador e escrivão da Polícia Civil de Mato Grosso têm a mesma grade, com 40 referências cada um. Elas combinam uma letra (A, B, C ou E) e um número de 1 a 10: a menor é A-001 e a maior, E-010. Delegado tem tabela separada, que começa no cargo de substituto.',
+  contexto:'Subir de letra nem sempre quer dizer ganhar mais na hora: a referência C-001 vale um pouco menos que a B-010, e a E-001, um pouco menos que a C-010. Os subsídios são para jornada de 40 horas, em vigor desde janeiro de 2026, com a revisão da Lei 13.220/2026 incluída. Auxílios e vantagens pessoais não entram na conta.'},
+ // Mato Grosso do Sul
+ {id:'pmms',titulo:'PMMS',eixo:'posto e nível',de:'da PMMS',nome:'Polícia Militar de Mato Grosso do Sul',quem:PM,
+  fora:'Auxílios, vantagens pessoais e descontos não estão somados.',
+  destaques:[['Soldado — Com acordo, nível I','Soldado · com acordo, nível I'],['Soldado — Sem acordo, nível I','Soldado · sem acordo, nível I'],['2º Tenente — Com acordo, nível I','2º tenente · com acordo, nível I'],['Coronel — Com acordo, nível VII','Coronel · com acordo, nível VII']],
+  texto:'A lei da Polícia Militar de Mato Grosso do Sul publica dois quadros para os mesmos postos, com acordo e sem acordo, e a diferença entre eles é grande. O enquadramento segue a lei e não é uma escolha de quem consulta. Antes de fazer planos, confirme no edital qual deles vale para a sua turma.',
+  contexto:'Cada quadro vai do nível I ao VII, mas nem todo posto usa todos: major e tenente-coronel começam no nível III, e coronel, no IV. Os valores partem da Lei Complementar 335/2024 e já incluem as revisões de 5,06%, de maio de 2025, e de 3,81%, de abril de 2026. Auxílios e vantagens pessoais não foram somados.'},
+ {id:'pcms',titulo:'PCMS',eixo:'cargo e classe',de:'da PCMS',nome:'Polícia Civil de Mato Grosso do Sul',quem:PC,ordenar:true,
+  destaques:[['Investigador de Polícia Judiciária — Terceira, referência 1, nível I','Investigador e escrivão · 3ª classe'],['Investigador de Polícia Judiciária — Especial, referência 7, nível VII','Investigador e escrivão · classe especial'],['Delegado de Polícia — Terceira, nível I','Delegado · 3ª classe'],['Delegado de Polícia — Especial, nível VII','Delegado · classe especial']],
+  texto:'Na Polícia Civil de Mato Grosso do Sul, o valor de investigador e escrivão depende de três coisas: classe, referência e nível. São 49 combinações por cargo, da terceira classe à especial. Perito criminal e delegado têm tabelas próprias, com valores iniciais maiores.',
+  contexto:'As revisões de maio de 2025 e abril de 2026 já estão nos números. A quarta classe de delegado continua na lei para quem já estava nela, mas não é a de ingresso, e por isso o resumo começa na terceira. O abono salarial não foi somado. Para comparar dois cargos, use a mesma classe, a mesma referência e o mesmo nível.'},
  // Tocantins
  {id:'pmto',titulo:'PMTO',eixo:'posto, graduação e referência',de:'da PMTO',nome:'Polícia Militar do Tocantins',quem:PM,
   destaques:[['ALUNO PRAÇA','Aluno praça'],['SOLDADO — *','Soldado'],['SEGUNDO TENENTE — *','2º tenente'],['CORONEL — *','Coronel']],
@@ -163,6 +199,44 @@ export const GUIAS = [
   destaques:[['Investigador de Polícia - Classe A','Investigador, escrivão e papiloscopista · classe A'],['Investigador de Polícia - Classe Especial','Investigador, escrivão e papiloscopista · classe especial'],['Delegado de Polícia - Classe A','Delegado · classe A'],['Delegado de Polícia - Classe Especial','Delegado · classe especial']],
   texto:'Investigador, escrivão e papiloscopista da Polícia Civil do Pará têm a mesma remuneração em cada classe. São cinco posições, da classe A à especial. A carreira de delegado usa as mesmas classes, com valores próprios.',
   contexto:'A tabela de abril de 2026 traz o total do grupo Polícia Civil da ativa para jornada de 30 horas semanais. Auxílio-alimentação, diárias e vantagens pessoais não foram somados. O quadro em extinção tem composição diferente e não está aqui.'},
+ // Piauí
+ {id:'pmpi',titulo:'PMPI',eixo:'posto e graduação',de:'da PMPI',nome:'Polícia Militar do Piauí',quem:PM,
+  destaques:[['Soldado','Soldado'],['Cabo','Cabo'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
+  texto:'A Polícia Militar do Piauí tem um único subsídio para cada posto ou graduação, sem níveis nem faixas. A tabela é curta: são 12 valores, do soldado ao coronel. A promoção de soldado a cabo quase não muda o salário; os aumentos maiores aparecem entre os oficiais.',
+  contexto:'Os valores são do Anexo I da Lei 8.941/2026, em vigor desde abril de 2026, e valem também para os bombeiros militares do estado. O reajuste geral de 5,6% dos servidores do Piauí não se soma a esta tabela. Auxílios, adicionais, gratificações e indenizações ficaram de fora.'},
+ {id:'pcpi',titulo:'PCPI',eixo:'cargo e classe',de:'da PCPI',nome:'Polícia Civil do Piauí',quem:PC,ordenar:true,
+  destaques:[['Oficial Investigador de Polícia — 4ª classe','Oficial investigador · 4ª classe'],['Oficial Investigador de Polícia — Especial','Oficial investigador · classe especial'],['Delegado — 4ª classe','Delegado · 4ª classe'],['Delegado — Especial','Delegado · classe especial']],
+  texto:'No Piauí, o cargo de investigação da Polícia Civil se chama oficial investigador de polícia. Todos os cargos da tabela têm cinco classes, da 4ª à especial. Atenção se você leu o edital de 2025: ele informa R$ 7.210,48 para o cargo, valor anterior à lei de 2026.',
+  contexto:'Os subsídios são dos Anexos III a V da Lei 8.941/2026, em vigor desde abril de 2026. A 4ª classe é a de menor valor. Perito criminal, médico-legista e odontolegista têm a mesma tabela entre si. Auxílios e vantagens pessoais não foram somados.'},
+ // Rio Grande do Norte
+ {id:'pmrn',titulo:'PMRN',eixo:'posto e graduação',de:'da PMRN',nome:'Polícia Militar do Rio Grande do Norte',quem:PM,
+  fora:'Auxílios, funções comissionadas e pagamentos por decisão judicial não estão somados. As outras duas colunas de valores da planilha do governo também ficaram de fora.',
+  destaques:[['ALUNO SOLDADO — *','Aluno soldado'],['SOLDADO — *','Soldado'],['SEGUNDO TENENTE — *','2º tenente'],['CORONEL — *','Coronel']],
+  texto:'Na Polícia Militar do Rio Grande do Norte, cada posto ou graduação tem dez níveis, de I a X. Durante o curso, o aluno soldado recebe um valor bem menor que o de soldado formado. Veja os dois antes de pedir demissão de outro emprego.',
+  contexto:'A fonte é a planilha de abril de 2026 publicada pelo governo do estado. Usamos só a coluna do valor principal, para jornada de 40 horas, e deixamos de fora as outras colunas, as funções comissionadas e os pagamentos por decisão judicial. O curso de oficiais tem uma referência para cada ano, também com dez níveis.'},
+ {id:'pcrn',titulo:'PCRN',eixo:'cargo e classe',de:'da PCRN',nome:'Polícia Civil do Rio Grande do Norte',quem:PC,ordenar:true,
+  fora:'Auxílios, funções comissionadas e pagamentos por decisão judicial não estão somados. As outras duas colunas de valores da planilha do governo também ficaram de fora.',
+  destaques:[['AGENTE DE POLICIA — nível CL SUB','Agente e escrivão · substituto'],['AGENTE DE POLICIA — nível CL ESP','Agente e escrivão · classe especial'],['DELEGADO DE POLICIA — nível CL SUB','Delegado · substituto'],['DELEGADO DE POLICIA — nível CL SEN','Delegado · classe sênior']],
+  texto:'Cuidado com o número das classes na Polícia Civil do Rio Grande do Norte: ele cresce junto com a carreira. Depois de substituto vem a 1ª classe, e a especial só chega depois da 5ª. Em muitos estados a ordem é a contrária. Agente e escrivão têm a mesma tabela.',
+  contexto:'Os valores são da planilha de abril de 2026 publicada pelo governo do estado, para jornada de 40 horas. O último edital que conferimos, de 2020, informava R$ 4.731,91 para agente e escrivão substituto; a tabela atual começa acima disso. Entre os delegados, não há 5ª classe, e a última é a sênior. Auxílios e pagamentos por decisão judicial não foram somados.'},
+ // Sergipe
+ {id:'pmse',titulo:'PMSE',eixo:'posto e graduação',de:'da PMSE',nome:'Polícia Militar de Sergipe',quem:PM,
+  destaques:[['Soldado 3ª classe','Soldado de 3ª classe'],['Soldado 1ª classe','Soldado de 1ª classe'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
+  texto:'A Polícia Militar de Sergipe tem três classes de soldado. A 3ª é a primeira da tabela e a 1ª, a mais alta. O maior aumento vem logo na passagem da 3ª para a 2ª classe. Veja as três linhas antes de calcular quanto você vai ganhar.',
+  contexto:'Os subsídios são do Anexo I da Lei Complementar 453/2026, em vigor desde abril de 2026. O Anexo II da mesma lei trata de uma ajuda paga por convocação, que não é salário mensal e não foi somada. Auxílios e vantagens pessoais também ficaram de fora.'},
+ {id:'pcse',titulo:'PCSE',eixo:'cargo e classe',de:'da PCSE',nome:'Polícia Civil de Sergipe',quem:PC,ordenar:true,
+  destaques:[['Oficial Investigador de Polícia Substituto','Oficial investigador · substituto'],['Oficial Investigador de Polícia de Classe Especial','Oficial investigador · classe especial'],['Delegado de Polícia Substituto','Delegado · substituto'],['Delegado de Polícia de Classe Especial','Delegado · classe especial']],
+  texto:'Na Polícia Civil de Sergipe, a tabela atual traz o cargo de oficial investigador de polícia, que começa como substituto e segue da 3ª classe à especial. O último edital que conferimos, de 2021, era para agente e escrivão e informava R$ 4.500,00. Hoje a tabela já começa acima disso.',
+  contexto:'Os valores são das Leis 9.933/2026 e 9.936/2026, em vigor desde abril de 2026. A parcela de periculosidade e a alimentação têm regras próprias e não estão na tabela, então o contracheque pode trazer um total maior. Delegado passa pelas mesmas cinco etapas, com valores próprios.'},
+ // Rondônia
+ {id:'pmro',titulo:'PMRO',eixo:'posto e graduação',de:'da PMRO',nome:'Polícia Militar de Rondônia',quem:PM,
+  destaques:[['Soldado','Soldado'],['Cabo','Cabo'],['Segundo-Tenente','2º tenente'],['Coronel','Coronel']],
+  texto:'Em Rondônia, a mesma tabela de soldo vale para a Polícia Militar e para o Corpo de Bombeiros. O adicional de formação já foi incorporado ao soldo e não se soma outra vez. Entre as praças, o maior aumento está na passagem de 1º sargento a subtenente.',
+  contexto:'Os valores são da coluna de janeiro de 2026 da Lei 5.695/2023, com a redação da Lei 6.165/2025. A tabela mostra somente o soldo: a compensação orgânica, os auxílios e as vantagens pessoais são pagos à parte. O último edital que conferimos, de 2022, era para oficial e exigia diploma em Direito.'},
+ {id:'pcro',titulo:'PCRO',eixo:'cargo e classe',de:'da PCRO',nome:'Polícia Civil de Rondônia',quem:PC,
+  destaques:[['Agente de Polícia — 1ª','Agente e escrivão · 1ª classe'],['Agente de Polícia — Especial','Agente e escrivão · classe especial'],['Delegado de Polícia — 1ª','Delegado · 1ª classe'],['Delegado de Polícia — Especial','Delegado · classe especial']],
+  texto:'Na Polícia Civil de Rondônia, a 1ª classe é a de menor valor e a especial, a última. Agente, escrivão e datiloscopista têm a mesma tabela. Os números são o vencimento básico, que é só uma parte do pagamento. O edital de 2022 informava R$ 5.083,00 para agente e escrivão.',
+  contexto:'Os valores são do Anexo Único da Lei 1.041/2002, na coluna de janeiro de 2026. A lista inclui cargos em extinção e um cargo transformado, que seguem na tabela para quem já está neles. Auxílios e vantagens pessoais não foram somados.'},
  // Maranhão e Paraíba
  {id:'pmma',titulo:'PMMA',eixo:'posto e graduação',de:'da PMMA',nome:'Polícia Militar do Maranhão',quem:PM,
   destaques:[['Soldado','Soldado'],['Cabo','Cabo'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
@@ -171,5 +245,10 @@ export const GUIAS = [
  {id:'pmpb',titulo:'PMPB',eixo:'posto e graduação',de:'da PMPB',nome:'Polícia Militar da Paraíba',quem:PM,
   destaques:[['Soldado','Soldado'],['Cabo','Cabo'],['2º Tenente','2º tenente'],['Coronel','Coronel']],
   texto:'A tabela da Polícia Militar da Paraíba mostra um total de referência: soldo, habilitação, anuênio e auxílio-alimentação. O anuênio depende do tempo de serviço, e por isso dois militares da mesma graduação podem receber valores diferentes.',
-  contexto:'Os valores vêm da Medida Provisória 355/2026, Anexo VII, com vigência em janeiro. O auxílio-alimentação de R$ 600,00 já está incluído e não deve ser somado outra vez. A Bolsa Especial de Atividade Militar e as vantagens individuais ficaram de fora.'}
+  contexto:'Os valores vêm da Medida Provisória 355/2026, Anexo VII, com vigência em janeiro. O auxílio-alimentação de R$ 600,00 já está incluído e não deve ser somado outra vez. A Bolsa Especial de Atividade Militar e as vantagens individuais ficaram de fora.'},
+ {id:'pcpb',titulo:'PCPB',eixo:'cargo e classe',de:'da PCPB',nome:'Polícia Civil da Paraíba',quem:PC,
+  fora:'Parcelas que dependem da situação de cada servidor. O total de investigador, escrivão e cargos da mesma grade já tem vencimento, risco de vida, representação e R$ 600,00 de alimentação. No regime de subsídio do delegado, a alimentação não está incluída.',
+  destaques:[['Investigador — 4ª Classe, nível 01','Investigador e escrivão · 4ª classe'],['Investigador — Classe Especial, nível 05','Investigador e escrivão · classe especial'],['Delegado — 4ª Classe, nível I — regime de subsídio','Delegado · 4ª classe, em subsídio'],['Delegado — Especial, nível V — regime de subsídio','Delegado · classe especial, em subsídio']],
+  texto:'Na Polícia Civil da Paraíba, o valor de investigador e escrivão já é o total de referência: soma vencimento, risco de vida, representação e R$ 600,00 de alimentação. Não some essas parcelas outra vez. A carreira tem cinco classes, da 4ª à especial, com cinco níveis em cada uma.',
+  contexto:'Delegado aparece em dois regimes, de subsídio e de remuneração, que a Medida Provisória 355/2026 mantém em tabelas separadas. Um não se soma ao outro, e só o de remuneração inclui a alimentação. Olhe o nome do regime antes de comparar os valores.'}
 ].map(g => ({ publicado: '2026-12-28', arquivo: `salario-${g.id}-2026-tabela-completa.html`, ...g }));

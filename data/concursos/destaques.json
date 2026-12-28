@@ -429,6 +429,33 @@
       "faixa": "1.000 vagas, inscrições encerradas e convocação para o teste físico prevista para 21/01/2027."
     },
     {
+      "id": "pcma-2026",
+      "uf": "MA",
+      "cor": "civil",
+      "inst": "pcma",
+      "nome": "Polícia Civil do Maranhão",
+      "tipo": "civil",
+      "banca": "Cebraspe",
+      "etapa": "Provas aplicadas em 06/12/2026. Resultado final da objetiva e provisório da discursiva previsto para 07/01/2027.",
+      "fonte": "https://www.cebraspe.org.br/concursos/pc_ma_26_investigador",
+      "prazo": "Inscrições encerradas em 24/08/2026",
+      "vagas": "357 + 714 CR",
+      "cargos": "Oficial investigador de polícia",
+      "imagem": "img/CIVIL/pcma.webp",
+      "resumo": "As provas foram aplicadas em 6 de dezembro e os gabaritos preliminares já saíram. O edital prevê para 7 de janeiro o resultado final da prova objetiva e o provisório da redação. Depois vêm exames médicos, teste físico, avaliação psicológica e investigação social.",
+      "salario": "R$ 6.514,30 no edital",
+      "situacao": "andamento",
+      "documento": "Edital nº 1 · 13/07/2026",
+      "fonteNome": "Cebraspe · PC MA 26 Investigador",
+      "requisitos": "Nível superior em qualquer área e CNH de categoria B.",
+      "instituicao": "PCMA",
+      "revisadoEm": "2026-12-28",
+      "fontesComplementares": [
+        "https://cdn.cebraspe.org.br/concursos/PC_MA_26_INVESTIGADOR/arquivos/AAED06B47981545300F40651E70CBB8BE7667FB9484DF6A09CC437F80DBEC4AB.pdf"
+      ],
+      "faixa": "357 vagas para oficial investigador, provas aplicadas e resultado da objetiva previsto para 07/01/2027."
+    },
+    {
       "id": "pcpr-andamento",
       "uf": "PR",
       "cor": "civil",

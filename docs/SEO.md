@@ -76,3 +76,61 @@ Search Console, por página e consulta.
 - Depois de mudar: `node scripts/build-editorial.mjs`,
   `node scripts/build-home.mjs`, `node scripts/build-concursos.mjs`,
   `python3 scripts/build-static-pages.py --sync` e `npm test`.
+
+# Terceira etapa — 28/12/2026: ofertas, concursos e compartilhamento
+
+## O que mudou
+
+- 54 guias de salário e 8 páginas para quem já está se preparando: cinco
+  concursos, teste físico, prova e enxoval do curso de formação.
+- Títulos com o período 2026/2027. Os endereços não mudaram.
+- Uma imagem própria por página para WhatsApp, redes e Google Discover, com
+  `max-image-preview:large` em todas as páginas públicas.
+- Aviso automático ao Bing e aos outros buscadores do IndexNow a cada
+  publicação. O Google não usa o IndexNow: para ele valem o sitemap e o Search
+  Console.
+
+## Onde editar
+
+| O quê | Arquivo |
+|---|---|
+| Guias de salário (textos e destaques) | `scripts/lib/guias-salariais.mjs` |
+| Editais lidos: prova, teste físico, banca | `scripts/lib/editais.mjs` |
+| Páginas de concurso, teste físico, prova e enxoval | `scripts/lib/paginas-concurso.mjs` |
+| Prazos da página Concursos e da faixa nos guias | `data/concursos/destaques.json` |
+| Cinco destaques da página inicial | `data/inicio/concursos.json` |
+
+Um prazo que mudou costuma aparecer nos três últimos. Atualize também
+`revisadoEm`: depois de 14 dias sem revisão, o site troca "inscrições abertas"
+por "atualização a conferir".
+
+Página nova de salário é um item novo em `GUIAS`. As opções estão explicadas no
+topo do arquivo. Ficaram de fora as corporações com tabela igual à da PM do
+mesmo estado, para não criar páginas repetidas.
+
+## Depois de editar
+
+```sh
+node scripts/build-editorial.mjs && node scripts/build-home.mjs && node scripts/build-concursos.mjs
+python3 scripts/build-static-pages.py --sync
+node scripts/gerar-imagens-compartilhar.mjs   # só para página nova ou título alterado; depois rode o build-editorial de novo
+npm test
+```
+
+Faça o commit, rode `npm run build:seo` e envie o sitemap em outro commit: a data
+de cada página vem do histórico do Git.
+
+## Imagens de compartilhamento
+
+`scripts/gerar-imagens-compartilhar.mjs` grava `img/compartilhar/<página>.jpg`
+(1200 × 630). Precisa do Playwright instalado. Sem imagem própria, a página usa
+`portal.jpg`. As imagens não trazem valores de salário, porque os aplicativos
+guardam a imagem antiga por muito tempo.
+
+## IndexNow
+
+`.github/workflows/avisar-buscadores.yml` roda quando a `main` recebe mudança em
+HTML ou no sitemap. Ele espera a versão nova aparecer no ar e envia só as páginas
+alteradas que estão no sitemap. O arquivo `.txt` com 32 letras e números na raiz é
+a chave pública do serviço: não apague nem renomeie. Para ver a lista sem enviar:
+`node scripts/avisar-buscadores.mjs <commit anterior> --ver`.

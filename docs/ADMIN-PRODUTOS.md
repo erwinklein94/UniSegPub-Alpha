@@ -24,17 +24,30 @@ no painel atual. Usa o mesmo login e a mesma sessão do administrador.
 
 ## Publicidade no portal
 
-Até três faixas por página, um bloco com três ofertas em cada guia de salário e
-a página de produtos. A ordem vem de `js/services/produtos-relevancia.js`:
-primeiro o curso da instituição que o visitante está lendo, depois um de estudo
-e um de treino para o TAF. Curso de outro estado não aparece. Produto destacado
-no painel ganha prioridade entre os gerais. Rótulo de publicidade, aviso de
-afiliado, imagens e links patrocinados. Não há popup.
+Nos guias de salário e de concurso, a indicação principal aparece antes da tabela
+(no computador) ou em uma barra no rodapé que a pessoa pode fechar (no celular),
+em uma linha no meio do texto e em um bloco com os cursos e itens de treino. Nas
+outras páginas há até três faixas. A ordem vem de
+`js/services/produtos-relevancia.js`: primeiro o curso da instituição que o
+visitante está lendo, depois um de estudo e um de treino para o TAF. Curso de
+outro estado não aparece. Produto destacado no painel ganha prioridade entre os
+gerais. Rótulo de publicidade, aviso de afiliado, imagens e links patrocinados.
+Não há popup.
 
-O site encurta o nome só dos anúncios antigos listados em `NOMES`. Se o título,
-o texto ou o botão for alterado no painel, vale o que foi escrito no painel.
-Para um produto novo aparecer no guia certo, escreva a sigla ou o nome da
-instituição no título (ex.: "PC MG (Polícia Civil de Minas Gerais)").
+**Para um produto novo aparecer na página certa, escreva a sigla no nome dele**
+(ex.: "Curso PMMG para Soldado"). Ele entra sozinho no guia, na loja filtrada e no
+botão da instituição.
+
+Os cursos conferidos têm uma ficha em `FICHAS`, no mesmo arquivo: por que serve,
+o que vem no curso e o que conferir antes de comprar. A ficha é ligada ao código
+do link. No cartão desses cursos, ela aparece no lugar da descrição e das
+etiquetas do painel; nos demais produtos, vale o que está no painel. Se o link
+mudar, a ficha deixa de aparecer e volta o texto do painel. Só entra na ficha o
+que a página de venda informa, e a nota da Hotmart só é mostrada com cinco
+avaliações ou mais. `baixa` tira da indicação principal o curso mal avaliado.
+
+O site encurta o nome só dos anúncios antigos listados em `NOMES`. Se o título
+for alterado no painel, vale o que foi escrito no painel.
 
 Endereços como `produtos.html?inst=pmerj` abrem a loja já filtrada.
 Nos guias, o SRC da Hotmart usa a sigla: `usp|pmerj|art1|produto`.

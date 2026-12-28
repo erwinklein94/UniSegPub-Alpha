@@ -62,6 +62,9 @@
 /* Linha de indicação no meio do texto e produtos citados pelo nome. */
 .oferta-linha { border-left:4px solid #a98518; background:#fffdf6; padding:14px 18px; margin:22px 0; border-radius:0 10px 10px 0; }
 .oferta-linha:empty { display:none; }
+/* Acima da tabela, só no computador. O espaço já fica reservado para a página não pular quando a oferta carrega. */
+.oferta-linha--topo,.oferta-linha--topo:empty { display:none; }
+@media (min-width:861px) { .oferta-linha--topo,.oferta-linha--topo:empty { display:block; min-height:82px; box-sizing:border-box; } .oferta-linha--topo:empty { visibility:hidden; } }
 .oferta-linha small { display:block; font-size:13px; color:#6b5210; font-weight:700; margin-bottom:4px; }
 .oferta-linha a,.produto-ref { font-weight:700; }
 [data-produto-ref] small { font-size:13px; color:#6b5210; }
@@ -108,4 +111,5 @@
 .oferta-card--principal,.oferta-card--principal.sem-foto { grid-template-columns:minmax(0,1fr); gap:16px; padding:18px; }.oferta-card--principal img { height:150px; width:100%; } }
 @media(max-width:640px) { .guia-situacao { grid-template-columns:1fr; padding:16px; }.inst-header { padding:16px 20px; }.inst-nav { gap:8px 18px; margin-top:12px; font-size:15px; }main { padding-top:24px; }.guia-resumo { padding:20px 16px; margin-top:22px; }.guia-resumo dl { grid-template-columns:1fr; gap:8px; }.guia-resumo dl > div { flex-direction:row; align-items:center; padding:12px 14px; }.guia-resumo dd { font-size:18px; text-align:right; }.guia-resumo dl > div > * { flex:1; }
 .editorial-table--guia table { font-size:14px; }.editorial-table--guia td:nth-child(2) { white-space:normal; }.editorial-table--guia th,.editorial-table--guia td { padding:12px 10px; }.editorial-table--indices table { font-size:14px; }.editorial-table--indices th,.editorial-table--indices td { padding:11px 9px; overflow-wrap:break-word; }.guia-relacionados ul,.guia-lista { grid-template-columns:1fr; }
+.editorial-table--empilha tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }.editorial-table--empilha tr > :first-child { grid-column:1/-1; border-bottom:0; padding-bottom:0; }.editorial-table--empilha thead tr > :first-child { display:none; }.editorial-table--empilha tbody th small { display:inline; margin:0 0 0 8px; }.editorial-table--empilha tbody td { padding-top:3px; }
 .editorial-table--guia tr:has(> :nth-child(3)) { display:grid; grid-template-columns:minmax(0,1fr) auto; }.editorial-table--guia tr > :nth-child(3) { grid-column:1/-1; padding-top:0; }.editorial-table--guia tr:has(> :nth-child(3)) > :nth-child(-n+2) { border-bottom:0; }.editorial-table--guia thead tr > :nth-child(3) { display:none; } }

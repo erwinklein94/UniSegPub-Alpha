@@ -58,8 +58,8 @@
   }
   /* Uma linha com a indicação principal no ponto do texto em que se fala da prova. */
   function linha(alvo,p){
-    const v=apresentar(p),texto=criar('span');
-    texto.append(criar('strong','',v.titulo),v.fatos[0]?`: ${v.fatos[0].charAt(0).toLowerCase()+v.fatos[0].slice(1)}. `:'. ',linkAfiliado(p,'',`${v.cta} →`));
+    const v=apresentar(p),texto=criar('span'),dito=[v.chamada,v.fatos[0]].filter(Boolean).join(', com ');
+    texto.append(criar('strong','',v.titulo),dito?`: ${dito.charAt(0).toLowerCase()+dito.slice(1)}. `:'. ',linkAfiliado(p,'',`${v.cta} →`));
     alvo.replaceChildren(criar('small','','Publicidade · link de afiliado'),texto);
   }
   /* Produto citado no texto pelo código do link. Pausado ou retirado do painel, sobra só o texto. */
@@ -84,7 +84,7 @@
     try{if(root.sessionStorage.getItem('usp_oferta_fixa')==='fechada')return;}catch{ /* Sem armazenamento: mostra. */ }
     const v=apresentar(p),faixa=criar('aside','oferta-fixa'),texto=criar('div'),link=linkAfiliado(p,'oferta-fixa__link',v.tipo==='curso'?'Ver curso':'Ver preço'),fechar=criar('button','oferta-fixa__fechar','×');
     faixa.hidden=true;faixa.setAttribute('aria-label','Publicidade de produto afiliado');
-    texto.append(criar('small','',`Publicidade · ${v.loja}`),criar('strong','',v.titulo));
+    texto.append(criar('small','',`Publicidade · ${v.loja}`),criar('strong','',v.chamada||v.titulo));
     link.setAttribute('aria-label',`${link.textContent}: ${v.titulo}`);
     fechar.type='button';fechar.setAttribute('aria-label','Fechar publicidade');
     faixa.append(texto,link,fechar);doc.body.append(faixa);

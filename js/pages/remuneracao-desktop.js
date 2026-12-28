@@ -239,6 +239,24 @@
     </tr>`;
   }
 
+  /* No celular, o aviso e a fonte que são iguais em todos os cargos da lista aparecem uma vez só, acima dela.
+     No computador nada muda: eles continuam nas colunas da tabela. */
+  function resumirRepetidos(rows) {
+    const tabela = $('.usp-remu-table'), resumo = $('#remu-comum');
+    if (!tabela || !resumo) return;
+    const nota = row => chips(row).join(' ');
+    const fonte = row => { const f = sourceFor(row); return [row.criterio, f.nome, f.url].join('|'); };
+    const igual = de => rows.length > 1 && rows.every(row => de(row) === de(rows[0]));
+    const notaIgual = igual(nota), fonteIgual = igual(fonte);
+    tabela.classList.toggle('is-nota-comum', notaIgual);
+    tabela.classList.toggle('is-fonte-comum', fonteIgual);
+    resumo.hidden = !notaIgual && !fonteIgual;
+    if (resumo.hidden) return;
+    const f = sourceFor(rows[0]);
+    resumo.innerHTML = `<strong>Vale para todos os cargos desta lista</strong>${notaIgual ? `<p>${esc(nota(rows[0]))}</p>` : ''}${fonteIgual
+      ? `<p><a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener noreferrer">${esc(rows[0].criterio || f.nome || 'Fonte da tabela')}</a><small>${esc(f.nome || 'Fonte de referência')}</small></p>` : ''}`;
+  }
+
   function renderPagination(total) {
     const host = $('#remu-paginacao');
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -272,6 +290,7 @@
     } else {
       tbody.innerHTML = slice.map(rowHtml).join('');
     }
+    resumirRepetidos(slice);
     renderPagination(rows.length);
     document.dispatchEvent(new Event('remuneracao:renderizada'));
   }
