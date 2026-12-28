@@ -6,7 +6,7 @@ Site estático de [universosegpub.com.br](https://universosegpub.com.br), public
 
 | Conteúdo | Fonte |
 |---|---|
-| Destaques de concursos | `data/concursos/destaques.json` e `data/inicio/concursos.json`, com revisão editorial; o HTML é gerado por `npm run build:concursos` e `npm run build:home` |
+| Destaques de concursos | `data/concursos/destaques.json` e `data/inicio/concursos.json`, com revisão editorial a cada duas semanas (`docs/REVISAO-CONCURSOS.md`); o HTML é gerado por `npm run build:concursos` e `npm run build:home` |
 | Guias de salário e páginas de concurso (`artigos/`) | gerados por `npm run build:editorial` a partir de `scripts/lib/`; não edite o HTML. O passo a passo está em `docs/SEO.md` |
 | Remuneração | `data/remuneracao/<id>.json`; o Supabase só é consultado se o JSON não abrir. Alguns valores e fontes de apoio ficam em `js/services/remuneracao.js` |
 | Produtos e bases do cabeçalho | tabela `datasets`, por `js/services/dados-portal.js` |

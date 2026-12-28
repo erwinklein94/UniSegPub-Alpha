@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { EDITAIS, treinoDoEdital } from './lib/editais.mjs';
+import { CONFERIDO, EDITAIS, treinoDoEdital } from './lib/editais.mjs';
 import { faixaConcurso } from './lib/blocos.mjs';
 import { GUIAS } from './lib/guias-salariais.mjs';
 import { paginasConcurso } from './lib/paginas-concurso.mjs';
@@ -51,13 +51,16 @@ test('a faixa só fica verde com a inscrição aberta no dia da conferência', (
   assert.equal(faixaConcurso({ ...base, inicio: '2026-01-01T10:00:00-03:00', fim: '2026-02-01T10:00:00-03:00' }, 'da PMXX', '2026-12-28').includes('--aberta'), false);
   assert.equal(faixaConcurso(null, 'da PMXX', '2026-12-28'), '');
 });
-test('quem procura concurso chega às páginas novas pelo índice, pelos guias, pela home e pelos concursos', () => {
+test('nenhuma página convida a salvar na agenda um prazo vencido na data da conferência', () => {
+  const salvos = paginas.flatMap(p => [...html(p).matchAll(/calendar\/render[^"]*?dates=(\d{8})/g)].map(m => [p.arquivo, m[1]]));
+  for (const [arquivo, dia] of salvos) assert.ok(dia >= CONFERIDO.replaceAll('-', ''), `${arquivo}: ${dia}`);
+});
+test('quem procura concurso chega às páginas novas pelo índice, pelos guias e pelos concursos', () => {
   const indice = fs.readFileSync('artigos/index.html', 'utf8');
   for (const p of paginas) assert.ok(indice.includes(`href="${p.arquivo}"`), p.arquivo);
   for (const sigla of ['pmmg', 'pcmg', 'pmpr', 'pmerj', 'pppe']) {
     const guia = GUIAS.find(g => g.id === sigla), h = fs.readFileSync('artigos/' + guia.arquivo, 'utf8');
     assert.ok(h.includes(`href="concurso-${sigla}.html"`), sigla);
     assert.ok(fs.readFileSync('concursos.html', 'utf8').includes(`href="artigos/concurso-${sigla}.html"`), sigla);
-    assert.ok(fs.readFileSync('index.html', 'utf8').includes(`href="artigos/concurso-${sigla}.html"`), sigla);
   }
 });

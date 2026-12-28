@@ -106,7 +106,7 @@ Search Console, por página e consulta.
 
 Um prazo que mudou costuma aparecer nos três últimos. Atualize também
 `revisadoEm`: depois de 14 dias sem revisão, o site troca "inscrições abertas"
-por "atualização a conferir".
+por "atualização a conferir". O roteiro completo está em `REVISAO-CONCURSOS.md`.
 
 Página nova de salário é um item novo em `GUIAS`. As opções estão explicadas no
 topo do arquivo. Ficaram de fora as corporações com tabela igual à da PM do

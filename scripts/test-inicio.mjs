@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { INSTITUICOES_INICIO, instituicaoDaEscolha, filtrarInstituicoes, situacaoInicio } from '../js/pages/inicio-modelo.js';
-const dados = JSON.parse(fs.readFileSync('data/inicio/concursos.json', 'utf8'));
+const dados = JSON.parse(fs.readFileSync('data/inicio/concursos.json', 'utf8')), destaques = JSON.parse(fs.readFileSync('data/concursos/destaques.json', 'utf8'));
 // Item fixo: a regra de prazo não depende de quais concursos estão em destaque hoje.
 const p = { situacao: 'inscricoes', inicio: '2026-10-15T00:00:00-03:00', fim: '2026-12-16T18:00:00-03:00', revisadoEm: '2026-10-25' };
 
@@ -41,6 +41,7 @@ test('a home não conserva inscrições abertas sem uma revisão recente ou sem 
 
 test('as cinco notícias e o radar têm fonte, imagem local e dados editoriais rastreáveis', () => {
   assert.equal(dados.itens.length, 5);
+  assert.equal(dados.revisadoEm, destaques.revisadoEm, 'a home e a página de concursos são revisadas juntas');
   const html = fs.readFileSync('index.html', 'utf8');
   for (const item of dados.itens) {
     assert.ok(fs.existsSync(item.imagem), item.imagem);
@@ -49,6 +50,8 @@ test('as cinco notícias e o radar têm fonte, imagem local e dados editoriais r
     assert.equal(html.split(`data-inicio-item="${item.id}"`).length - 1, 2);
     assert.ok(html.includes(item.imagem));
     assert.ok(html.includes(item.fonte));
+    assert.deepEqual(item, destaques.itens.find(d => d.id === item.id), item.id + ' diferente em data/concursos/destaques.json');
+    if (item.pagina) assert.ok(html.includes(`href="artigos/${item.pagina}"`), item.pagina);
   }
   assert.ok(!html.includes('R$ 23.692'));
   assert.ok(!html.includes('usp-img-placeholder'));

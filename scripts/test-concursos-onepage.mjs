@@ -42,7 +42,11 @@ test('todos os destaques têm fonte, imagem, campos e cronogramas válidos', () 
     for(const campo of ['nome','cargos','vagas','salario','requisitos','etapa','documento','banca','prazo']) assert.ok(item[campo]?.length>0,item.id+' '+campo);
     for(const url of [item.fonte,item.fonteConfirmacao,...(item.fontesComplementares||[])].filter(Boolean)) assert.match(url,/^https:\/\//);
     assert.ok(fs.existsSync(item.imagem),item.imagem);
-    if(item.situacao==='inscricoes') assert.ok(Date.parse(item.fim)>Date.parse(item.inicio));
+    if(item.situacao==='inscricoes') {
+      assert.ok(Date.parse(item.fim)>Date.parse(item.inicio));
+      assert.ok(Date.parse(item.fim)>=Date.parse(dados.revisadoEm+'T00:00:00-03:00'),item.id+': o prazo já tinha vencido na revisão');
+      if(item.pagina) assert.ok(fs.readFileSync('artigos/'+item.pagina,'utf8').includes(item.fim.slice(0,10).split('-').reverse().join('/')),item.id+': a página não traz o prazo dos destaques');
+    }
   }
   const html=fs.readFileSync('concursos.html','utf8');
   assert.equal((html.match(/data-concurso="/g)||[]).length,dados.itens.length);

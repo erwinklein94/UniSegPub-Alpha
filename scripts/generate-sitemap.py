@@ -265,6 +265,12 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="não grava; apenas verifica se o sitemap está atualizado")
     args = parser.parse_args()
 
+    # Em uma cópia rasa, as páginas antigas receberiam a data do commit mais velho que foi baixado.
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
+    if shallow.stdout.strip() == "true":
+        print("Histórico do Git incompleto: as datas sairiam erradas. Execute antes: git fetch --unshallow")
+        return 1
+
     pages = collect_pages()
     xml_text = build_sitemap_xml(pages) + "\n"
 
