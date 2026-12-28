@@ -218,10 +218,6 @@ function popularInstituicoesComparadorPorEsfera(esfera, valorPreferido = '') {
   seletorInst.value = valorPreferido && itens.some(item => item.inst === valorPreferido) ? valorPreferido : '';
 }
 
-function comparadorAlterarEsfera(esfera) {
-  popularInstituicoesComparadorPorEsfera(esfera, '');
-}
-
 function comparadorAdicionarInstituicaoSelecionada() {
   const seletorInst = document.getElementById('comparador-instituicao');
   const inst = seletorInst?.value;
@@ -374,120 +370,6 @@ function linkComparador(url, texto = 'Abrir fonte') {
   if (!href) return '<span>Dados em breve</span>';
   return `<a href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(texto)}</a>`;
 }
-
-function carregarComparadorCarreiras() {
-  const tbody = document.getElementById('comparador-tabela');
-  const cards = document.getElementById('comparador-cards');
-  const resumo = document.getElementById('comparador-resumo');
-  const wrap = document.getElementById('comparador-tabela-wrap');
-  if (!tbody || !cards || !resumo || !wrap) return;
-
-  atualizarResumoSelecaoComparador();
-  const selecionadas = getSelecionadasComparador();
-  if (selecionadas.length < 2) {
-    resumo.innerHTML = '';
-    tbody.innerHTML = '';
-    cards.innerHTML = '<div class="comparador-vazio">Selecione pelo menos duas instituições para gerar o comparativo de carreiras.</div>';
-    wrap.style.display = 'none';
-    return;
-  }
-
-  wrap.style.display = '';
-  const dados = selecionadas.map(getDadosComparador);
-
-  const menores = dados.map(d => d.remuneracao.menor).filter(v => v > 0);
-  const maiores = dados.map(d => d.remuneracao.maior).filter(v => v > 0);
-  const melhorInicial = dados
-    .filter(d => d.remuneracao.menor > 0)
-    .sort((a, b) => b.remuneracao.menor - a.remuneracao.menor)[0];
-  const melhorTopo = dados
-    .filter(d => d.remuneracao.maior > 0)
-    .sort((a, b) => b.remuneracao.maior - a.remuneracao.maior)[0];
-
-  resumo.innerHTML = `
-    <div class="comparador-stat">
-      <span>Instituições comparadas</span>
-      <strong>${dados.length}</strong>
-    </div>
-    <div class="comparador-stat">
-      <span>Menor remuneração encontrada</span>
-      <strong>${menores.length ? fmt(Math.min(...menores)) : 'Dados em breve'}</strong>
-    </div>
-    <div class="comparador-stat">
-      <span>Maior remuneração encontrada</span>
-      <strong>${maiores.length ? fmt(Math.max(...maiores)) : 'Dados em breve'}</strong>
-    </div>
-    <div class="comparador-stat">
-      <span>Destaques</span>
-      <strong>${melhorInicial ? escapeHtml(melhorInicial.sigla) + ' menor base' : 'Sem base'} · ${melhorTopo ? escapeHtml(melhorTopo.sigla) + ' topo' : 'Sem topo'}</strong>
-    </div>
-  `;
-
-  tbody.innerHTML = dados.map(d => {
-    const c = d.concurso;
-    const r = d.remuneracao;
-    return `
-      <tr>
-        <td>
-          <strong>${escapeHtml(d.sigla)}</strong><br>
-          ${escapeHtml(d.nome)}<br>
-          <span class="comparador-pill">${escapeHtml(d.uf)}</span>
-          <span class="comparador-pill">${escapeHtml(d.ramo)}</span>
-        </td>
-        <td>
-          <strong>Menor:</strong> ${r.menor ? fmt(r.menor) : 'Dados em breve'}<br>
-          <small>${escapeHtml(r.cargoMenor)}</small><br>
-          <strong>Maior:</strong> ${r.maior ? fmt(r.maior) : 'Dados em breve'}<br>
-          <small>${escapeHtml(r.cargoMaior)}</small>
-        </td>
-        <td>
-          ${escapeHtml(limitarTextoComparador(r.adicionais, 260))}
-        </td>
-        <td>
-          <strong>Último edital:</strong> ${escapeHtml(c.edital || 'Dados em breve')}<br>
-          <strong>Salário edital:</strong> ${escapeHtml(c.salario || 'Dados em breve')}<br>
-          <strong>Próximo concurso / andamento:</strong> ${escapeHtml(limitarTextoComparador(c.previsao, 180))}
-        </td>
-        <td>
-          <strong>Vagas:</strong> ${escapeHtml(c.vagas || 'Dados em breve')}<br>
-          <strong>Inscritos:</strong> ${escapeHtml(c.inscritos || 'Dados em breve')}
-        </td>
-        <td>
-          <strong>Banca:</strong> ${escapeHtml(c.banca || 'Dados em breve')}<br>
-          <strong>Matérias:</strong> ${escapeHtml(limitarTextoComparador(c.materias, 230))}
-        </td>
-        <td>
-          ${linkComparador(c.site || r.fonteUrl, 'Concurso')}<br>
-          ${linkComparador(r.fonteUrl, 'Remuneração')}
-        </td>
-      </tr>
-    `;
-  }).join('');
-
-  cards.innerHTML = dados.map(d => {
-    const c = d.concurso;
-    const r = d.remuneracao;
-    return `
-      <article class="comparador-card">
-        <h3>${escapeHtml(d.sigla)} — ${escapeHtml(d.uf)}</h3>
-        <p><strong>${escapeHtml(d.nome)}</strong> · ${escapeHtml(d.ramo)}</p>
-        <ul>
-          <li><strong>Faixa cadastrada:</strong> ${r.menor ? fmt(r.menor) : 'Dados em breve'} até ${r.maior ? fmt(r.maior) : 'Dados em breve'}.</li>
-          <li><strong>Referência inferior:</strong> ${escapeHtml(r.cargoMenor)}.</li>
-          <li><strong>Último edital de referência:</strong> ${escapeHtml(c.edital || 'Dados em breve')}.</li>
-          <li><strong>Vagas:</strong> ${escapeHtml(c.vagas || 'Dados em breve')}.</li>
-          <li><strong>Banca:</strong> ${escapeHtml(c.banca || 'Dados em breve')}.</li>
-          <li><strong>Escolaridade:</strong> ${escapeHtml(limitarTextoComparador(c.escolaridade, 180))}.</li>
-          <li><strong>Etapas:</strong> ${escapeHtml(limitarTextoComparador(c.etapas, 200))}.</li>
-        </ul>
-        <p><strong>Vantagens/benefícios:</strong> ${escapeHtml(limitarTextoComparador(r.adicionais, 260))}</p>
-        <p>${linkComparador(c.site || r.fonteUrl, 'Ver fonte do concurso')} · ${linkComparador(r.fonteUrl, 'Ver fonte remuneratória')}</p>
-      </article>
-    `;
-  }).join('');
-}
-
-
 
 function textoListaConcurso(valor) {
   if (Array.isArray(valor)) return valor.join('; ');
