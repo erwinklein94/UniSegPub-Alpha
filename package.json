@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "npm run test:unidades && npm run test:geradores && npm run test:site",
+    "test:unidades": "node --test scripts/test-*.mjs",
+    "test:geradores": "node scripts/build-comparador.mjs --check && node scripts/build-editorial.mjs --check && node scripts/build-home.mjs --check && node scripts/build-concursos.mjs --check",
+    "test:site": "python scripts/test-basic-behaviors.py && python scripts/check-theme-toggle.py && python scripts/test-seo.py && python scripts/audit-seo.py --check",
     "build:seo": "python scripts/generate-sitemap.py",
     "test:seo": "python scripts/test-seo.py && python scripts/audit-seo.py --check && python scripts/generate-sitemap.py --check",
     "build:editorial": "node scripts/build-comparador.mjs && node scripts/build-editorial.mjs",

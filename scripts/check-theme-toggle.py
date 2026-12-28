@@ -22,9 +22,14 @@ for rel in extra:
         paths.append(rel)
 
 errors = []
+com_tema = 0
 for rel in paths:
     p = ROOT / rel
     text = p.read_text(encoding='utf-8')
+    # Artigos e páginas institucionais têm CSS próprio, só claro; o tema é do layout principal (usp-*).
+    if not any(marca in text for marca in ('class="usp-header"', 'components/theme-toggle.css', 'ui/theme-toggle.js')):
+        continue
+    com_tema += 1
     depth = len(Path(rel).parts) - 1
     prefix = '../' * depth
     expected_css = f'{prefix}css/components/theme-toggle.css'
@@ -62,4 +67,4 @@ if errors:
         print('-', e)
     sys.exit(1)
 
-print(f'OK: tema claro/escuro integrado em {len(paths)} páginas públicas.')
+print(f'OK: tema claro/escuro integrado em {com_tema} páginas públicas.')

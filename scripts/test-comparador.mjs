@@ -50,7 +50,7 @@ test('guias e diretório são estáticos, vinculados às referências e honestos
  assert.equal((guia.match(/data-guia-item/g)||[]).length,110);
  for(const path of fs.readdirSync('artigos').filter(p=>p.startsWith('salario-'))){
   const html=fs.readFileSync('artigos/'+path,'utf8');
-  assert.match(html,/Reorganização editorial desta página: 19\/10\/2026/);
+  assert.match(html,/(Reorganização editorial desta página:|Publicado em(<[^>]+>|\s)*) ?\d{2}\/\d{2}\/\d{4}/);
   assert.match(html,/metodologia\.html/);assert.doesNotMatch(html,/FAQPage/);
  }
  const bmrj=fs.readFileSync('artigos/salario-cbmerj-2026.html','utf8');

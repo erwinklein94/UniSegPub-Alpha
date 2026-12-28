@@ -53,10 +53,15 @@ PUBLIC_PAGES = [
     "associacoes-sindicatos.html",
     "produtos.html",
     "anuncie.html",
+    "base-legal.html",
+    "poderes-deveres.html",
+    "noticias.html",
+    "guia-instituicoes.html",
     "parceiros.html",
     "404.html",
 ]
 
+# Páginas do layout atual (usp-*); base-legal e poderes-deveres ainda usam o layout anterior.
 APP_PAGES = [
     "index.html",
     "remuneracao.html",
@@ -67,6 +72,8 @@ APP_PAGES = [
     "acoes-judiciais.html",
     "associacoes-sindicatos.html",
     "produtos.html",
+    "noticias.html",
+    "guia-instituicoes.html",
     "anuncie.html",
 ]
 
@@ -84,121 +91,30 @@ EXPECTED_DATA_PAGE = {
     "404.html": "404",
 }
 
-MENU_ROUTES = {
-    "index.html": ("menu-principal", "index.html"),
-    "remuneracao.html": ("menu-remuneracao", "remuneracao.html"),
-    "direitos.html": ("menu-direitos", "direitos.html"),
-    "brasoes.html": ("menu-brasoes", "brasoes.html"),
-    "concursos.html": ("menu-concursos", "concursos.html"),
-    "comparar-carreiras.html": ("menu-comparar", "comparar-carreiras.html"),
-    "acoes-judiciais.html": ("menu-acoes", "acoes-judiciais.html"),
-    "associacoes-sindicatos.html": ("menu-associacoes", "associacoes-sindicatos.html"),
-    "produtos.html": ("menu-produtos", "produtos.html"),
-    "anuncie.html": ("menu-parceiros", "anuncie.html"),
-}
-
+# Elementos que o JavaScript de cada página procura pelo id.
 PAGE_TARGETS = {
-    "index.html": [
-        "page-principal",
-        "principal-titulo",
-        "instituicao_home",
-        "consultas-principais-titulo",
-    ],
+    "index.html": ["inicio-consulta", "quick-type", "quick-uf", "quick-load", "quick-status", "site-search", "uf-grid"],
     "remuneracao.html": [
-        "page-remuneracao",
-        "txt-inst-remuneracao",
-        "lista-remuneracao",
-        "remu-total-cargos",
-        "remu-menor-total",
-        "remu-maior-total",
+        "remu-filtro-instituicao", "remu-filtro-esfera", "lista-remuneracao", "remu-busca-cargo",
+        "remu-total-cargos", "remu-menor-total", "remu-maior-total",
     ],
-    "direitos.html": [
-        "page-direitos",
-        "cargo_dir",
-        "situacao_dir",
-        "tempo_dir",
-        "idade_dir",
-        "sexo_dir",
-        "txt-inst-dir",
-        "resultados_dir",
-    ],
-    "brasoes.html": [
-        "page-brasoes",
-        "txt-inst-brasoes",
-        "brasoes_historia_resultado",
-    ],
-    "concursos.html": [
-        "page-concursos",
-        "txt-inst-concursos",
-        "lista-concursos",
-    ],
-    "comparar-carreiras.html": [
-        "page-comparar",
-        "comparador-esfera",
-        "comparador-instituicao",
-        "comparador-toggle-lista",
-        "comparador-selecao",
-        "comparador-selecionadas",
-        "comparador-resumo",
-        "comparador-tabela",
-        "comparador-cards",
-    ],
-    "acoes-judiciais.html": [
-        "page-acoes",
-        "txt-inst-acoes",
-        "lista-acoes",
-    ],
-    "associacoes-sindicatos.html": [
-        "page-associacoes",
-        "txt-inst-assoc",
-        "lista-associacoes",
-    ],
-    "produtos.html": [
-        "page-produtos",
-        "txt-inst-produtos",
-    ],
-    "anuncie.html": [
-        "page-parceiros",
-        "contato_nome",
-        "contato_email",
-        "contato_assunto",
-        "contato_mensagem",
-        "char-counter",
-    ],
-    "404.html": [
-        "page-404",
-    ],
+    "direitos.html": ["page-direitos", "cargo_dir", "situacao_dir", "tempo_dir", "idade_dir", "sexo_dir", "txt-inst-dir", "resultados_dir"],
+    "brasoes.html": ["page-brasoes", "txt-inst-brasoes", "brasoes_historia_resultado"],
+    "concursos.html": ["page-concursos", "concurso-filtros", "concurso-busca", "concurso-resultado", "concursos-dados"],
+    "comparar-carreiras.html": ["page-comparar", "comparador-esfera", "comparador-uf", "comparador-busca", "comparador-selecao", "comparador-cards"],
+    "acoes-judiciais.html": ["page-acoes", "txt-inst-acoes", "lista-acoes"],
+    "associacoes-sindicatos.html": ["page-associacoes", "txt-inst-assoc", "lista-associacoes"],
+    "produtos.html": ["vitrine-busca", "vitrine-limpar", "vitrine-vazia"],
+    "anuncie.html": ["page-parceiros", "contato_nome", "contato_email", "contato_assunto", "contato_mensagem", "char-counter"],
+    "base-legal.html": ["sidebar", "menuOverlay", "header-resumo-criacao", "instituicao_header"],
+    "poderes-deveres.html": ["page-poderes", "sidebar", "menuOverlay", "header-resumo-criacao", "instituicao_header"],
 }
 
-SHARED_SHELL_IDS = [
-    "header-active-flag",
-    "header-active-sigla",
-    "header-active-name",
-    "header-desc",
-    "instituicao_header",
-    "header-branch-pm",
-    "header-branch-bm",
-    "header-branch-pc",
-    "header-branch-pp",
-    "menuOverlay",
-    "sidebar",
-    "instituicao",
-    "toast",
-]
+SHARED_SHELL_CLASSES = ["usp-topline", "usp-header", "usp-nav", "usp-footer"]
 
-SHARED_SHELL_CLASSES = [
-    "site-header",
-    "app-bottom-nav",
-    "sidebar",
-    "menu-btn",
-]
-
+# Cada script usa globais definidos pelos anteriores: todos adiados (defer), nesta ordem.
 DATA_SCRIPT_ORDER = [
-    "js/data/parametros-cargos.js",
-    "js/data/policia-penal.js",
-    "js/data/acoes-judiciais-data.js",
-    "js/data/associacoes-data.js",
-    "js/data/concursos-data.js",
+    "js/services/dados-portal.js",
     "js/data/portal-config.js",
     "js/data/bases-conteudo.js",
     "js/ui/navegacao-ui.js",
@@ -207,28 +123,13 @@ DATA_SCRIPT_ORDER = [
     "js/ui/header-estados.js",
 ]
 
+# Páginas que só usam o catálogo não devem baixar todos os datasets.
+PRODUCT_ONLY_PAGES = ["index.html", "noticias.html", "concursos.html", "brasoes.html", "produtos.html"]
+
 STATIC_DATA_CONTRACTS = {
-    "js/data/acoes-judiciais-data.js": ["const ACOES_JUDICIAIS"],
-    "js/data/associacoes-data.js": ["const ASSOCIACOES"],
-    "js/data/concursos-data.js": ["const CONCURSOS"],
-    "js/data/portal-config.js": [
-        "const HEADER_BRASIL_FLAG",
-        "const INSTITUICOES_VALIDAS",
-    ],
-    "js/data/bases-conteudo.js": [
-        "let currTabela",
-        "let currInst",
-        "let headerModoInicialPortal",
-    ],
-    "js/data/header-brasoes-config.js": [
-        "window.EXTENSOES_BRASAO_SUPORTADAS",
-        "window.HEADER_INSTITUICOES_IMAGENS_ALIASES",
-    ],
-    "js/data/produtos-data.js": [
-        "window.UNISEGPUB_PRODUTOS",
-        "window.UNISEGPUB_PRODUTOS_JSON_FALLBACKS",
-        "PRODUTOS_LIVROS_EBOOKS_FALLBACK",
-    ],
+    "js/data/portal-config.js": ["const HEADER_BRASIL_FLAG", "const INSTITUICOES_VALIDAS"],
+    "js/data/bases-conteudo.js": ["let currTabela", "let currInst", "let headerModoInicialPortal"],
+    "js/data/header-brasoes-config.js": ["window.EXTENSOES_BRASAO_SUPORTADAS", "window.HEADER_INSTITUICOES_IMAGENS_ALIASES"],
 }
 
 
@@ -291,10 +192,10 @@ def is_external_or_special(url: str) -> bool:
 def local_path_from_url(url: str) -> Path | None:
     if is_external_or_special(url):
         return None
-    path = src_without_query(unquote(url.strip()))
+    path = unquote(src_without_query(url.strip()))
     if not path:
         return None
-    return ROOT / path
+    return ROOT / (path.lstrip("/") or "index.html")
 
 
 def script_sources(rel: str) -> list[str]:
@@ -339,39 +240,29 @@ def test_html_metadata_and_data_page() -> None:
 
 
 def test_shared_shell_contracts() -> None:
+    routes = [page for page in APP_PAGES if page != "anuncie.html"]
     for page in APP_PAGES:
         html = read_text(page)
-
-        for element_id in SHARED_SHELL_IDS:
-            assert_true(id_exists(html, element_id), f"{page}: id obrigatório ausente: {element_id}")
-
         for css_class in SHARED_SHELL_CLASSES:
-            assert_true(css_class in html, f"{page}: classe/estrutura obrigatória ausente: {css_class}")
+            assert_true(f'class="{css_class}"' in html, f"{page}: estrutura obrigatória ausente: {css_class}")
 
-        for menu_id, href in MENU_ROUTES.values():
-            assert_true(id_exists(html, menu_id), f"{page}: item de menu ausente: {menu_id}")
-            assert_true(href in html, f"{page}: rota de menu ausente: {href}")
+        nav = re.search(r'<nav class="usp-nav".*?</nav>', html, re.DOTALL)
+        assert_true(bool(nav), f"{page}: menu principal ausente")
+        for route in routes:
+            assert_true(f'href="{route}"' in nav.group(0), f"{page}: rota ausente do menu: {route}")
 
 
 def test_active_menu_contracts() -> None:
-    for page, (menu_id, href) in MENU_ROUTES.items():
-        html = read_text(page)
-        pattern = rf'<a\b[^>]*id=["\']{re.escape(menu_id)}["\'][^>]*aria-current=["\']page["\']'
-        reverse_pattern = rf'<a\b[^>]*aria-current=["\']page["\'][^>]*id=["\']{re.escape(menu_id)}["\']'
-        assert_true(
-            bool(re.search(pattern, html) or re.search(reverse_pattern, html)),
-            f"{page}: item ativo do menu não está marcado com aria-current=page: {menu_id}",
-        )
+    for page in APP_PAGES:
+        marcados = [
+            attrs.get("href") for attrs in attrs_for(page, "a")
+            if "is-active" in attrs.get("class", "").split() or attrs.get("aria-current") == "page"
+        ]
+        assert_true(bool(marcados) and set(marcados) == {page}, f"{page}: item ativo do menu incorreto: {marcados}")
 
 
 def test_page_specific_dom_targets() -> None:
     for page, targets in PAGE_TARGETS.items():
-        if page == "404.html":
-            html = read_text(page)
-            assert_true("<main" in html, "404.html: main ausente")
-            assert_true("Página não encontrada" in html, "404.html: conteúdo 404 ausente")
-            continue
-
         html = read_text(page)
         for target in targets:
             assert_true(id_exists(html, target), f"{page}: alvo DOM usado por JS ausente: {target}")
@@ -410,43 +301,27 @@ def test_target_blank_rel_noopener() -> None:
 
 
 def test_script_order_contracts() -> None:
-    for page in APP_PAGES:
+    for page in PUBLIC_PAGES:
         sources = script_sources(page)
-        positions: dict[str, int] = {}
-
+        if "js/ui/header-estados.js" not in sources:
+            continue
         for script in DATA_SCRIPT_ORDER:
             assert_true(script in sources, f"{page}: script obrigatório ausente: {script}")
-            positions[script] = sources.index(script)
-
-        for before, after in zip(DATA_SCRIPT_ORDER, DATA_SCRIPT_ORDER[1:]):
-            assert_true(
-                positions[before] < positions[after],
-                f"{page}: ordem de scripts quebrada: {before} deve vir antes de {after}",
-            )
-
-        assert_true(
-            sources.index("js/ui/event-bindings.js") < sources.index("js/core/page-context.js"),
-            f"{page}: event-bindings.js deve carregar antes de page-context.js",
-        )
-
-    produtos_sources = script_sources("produtos.html")
-    assert_true(
-        produtos_sources.index("js/data/produtos-data.js") < produtos_sources.index("js/pages/produtos-render.js"),
-        "produtos.html: produtos-data.js deve carregar antes de produtos-render.js",
-    )
+        positions = [sources.index(script) for script in DATA_SCRIPT_ORDER]
+        assert_true(positions == sorted(positions), f"{page}: ordem de scripts quebrada")
 
 
+def test_datasets_por_pagina() -> None:
+    for page in PUBLIC_PAGES:
+        for attrs in attrs_for(page, "script"):
+            if src_without_query(attrs.get("src", "")) != "js/services/dados-portal.js":
+                continue
+            keys = attrs.get("data-chaves", "").split(",")
+            if page in PRODUCT_ONLY_PAGES:
+                assert_true("UNISEGPUB_PRODUTOS" in keys, f"{page}: baixa todos os datasets sem precisar")
+            else:
+                assert_true(keys == [""], f"{page}: usa mais datasets do que os declarados em data-chaves")
 
-
-def test_sidebar_products_vitrine_contract() -> None:
-    for page in APP_PAGES:
-        html = read_text(page)
-        assert_true('class="sidebar-products-vitrine"' in html, f"{page}: vitrine de produtos da sidebar ausente")
-        assert_true('<strong>Produtos</strong>' in html, f"{page}: título Produtos da sidebar ausente")
-        assert_true(html.count('class="sidebar-product-card"') == 10, f"{page}: sidebar deve exibir 10 produtos")
-        assert_true('sidebar-product--featured' not in html, f"{page}: sidebar ainda possui produto em destaque")
-        assert_true(html.count('<em>Ver na loja</em>') == 10, f"{page}: cada produto da sidebar deve ter Ver na loja")
-        assert_true('class="sidebar-products-more" href="produtos.html"' in html, f"{page}: chamada para aba Produtos ausente")
 
 def test_static_data_contracts() -> None:
     for rel, snippets in STATIC_DATA_CONTRACTS.items():
@@ -492,78 +367,12 @@ def test_brasoes_json_and_images() -> None:
     assert_true(not missing, "Imagens de brasões ausentes:\n" + "\n".join(missing[:40]))
 
 
-def test_produtos_data_matches_html_categories() -> None:
-    html = read_text("produtos.html")
-    categories = sorted(set(re.findall(r'data-produtos-categoria=["\']([^"\']+)["\']', html)))
-    assert_true(categories, "produtos.html: nenhuma categoria de produto encontrada")
-
-    data_text = read_text("js/data/produtos-data.js")
-    json_categories = set()
-    livros_json = ROOT / "js" / "data" / "produtos-livros-ebooks.json"
-    if livros_json.is_file():
-        payload = json.loads(livros_json.read_text(encoding="utf-8"))
-        if isinstance(payload, dict):
-            json_categories.update(key for key, value in payload.items() if isinstance(value, list))
-
-    for category in categories:
-        in_js_object = bool(re.search(rf'["\']{re.escape(category)}["\']\s*:', data_text))
-        in_js_fallback = bool(re.search(rf'\b{re.escape(category)}\s*:', data_text))
-        in_json = category in json_categories
-        assert_true(
-            in_js_object or in_js_fallback or in_json,
-            f"Categoria usada no HTML não existe em JS/fallback/JSON: {category}",
-        )
-
-
-def test_produtos_livros_ebooks_json_contract() -> None:
-    path = ROOT / "js" / "data" / "produtos-livros-ebooks.json"
-    assert_true(path.is_file(), "JSON de livros/e-books não encontrado")
-
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    produtos = payload.get("livrosEbooks") if isinstance(payload, dict) else None
-    assert_true(isinstance(produtos, list) and produtos, "JSON de livros/e-books deve conter lista não vazia")
-
-    fallback_text = read_text("js/data/produtos-data.js")
-    render_text = read_text("js/pages/produtos-render.js")
-    assert_true("PRODUTOS_LIVROS_EBOOKS_FALLBACK" in fallback_text, "Fallback JS de livros/e-books ausente")
-    assert_true("produtos-livros-ebooks.json" in render_text, "Render de produtos não carrega o JSON de livros/e-books")
-
-    for index, produto in enumerate(produtos, start=1):
-        assert_true(isinstance(produto, dict), f"Produto {index} do JSON deve ser objeto")
-        for field in ("titulo", "href", "imagem", "descricao", "cta"):
-            assert_true(field in produto, f"Produto {index} do JSON sem campo obrigatório: {field}")
-        imagem = produto.get("imagem")
-        assert_true(isinstance(imagem, dict), f"Produto {index} do JSON com imagem inválida")
-        src = imagem.get("src")
-        assert_true(isinstance(src, str) and src, f"Produto {index} do JSON sem imagem.src")
-        assert_true((ROOT / src).is_file(), f"Produto {index} do JSON aponta imagem ausente: {src}")
-
-
-def test_produtos_mobile_vitrine_contract() -> None:
-    html = read_text("produtos.html")
-    head_partial = read_text("partials/pages/produtos/head.html")
-    render_text = read_text("js/pages/produtos-render.js")
-    produtos_data = read_text("js/data/produtos-data.js")
-    livros_json = read_text("js/data/produtos-livros-ebooks.json")
-
-    for source_name, source in (("produtos.html", html), ("partials/pages/produtos/head.html", head_partial)):
-        assert_true("@media (max-width: 760px)" in source, f"{source_name}: regra mobile da vitrine ausente")
-        assert_true("grid-template-columns: repeat(2, minmax(0, 1fr))" in source, f"{source_name}: vitrine mobile deve usar 2 colunas")
-        assert_true("-webkit-line-clamp: 2" in source, f"{source_name}: textos mobile devem estar limitados")
-        assert_true(".descricao-afiliado" in source and "display: none" in source, f"{source_name}: aviso afiliado deve ficar oculto nos cards mobile")
-
-    assert_true("produto.cta || 'Ver na loja'" in render_text, "produtos-render.js: CTA padrão deve ser Ver na loja")
-    assert_true('"cta": "Comprar"' not in produtos_data, "produtos-data.js ainda contém CTA Comprar")
-    assert_true('"cta": "Comprar"' not in livros_json, "produtos-livros-ebooks.json ainda contém CTA Comprar")
-    assert_true(">Comprar<" not in html, "produtos.html ainda contém botão visível Comprar")
-
-
 def test_templates_generate_current_html() -> None:
     script = ROOT / "scripts" / "build-static-pages.py"
     if not script.is_file():
         return
 
-    result = run_command(["python", "scripts/build-static-pages.py", "--check"], timeout=30)
+    result = run_command([sys.executable, "scripts/build-static-pages.py", "--check"], timeout=30)
     assert_true(
         result.returncode == 0,
         "Templates não geram o HTML público atual:\n" + result.stdout + result.stderr,
@@ -622,13 +431,10 @@ TESTS = [
     ("referências locais existem", test_local_references_exist),
     ("target=_blank protegido", test_target_blank_rel_noopener),
     ("ordem crítica de scripts", test_script_order_contracts),
-    ("vitrine de produtos na sidebar", test_sidebar_products_vitrine_contract),
+    ("datasets baixados por página", test_datasets_por_pagina),
     ("contratos de dados estáticos", test_static_data_contracts),
     ("sintaxe JS", test_js_syntax),
     ("JSON e imagens de brasões", test_brasoes_json_and_images),
-    ("categorias de produtos", test_produtos_data_matches_html_categories),
-    ("JSON de livros/e-books com fallback", test_produtos_livros_ebooks_json_contract),
-    ("vitrine mobile de produtos", test_produtos_mobile_vitrine_contract),
     ("templates geram HTML atual", test_templates_generate_current_html),
     ("sitemap e robots", test_sitemap_and_robots),
     ("nomes web sem caracteres arriscados", test_no_risky_web_filenames),

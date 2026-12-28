@@ -14,33 +14,16 @@ python scripts/test-basic-behaviors.py
 
 ## O que os testes cobrem
 
-- Existência das páginas públicas principais.
-- Metadados mínimos de HTML, `canonical` e `data-page`.
-- Estrutura compartilhada do app: header, seletor institucional, menu lateral, navegação inferior e toast.
-- Menu ativo por página.
-- IDs usados pelos fluxos principais:
-  - home;
-  - remuneração;
-  - direitos;
-  - direitos e vantagens;
-  - brasões;
-  - concursos;
-  - comparador;
-  - ações judiciais;
-  - associações e sindicatos;
-  - produtos;
-  - anuncie;
-  - 404.
-- Referências locais de `href` e `src`.
-- Links `target="_blank"` com `noopener`.
-- Ordem crítica de scripts globais.
-- Contratos mínimos dos arquivos de dados estáticos.
+- Existência das páginas públicas, metadados mínimos, `canonical` e `data-page`.
+- Estrutura do layout atual (`usp-*`), menu principal e item ativo.
+- IDs que o JavaScript de cada página procura.
+- Referências locais de `href` e `src`, e links `target="_blank"` com `noopener`.
+- Ordem dos scripts que dependem de globais.
+- Conjuntos de dados baixados por página (`data-chaves`).
 - Sintaxe JavaScript com `node --check`.
-- Validação do JSON de brasões e existência das imagens.
-- Categorias de produtos usadas no HTML versus `produtos-data.js`.
+- JSON de brasões e existência das imagens.
 - Templates gerando o HTML público atual.
-- `sitemap.xml` e `robots.txt`.
-- Nomes de arquivos web sem caracteres arriscados.
+- `sitemap.xml`, `robots.txt` e nomes de arquivos sem caracteres arriscados.
 
 ## Quando rodar
 
