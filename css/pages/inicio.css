@@ -44,7 +44,7 @@
 .inicio-noticia-link { display: flex; flex-direction: column; flex: 1; }
 .inicio-noticia-imagem { --capa: #173951; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 28px; gap: 10px; height: 180px; isolation: isolate; background: radial-gradient(ellipse at 85% 20%, #ffffff12, transparent 55%), linear-gradient(130deg, var(--capa), #081522); color: #fff; overflow: hidden; }
 .inicio-noticia-imagem::before { content: ''; position: absolute; z-index: -1; width: 300px; height: 300px; border: 1px solid #ffffff20; border-radius: 50%; right: -80px; top: -150px; box-shadow: 0 0 0 40px #ffffff04, 0 0 0 80px #ffffff04; }
-.inicio-capa--militar { --capa: #294e4a; } .inicio-capa--bombeiros { --capa: #804438; } .inicio-capa--previsao { --capa: #4b4964; }
+.inicio-capa--militar { --capa: #294e4a; } .inicio-capa--bombeiros { --capa: #804438; } .inicio-capa--penal { --capa: #46505a; } .inicio-capa--previsao { --capa: #4b4964; }
 .inicio-capa-texto { display: grid; gap: 10px; min-width: 0; }
 .inicio-capa-texto small { color: #dce5eb; font-size: 8px; letter-spacing: .13em; }
 .inicio-capa-texto strong { font-size: clamp(30px, 3.2vw, 43px); line-height: 1; letter-spacing: -.04em; font-weight: 800; }

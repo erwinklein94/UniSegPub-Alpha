@@ -44,6 +44,7 @@
 .concurso-capa { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 27px 30px; background: radial-gradient(ellipse at right,#234463,#0b233d 80%); color: #fff; min-height: 160px; }
 .concurso-capa--bombeiros { background: radial-gradient(ellipse at right,#83482c,#3b201f 85%); }
 .concurso-capa--militar { background: radial-gradient(ellipse at right,#465e41,#1a302d 85%); }
+.concurso-capa--penal { background: radial-gradient(ellipse at right,#4d5660,#22282f 85%); }
 .concurso-capa--previsao { background: radial-gradient(ellipse at right,#665331,#262738 85%); }
 .concurso-capa > div { min-width: 0; }
 .concurso-capa span { font-family: var(--usp-mono); font-size: 10px; letter-spacing: .08em; color: #d4dfeb; }

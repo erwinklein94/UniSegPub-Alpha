@@ -6,7 +6,7 @@ const escape = valor => String(valor || '').replace(/[&<>"']/g, c => ({ '&':'&am
 const data = iso => iso.split('-').reverse().join('/');
 const instante = dados.revisadoEm + 'T12:00:00-03:00';
 const externo = 'target="_blank" rel="noopener noreferrer"';
-const grupos = [['abertas', 'Inscrições no período informado', 'Encontre sua próxima oportunidade', 'Confira o encerramento e as retificações antes de realizar a inscrição.'], ['andamento', 'Para quem já se inscreveu', 'Acompanhe as próximas etapas', 'Gabaritos, avaliações e convocações dos concursos com inscrições encerradas.'], ['preparacao', 'No radar', 'Preparação de novos editais', 'Comunicados datados não garantem edital, vagas ou abertura de inscrições.']];
+const grupos = [['abertas', 'Inscrições no período informado', 'Encontre sua próxima oportunidade', 'Confira o encerramento e as retificações antes de realizar a inscrição.'], ['andamento', 'Para quem já se inscreveu', 'Acompanhe as próximas etapas', 'Gabaritos, avaliações e convocações dos concursos com inscrições encerradas.'], ['preparacao', 'No radar', 'Próximas inscrições e editais em preparação', 'Editais publicados com inscrições por abrir e comunicados oficiais. Comunicado sem edital não garante vagas nem abertura de inscrições.']];
 const cards = item => {
   const estado = estadoConcurso(item, dados.revisadoEm, instante);
   const detalhes = [['Cargos', item.cargos], ['Banca', item.banca], ['Referência de remuneração', item.salario], ['Requisitos', item.requisitos], ['Etapa / acompanhamento', item.etapa]];

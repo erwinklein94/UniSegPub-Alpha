@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { INSTITUICOES_INICIO, instituicaoDaEscolha, filtrarInstituicoes, situacaoInicio } from '../js/pages/inicio-modelo.js';
 const dados = JSON.parse(fs.readFileSync('data/inicio/concursos.json', 'utf8'));
-const p = { ...dados.itens.find(i => i.id === 'pcpe-2026'), revisadoEm: dados.revisadoEm };
+// Item fixo: a regra de prazo não depende de quais concursos estão em destaque hoje.
+const p = { situacao: 'inscricoes', inicio: '2026-10-15T00:00:00-03:00', fim: '2026-12-16T18:00:00-03:00', revisadoEm: '2026-10-25' };
 
 test('os 110 atalhos apontam para instituições existentes, inclusive as siglas excepcionais', () => {
   assert.equal(INSTITUICOES_INICIO.length, 110);
