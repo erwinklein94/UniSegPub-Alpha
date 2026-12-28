@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { criarHandler, validarFiltros, criarRelatorios, normalizarRelatorio } from '../supabase/functions/google-analytics/handler.js';
-import { preencherDias, graficoDiario } from '../js/pages/admin-google-analytics-modelo.js';
+import { preencherDias, nomeCanal, nomePais, compararPaginasGoogle } from '../js/pages/admin-google-analytics-modelo.js';
 
 const url = query => new URL('https://example.test/google-analytics?' + query);
 const query = 'inicio=2026-10-01&fim=2026-10-20';
@@ -50,9 +50,18 @@ test('normaliza ausência de linhas e preenche lacunas do gráfico sem somar usu
   assert.deepEqual(normalizarRelatorio({ metricHeaders: [{ name: 'activeUsers' }] }).linhas, []);
   const dias = preencherDias([{ date: '20261002', activeUsers: 5, sessions: 8, screenPageViews: 12 }], '2026-10-01', '2026-10-03');
   assert.deepEqual(dias.map(d => d.activeUsers), [0, 5, 0]);
-  const svg = graficoDiario(dias, 'activeUsers', '<script>');
-  assert.ok(!svg.includes('<script>')); assert.ok(!svg.includes('NaN'));
-  assert.ok(!graficoDiario([dias[0]], 'sessions', 'Sessões').includes('NaN'));
+});
+test('canais e países aparecem em português e o desconhecido fica como veio', () => {
+  assert.equal(nomeCanal('Organic Search'), 'Busca (Google, Bing…)'); assert.equal(nomeCanal('Canal Novo'), 'Canal Novo'); assert.equal(nomeCanal(''), 'Não identificado'); assert.equal(nomeCanal('constructor'), 'constructor');
+  assert.equal(nomePais('Brazil'), 'Brasil'); assert.equal(nomePais('United States'), 'Estados Unidos'); assert.equal(nomePais('(not set)'), 'Não identificado'); assert.equal(nomePais('Lugar Novo'), 'Lugar Novo');
+});
+test('página fora da lista anterior só é novidade quando a lista anterior estava completa', () => {
+  const atual = { linhas: [{ pagePath: '/', screenPageViews: 30, activeUsers: 20 }, { pagePath: '/artigos/concurso-pmmg.html', screenPageViews: 12, activeUsers: 9 }] };
+  const anterior = { linhas: [{ pagePath: '/index.html', screenPageViews: 18 }], totalLinhas: 1 };
+  const completa = compararPaginasGoogle(atual, anterior);
+  assert.deepEqual(completa.map(p => [p.pagina, p.anterior, p.diferenca]), [['index.html', 18, 12], ['artigos/concurso-pmmg.html', 0, 12]]);
+  assert.equal(compararPaginasGoogle(atual, { ...anterior, totalLinhas: 60 })[1].diferenca, null);
+  assert.deepEqual(compararPaginasGoogle(atual, undefined).map(p => p.diferenca), [null, null]);
 });
 test('fluxo assina credencial, consulta Google a cada atualização e não expõe segredos', async () => {
   const chaves = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify']);

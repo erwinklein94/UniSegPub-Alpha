@@ -1,61 +1,158 @@
-import {categorias,dinheiro,ganho,legendaGanho,listar,linkSeguro,chaveSimulacao,somarSimulacao} from './admin-produtos-modelo.js?v=20261018soma1';
-import { montarSelecaoShopee } from './admin-shopee.js?v=20261020api1';
+import { categorias, dinheiro, ganho, legendaGanho, listar, linkSeguro, chaveSimulacao, somarSimulacao, filtrarProdutos } from './admin-produtos-modelo.js?v=20261228painel1';
+import { agregarCliques, carregarRegistros, diaSP, idProduto, somarDias, tituloPagina, INICIO_CLIQUES, SO_CLIQUES } from './admin-analytics.js?v=20261228painel1';
+import { montarSelecaoShopee } from './admin-shopee.js?v=20261228painel1';
 import { SUPABASE_URL as URL_BASE, CHAVE, sessaoSalva as sessao, encerrarSessao, entrar } from './admin-sessao.js?v=20261228rev1';
-const $=s=>document.querySelector(s);
-let simulacao={};
-try{simulacao=JSON.parse(sessionStorage.getItem('usp_simulacao_mensal')||'{}');if(!simulacao||typeof simulacao!=='object')simulacao={};}catch{}
-let resultadosVisiveis=[];
-function guardarSimulacao(){try{sessionStorage.setItem('usp_simulacao_mensal',JSON.stringify(simulacao));}catch{}}
-function atualizarSoma(){const t=somarSimulacao(listar(catalogo,comissoes),simulacao);$('#simulacao-total').textContent=dinheiro(t.total);$('#simulacao-resumo').textContent=t.vendas+' vendas/mês simuladas em '+t.produtos+' produtos. '+(t.semComissao?t.semComissao+' venda(s) sem comissão conhecida ficaram fora do total.':'Todos os ganhos simulados têm comissão informada.');}
-let catalogo={},comissoes=[],versao=null,selecionado=null,carregando=false;
-function mensagem(texto,erro=false){$('#estado-produtos').textContent=texto;$('#estado-produtos').classList.toggle('login-erro',erro);}
-function sair(){encerrarSessao();selecaoShopee.limpar();catalogo={};comissoes=[];versao=null;$('#linhas-produtos').replaceChildren();$('#shopee-selecao').value='';$('#shopee-estado').textContent='';$('#editor-produto').hidden=true;$('#tela-dashboard').hidden=true;$('#tela-login').hidden=false;}
-async function api(caminho,opcoes={}){
-  const s=sessao();if(!s){sair();throw Error('Sua sessão expirou. Entre novamente.');}
-  const r=await fetch(URL_BASE+'/rest/v1/'+caminho,{...opcoes,cache:'no-store',headers:{apikey:CHAVE,Authorization:'Bearer '+s.token,'Content-Type':'application/json',...opcoes.headers}});
-  if(r.status===401){sair();throw Error('Sessão expirada. Entre novamente.');}
-  if(!r.ok){let e={};try{e=await r.json();}catch{}throw Error(r.status===403?'Acesso restrito ao administrador.':e.message||'Não foi possível salvar/consultar. Tente novamente.');}
-  return r.json();
+
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+const data = d => d.split('-').reverse().join('/');
+const POR_VEZ = 15;
+let catalogo = {}, comissoes = [], versao = null, cliques = null;
+let selecionado = null, carregando = false, mostrando = POR_VEZ;
+let simulacao = {};
+try { simulacao = JSON.parse(sessionStorage.getItem('usp_simulacao_mensal') || '{}'); if (!simulacao || typeof simulacao !== 'object') simulacao = {}; } catch { /* Simulação é opcional. */ }
+
+function mensagem(texto, erro = false) { $('#estado-produtos').hidden = !texto; $('#estado-produtos').textContent = texto; $('#estado-produtos').classList.toggle('erro', erro); }
+function criar(tag, texto = '', classe = '') { const e = document.createElement(tag); e.textContent = texto; e.className = classe; return e; }
+
+function sair() {
+  encerrarSessao(); selecaoShopee.limpar();
+  catalogo = {}; comissoes = []; versao = null; cliques = null; selecionado = null;
+  $('#linhas-produtos').replaceChildren(); $('#simulacao-linhas').replaceChildren();
+  $('#form-produto').reset(); $('#editor-produto').hidden = true;
+  $('#shopee-selecao').value = ''; $('#shopee-estado').textContent = '';
+  $('#tela-dashboard').hidden = true; $('#tela-login').hidden = false;
 }
-async function carregar(){
-  if(carregando)return;carregando=true;$('#atualizar-produtos').disabled=true;$('#novo-produto').disabled=true;mensagem('Carregando catálogo e comissões…');
-  try{
-    const [dados,privados]=await Promise.all([api('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo,updated_at'),api('produtos_comissoes?select=*&limit=5000')]);
-    if(!dados[0])throw Error('Catálogo não encontrado.');
-    catalogo=dados[0].conteudo;versao=dados[0].updated_at;comissoes=privados;renderizar();mensagem('Catálogo atualizado. Comissões são previsões, não vendas recebidas.');$('#novo-produto').disabled=false;
-  }catch(e){mensagem(e.message,true);}finally{carregando=false;$('#atualizar-produtos').disabled=false;}
+
+async function buscar(caminho, headers = {}, opcoes = {}) {
+  const s = sessao(); if (!s) { sair(); throw Error('Sua sessão expirou. Entre novamente.'); }
+  const r = await fetch(URL_BASE + '/rest/v1/' + caminho, { ...opcoes, cache: 'no-store', headers: { apikey: CHAVE, Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json', ...headers } });
+  if (r.status === 401) { sair(); throw Error('Sessão expirada. Entre novamente.'); }
+  if (!r.ok) { let e = {}; try { e = await r.json(); } catch { /* Resposta sem detalhe. */ } throw Error(r.status === 403 ? 'Acesso restrito ao administrador.' : e.message || 'Não foi possível salvar/consultar. Tente novamente.'); }
+  return r;
 }
-function bloqueado(p){return !window.UNISEGPUB_LINKS_PRODUTOS?.permitido(p.href);}
-function situacao(p){return bloqueado(p)?'Link indisponível':p.ativo===false?'Pausado':'Publicado';}
-function celula(tr,texto){const td=document.createElement('td');td.textContent=texto;tr.append(td);return td;}
-function renderizar(){
-  const todos=listar(catalogo,comissoes);const busca=$('#busca-produto').value.toLocaleLowerCase('pt-BR');
-  const itens=todos.filter(i=>(!$('#categoria-filtro').value||i.categoria===$('#categoria-filtro').value)&&`${i.produto.titulo} ${i.produto.href}`.toLocaleLowerCase('pt-BR').includes(busca)&&(!$('#status-filtro').value||situacao(i.produto)===$('#status-filtro').value));
-  resultadosVisiveis=itens;
-  $('#total-produtos').textContent=todos.filter(i=>situacao(i.produto)==='Publicado').length;
-  $('#com-comissao').textContent=todos.filter(i=>situacao(i.produto)==='Publicado'&&ganho(i.comissao)!=null).length;
-  $('#sem-comissao').textContent=todos.filter(i=>situacao(i.produto)==='Publicado'&&ganho(i.comissao)==null).length;
-  const corpo=$('#linhas-produtos');corpo.replaceChildren();
-  for(const item of itens){const {produto:p,comissao:c}=item;const tr=document.createElement('tr');
-    celula(tr,p.titulo);celula(tr,categorias[item.categoria]);celula(tr,situacao(p));
-    const td=celula(tr,'');if(linkSeguro(p.href)){const a=document.createElement('a');a.href=p.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=p.href;td.append(a);}else td.textContent=p.href||'Sem link';
-    celula(tr,dinheiro(c?.preco));celula(tr,c?.percentual==null?'—':Number(c.percentual)+'%');celula(tr,legendaGanho(c));
-    const quantidade=Number(simulacao[chaveSimulacao(item)]||0);const qtdTd=celula(tr,'');const input=document.createElement('input');input.type='number';input.min='0';input.max='100000';input.step='1';input.value=quantidade;input.className='vendas-mensais';input.setAttribute('aria-label','Vendas mensais de '+p.titulo);qtdTd.append(input);
-    const projecao=celula(tr,ganho(c)==null?'Não informado':dinheiro(ganho(c)*quantidade));
-    input.addEventListener('input',()=>{const q=Number(input.value);if(input.value===''||!Number.isInteger(q)||q<0||q>100000){input.setCustomValidity('Informe um inteiro de 0 a 100.000.');input.setAttribute('aria-invalid','true');delete simulacao[chaveSimulacao(item)];guardarSimulacao();atualizarSoma();projecao.textContent='Quantidade inválida';return;}input.setCustomValidity('');input.removeAttribute('aria-invalid');simulacao[chaveSimulacao(item)]=q;guardarSimulacao();projecao.textContent=ganho(c)==null?'Não informado':dinheiro(ganho(c)*q);atualizarSoma();});
-    celula(tr,c?.conferido_em?c.conferido_em.split('-').reverse().join('/'):'Não conferido');
-    const acao=celula(tr,'');const b=document.createElement('button');b.type='button';b.className='btn-suave';b.textContent='Editar';b.setAttribute('aria-label','Editar '+p.titulo);b.onclick=()=>editar(item);acao.append(b);corpo.append(tr);
-  }
-  atualizarSoma();
-  $('#resultado-produtos').textContent=itens.length+' anúncio(s) encontrado(s).';$('#vazio-produtos').hidden=itens.length>0;
+const api = async (caminho, opcoes) => (await buscar(caminho, {}, opcoes)).json();
+
+/* Sem a contagem a lista continua: só os cliques aparecem como "—". */
+async function carregarCliques() {
+  const hoje = diaSP(), inicio = somarDias(hoje, -29);
+  try { return agregarCliques(await carregarRegistros(buscar, { anteriorInicio: inicio, fim: hoje }, new Date(), undefined, SO_CLIQUES), [], inicio, hoje); }
+  catch { return null; }
 }
-function editar(item=null){
-  selecionado=item;$('#form-produto').reset();$('#categoria-produto').disabled=!!item;
-  const p=item?.produto||{},c=item?.comissao||{};
-  $('#editor-titulo').textContent=item?'Editar anúncio':'Novo anúncio';
-  for(const [id,valor] of Object.entries({'categoria-produto':item?.categoria||'cursosGerais','titulo-produto':p.titulo||'','descricao-produto':p.descricao||'','href-produto':p.href||'','imagem-produto':p.imagem?.src||'','preco-produto':c.preco??'','comissao-produto':c.comissao??'','percentual-produto':c.percentual??'','tipo-comissao':c.tipo||'maxima','data-comissao':c.conferido_em||'','fonte-comissao':c.fonte||'','notas-comissao':c.observacoes||''}))$('#'+id).value=valor;
-  $('#ativo-produto').checked=p.ativo!==false;$('#destaque-produto').checked=!!p.destaque;
-  $('#erro-editor').textContent='';$('#editor-produto').hidden=false;$('#editor-produto').scrollIntoView({behavior:'smooth',block:'start'});$('#titulo-produto').focus({preventScroll:true});
+
+async function carregar() {
+  if (carregando) return;
+  carregando = true; $('#atualizar-produtos').disabled = true; $('#novo-produto').disabled = true;
+  mensagem('Carregando os produtos…');
+  try {
+    const [dados, privados, contagem] = await Promise.all([api('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo,updated_at'), api('produtos_comissoes?select=*&limit=5000'), carregarCliques()]);
+    if (!dados[0]) throw Error('Catálogo não encontrado.');
+    catalogo = dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados; cliques = contagem;
+    renderizar(); mensagem(''); $('#novo-produto').disabled = false;
+    $('#produtos-ultima').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  } catch (e) { mensagem(e.message, true); }
+  finally { carregando = false; $('#atualizar-produtos').disabled = false; }
+}
+
+function bloqueado(p) { return !window.UNISEGPUB_LINKS_PRODUTOS?.permitido(p.href); }
+function situacao(p) { return bloqueado(p) ? 'Link indisponível' : p.ativo === false ? 'Pausado' : 'Publicado'; }
+const NOMES_SITUACAO = { Publicado: ['No site', 'bom'], Pausado: ['Pausado', 'neutra'], 'Link indisponível': ['Link fora do ar', 'atencao'] };
+function todosOsItens() {
+  const porProduto = new Map(cliques?.produtos.map(p => [p.chave, p]));
+  return listar(catalogo, comissoes).map(i => {
+    const contagem = porProduto.get(idProduto(i.produto));
+    return { ...i, situacao: situacao(i.produto), cliques: cliques ? contagem?.total || 0 : null, pagina: contagem?.pagina };
+  });
+}
+
+function renderizar() {
+  const todos = todosOsItens(), noSite = todos.filter(i => i.situacao === 'Publicado');
+  const pausados = todos.filter(i => i.situacao === 'Pausado').length, fora = todos.filter(i => i.situacao === 'Link indisponível').length;
+  $('#total-produtos').textContent = fmt(noSite.length);
+  $('#total-detalhe').textContent = [pausados && `${pausados} pausados`, fora && `${fora} com link fora do ar`].filter(Boolean).join(' · ') || 'Nenhum pausado';
+  const desde = !cliques ? 'Não foi possível contar agora' : cliques.parcial ? 'Contagem desde ' + data(INICIO_CLIQUES) : 'Vezes que alguém abriu a loja';
+  $('#total-cliques').textContent = cliques ? fmt(cliques.total) : '—';
+  $('#cliques-detalhe').textContent = desde;
+  $('#total-abertos').textContent = cliques ? fmt(noSite.filter(i => i.cliques).length) : '—';
+  $('#abertos-detalhe').textContent = `Dos ${fmt(noSite.length)} no site, com ao menos um clique`;
+  $('#sem-comissao').textContent = fmt(noSite.filter(i => ganho(i.comissao) == null).length);
+  renderizarLista(todos); renderizarSimulacao();
+}
+
+function renderizarLista(todos = todosOsItens()) {
+  const itens = filtrarProdutos(todos, { busca: $('#busca-produto').value, categoria: $('#categoria-filtro').value, mostrar: $('#status-filtro').value, ordem: $('#ordem-produtos').value });
+  $('#linhas-produtos').replaceChildren(...itens.slice(0, mostrando).map(linha));
+  $('#resultado-produtos').textContent = itens.length === 1 ? '1 produto.' : fmt(itens.length) + ' produtos.';
+  $('#vazio-produtos').hidden = itens.length > 0;
+  const faltam = itens.length - mostrando;
+  $('#mostrar-mais').hidden = faltam <= 0;
+  $('#mostrar-mais').textContent = `Mostrar mais ${Math.min(POR_VEZ, faltam)} de ${faltam}`;
+}
+
+function linha(item) {
+  const { produto: p, comissao: c } = item, li = document.createElement('li');
+  const nome = criar('div', '', 'produto-nome'), complemento = criar('small', categorias[item.categoria] + (p.destaque ? ' · com prioridade' : '') + ' · ');
+  if (linkSeguro(p.href)) {
+    const host = new URL(p.href).hostname, a = criar('a', ({ 'go.hotmart.com': 'Hotmart', 's.shopee.com.br': 'Shopee', 'shope.ee': 'Shopee' }[host] || host) + ' ↗');
+    a.href = p.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', 'Abrir a loja: ' + p.titulo); complemento.append(a);
+  } else complemento.append('sem link válido');
+  nome.append(criar('strong', p.titulo), complemento);
+  const numero = (valor, legenda) => { const d = document.createElement('div'); d.append(criar('strong', valor), criar('small', legenda)); return d; };
+  const [estado, tom] = NOMES_SITUACAO[item.situacao], dados = criar('div', '', 'produto-dados'), valor = ganho(c);
+  dados.append(criar('span', estado, 'etiqueta ' + tom), numero(item.cliques == null ? '—' : fmt(item.cliques), item.cliques === 1 ? 'clique' : 'cliques'),
+    numero(valor == null ? '—' : legendaGanho(c), valor == null ? 'comissão não anotada' : 'por venda' + (c.conferido_em ? ', em ' + data(c.conferido_em) : '')));
+  if (item.pagina) dados.children[1].title = 'Mais aberto em ' + tituloPagina(item.pagina);
+  const editarBotao = criar('button', 'Editar', 'btn-suave');
+  editarBotao.type = 'button'; editarBotao.dataset.chave = chaveSimulacao(item); editarBotao.setAttribute('aria-label', 'Editar ' + p.titulo);
+  editarBotao.onclick = () => editar(item);
+  li.append(nome, dados, editarBotao);
+  return li;
+}
+
+/* Simulação: só produtos no site com ganho conhecido; os outros não têm como entrar na conta. */
+const itensSimulacao = () => filtrarProdutos(todosOsItens(), { mostrar: 'Publicado', ordem: 'ganho' }).filter(i => ganho(i.comissao) != null);
+function guardarSimulacao() { try { sessionStorage.setItem('usp_simulacao_mensal', JSON.stringify(simulacao)); } catch { /* Continua valendo nesta tela. */ } }
+function atualizarSoma(itens = itensSimulacao()) {
+  const t = somarSimulacao(itens, simulacao);
+  $('#simulacao-total').textContent = dinheiro(t.total);
+  $('#simulacao-resumo').textContent = !itens.length ? 'Anote o ganho por venda de algum produto para simular.' : t.vendas ? `${fmt(t.vendas)} vendas por mês em ${fmt(t.produtos)} produtos. Usa o ganho anotado em cada um, que pode ser o máximo.` : 'Escreva quantas vendas por mês você imagina em cada produto.';
+}
+function renderizarSimulacao() {
+  const itens = itensSimulacao();
+  $('#simulacao-linhas').replaceChildren(...itens.map(item => {
+    const chave = chaveSimulacao(item), valor = ganho(item.comissao), tr = document.createElement('tr'), nome = criar('td', item.produto.titulo), campo = document.createElement('td'), total = document.createElement('td');
+    nome.append(criar('small', legendaGanho(item.comissao) + ' por venda'));
+    const input = document.createElement('input');
+    Object.assign(input, { type: 'number', inputMode: 'numeric', min: '0', max: '100000', step: '1', value: Number(simulacao[chave] || 0), className: 'vendas-mensais' });
+    input.setAttribute('aria-label', 'Vendas por mês de ' + item.produto.titulo);
+    const mostrar = () => { total.textContent = dinheiro(valor * (simulacao[chave] || 0)); };
+    input.addEventListener('input', () => {
+      const q = Number(input.value), valido = input.value !== '' && Number.isInteger(q) && q >= 0 && q <= 100000;
+      input.toggleAttribute('aria-invalid', !valido);
+      if (valido) { simulacao[chave] = q; mostrar(); } else { delete simulacao[chave]; total.textContent = 'De 0 a 100.000'; }
+      guardarSimulacao(); atualizarSoma(itens);
+    });
+    mostrar(); campo.append(input); tr.append(nome, campo, total);
+    return tr;
+  }));
+  atualizarSoma(itens);
+}
+
+function editar(item = null) {
+  selecionado = item; $('#form-produto').reset(); $('#categoria-produto').disabled = !!item;
+  const p = item?.produto || {}, c = item?.comissao || {};
+  $('#editor-titulo').textContent = item ? 'Editar produto' : 'Novo produto';
+  for (const [id, valor] of Object.entries({ 'categoria-produto': item?.categoria || 'cursosGerais', 'titulo-produto': p.titulo || '', 'descricao-produto': p.descricao || '', 'href-produto': p.href || '', 'imagem-produto': p.imagem?.src || '', 'preco-produto': c.preco ?? '', 'comissao-produto': c.comissao ?? '', 'percentual-produto': c.percentual ?? '', 'tipo-comissao': c.tipo || 'maxima', 'data-comissao': c.conferido_em || '', 'fonte-comissao': c.fonte || '', 'notas-comissao': c.observacoes || '' })) $('#' + id).value = valor;
+  $('#ativo-produto').checked = p.ativo !== false; $('#destaque-produto').checked = !!p.destaque;
+  $('#erro-editor').textContent = ''; $('#editor-produto').hidden = false;
+  $('#editor-produto').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#titulo-produto').focus({ preventScroll: true });
+}
+/* Ao fechar, a tela volta para a linha de onde a edição saiu. */
+function fecharEditor() {
+  const chave = selecionado && chaveSimulacao(selecionado);
+  $('#editor-produto').hidden = true; selecionado = null;
+  const botao = [...document.querySelectorAll('[data-chave]')].find(b => b.dataset.chave === chave) || $('#novo-produto');
+  botao.focus({ preventScroll: true }); botao.scrollIntoView({ block: 'center' });
 }
 function conferirEditorShopee() {
   if (!sessao()) throw Error('Entre novamente no admin.');
@@ -69,29 +166,39 @@ const selecaoShopee = montarSelecaoShopee({ sessao, aoExpirar: sair, listarAtuai
     for (const [campo, id] of Object.entries({ categoria: 'categoria-produto', titulo: 'titulo-produto', descricao: 'descricao-produto', href: 'href-produto', imagem: 'imagem-produto', preco: 'preco-produto', percentual: 'percentual-produto', comissao: 'comissao-produto', tipo: 'tipo-comissao', conferido_em: 'data-comissao', fonte: 'fonte-comissao' })) $('#' + id).value = item[campo] ?? '';
     $('#ativo-produto').checked = false; $('#destaque-produto').checked = false;
     $('#notas-comissao').value = item.observacoes || 'Seleção assistida Shopee. Referência para canal externo/Redes sociais; conferir vigência e condições antes de publicar.';
-    $('#editor-titulo').textContent = 'Revisar anúncio Shopee';
+    $('#editor-titulo').textContent = 'Revisar produto da Shopee';
   }
 });
-$('#form-produto').addEventListener('submit',async e=>{
-  e.preventDefault();if(!$('#form-produto').reportValidity())return;
-  const p={titulo:$('#titulo-produto').value.trim(),descricao:$('#descricao-produto').value.trim(),href:$('#href-produto').value.trim(),imagem:$('#imagem-produto').value.trim(),ativo:$('#ativo-produto').checked,destaque:$('#destaque-produto').checked};
-  if(!linkSeguro(p.href)||!linkSeguro(p.imagem,true)){$('#erro-editor').textContent='Use um link HTTPS e uma imagem HTTPS ou em img/.';return;}
-  if(p.ativo&&bloqueado(p)){$('#erro-editor').textContent='Este link foi confirmado como indisponível. Atualize o link ou pause o anúncio.';return;}
-  const c={};for(const [campo,id] of Object.entries({preco:'preco-produto',comissao:'comissao-produto',percentual:'percentual-produto',tipo:'tipo-comissao',conferido_em:'data-comissao',fonte:'fonte-comissao',observacoes:'notas-comissao'}))c[campo]=$('#'+id).value||null;
-  $('#salvar-produto').disabled=true;$('#erro-editor').textContent='';
-  try{await api('rpc/admin_salvar_produto',{method:'POST',body:JSON.stringify({p_categoria:$('#categoria-produto').value,p_href_original:selecionado?.produto.href||'',p_produto:p,p_comissao:c,p_versao:versao})});
-    $('#editor-produto').hidden=true;await carregar();mensagem('Anúncio salvo. O site recebe a alteração ao abrir ou recarregar as páginas.');
-  }catch(e){$('#erro-editor').textContent=e.message;}finally{$('#salvar-produto').disabled=false;}
+
+$('#form-produto').addEventListener('submit', async e => {
+  e.preventDefault(); if (!$('#form-produto').reportValidity()) return;
+  const p = { titulo: $('#titulo-produto').value.trim(), descricao: $('#descricao-produto').value.trim(), href: $('#href-produto').value.trim(), imagem: $('#imagem-produto').value.trim(), ativo: $('#ativo-produto').checked, destaque: $('#destaque-produto').checked };
+  if (!linkSeguro(p.href) || !linkSeguro(p.imagem, true)) { $('#erro-editor').textContent = 'Use um link HTTPS e uma imagem HTTPS ou em img/.'; return; }
+  if (p.ativo && bloqueado(p)) { $('#erro-editor').textContent = 'Este link foi confirmado como indisponível. Troque o link ou desmarque “Mostrar no site”.'; return; }
+  const c = {}; for (const [campo, id] of Object.entries({ preco: 'preco-produto', comissao: 'comissao-produto', percentual: 'percentual-produto', tipo: 'tipo-comissao', conferido_em: 'data-comissao', fonte: 'fonte-comissao', observacoes: 'notas-comissao' })) c[campo] = $('#' + id).value || null;
+  $('#salvar-produto').disabled = true; $('#erro-editor').textContent = '';
+  try {
+    await api('rpc/admin_salvar_produto', { method: 'POST', body: JSON.stringify({ p_categoria: $('#categoria-produto').value, p_href_original: selecionado?.produto.href || '', p_produto: p, p_comissao: c, p_versao: versao }) });
+    await carregar(); fecharEditor();
+    if (!$('#estado-produtos').classList.contains('erro')) mensagem('Produto salvo. O site mostra a mudança quando a página for aberta de novo.');
+  } catch (e) { $('#erro-editor').textContent = e.message; } finally { $('#salvar-produto').disabled = false; }
 });
-$('#form-login').addEventListener('submit',async e=>{e.preventDefault();$('#login-botao').disabled=true;$('#login-erro').textContent='';try{
-  await entrar($('#login-email').value,$('#login-senha').value);$('#login-senha').value='';abrir();
-}catch(e){$('#login-erro').textContent=e.message;}finally{$('#login-botao').disabled=false;}});
-function abrir(){$('#tela-login').hidden=true;$('#tela-dashboard').hidden=false;try{localStorage.setItem('usp_nao_contar','1');}catch{}carregar();}
-$('#botao-sair').onclick=sair;
-$('#botao-tema').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t);}catch{}};
-$('#atualizar-produtos').onclick=()=>{if(!$('#editor-produto').hidden){mensagem('Feche o editor antes de atualizar, para preservar as alterações em andamento.',true);return;}carregar();};
-$('#novo-produto').onclick=()=>editar();$('#cancelar-produto').onclick=()=>{$('#editor-produto').hidden=true;selecionado=null;};
-$('#aplicar-vendas').onclick=()=>{const q=Number($('#quantidade-vendas').value);if(!$('#quantidade-vendas').reportValidity()||!Number.isInteger(q))return;for(const item of resultadosVisiveis)simulacao[chaveSimulacao(item)]=q;guardarSimulacao();renderizar();};
-$('#zerar-simulacao').onclick=()=>{simulacao={};guardarSimulacao();renderizar();};
-for(const id of ['busca-produto','categoria-filtro','status-filtro'])$('#'+id).addEventListener('input',renderizar);
-if(sessao())abrir();
+$('#form-login').addEventListener('submit', async e => {
+  e.preventDefault(); $('#login-botao').disabled = true; $('#login-erro').textContent = '';
+  try { await entrar($('#login-email').value, $('#login-senha').value); $('#login-senha').value = ''; abrir(); }
+  catch (e) { $('#login-erro').textContent = e.message; } finally { $('#login-botao').disabled = false; }
+});
+function abrir() { $('#tela-login').hidden = true; $('#tela-dashboard').hidden = false; try { localStorage.setItem('usp_nao_contar', '1'); } catch { /* Preserva a exclusão quando possível. */ } carregar(); }
+$('#botao-sair').onclick = sair;
+$('#botao-tema').onclick = () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t;
+  try { localStorage.setItem('theme', t); } catch { /* Tema continua funcional. */ }
+};
+$('#atualizar-produtos').onclick = () => { if (!$('#editor-produto').hidden) { mensagem('Feche o editor antes de atualizar, para não perder o que você escreveu.', true); return; } carregar(); };
+$('#novo-produto').onclick = () => editar(); $('#cancelar-produto').onclick = fecharEditor;
+$('#mostrar-mais').onclick = () => { const primeiro = mostrando; mostrando += POR_VEZ; renderizarLista(); $('#linhas-produtos').children[primeiro]?.querySelector('button').focus({ preventScroll: true }); };
+$('#aplicar-vendas').onclick = () => { const q = Number($('#quantidade-vendas').value); if (!$('#quantidade-vendas').reportValidity() || !Number.isInteger(q)) return; for (const item of itensSimulacao()) simulacao[chaveSimulacao(item)] = q; guardarSimulacao(); renderizarSimulacao(); };
+$('#zerar-simulacao').onclick = () => { simulacao = {}; guardarSimulacao(); renderizarSimulacao(); };
+for (const id of ['busca-produto', 'categoria-filtro', 'status-filtro', 'ordem-produtos']) $('#' + id).addEventListener('input', () => { mostrando = POR_VEZ; renderizarLista(); });
+if (sessao()) abrir();

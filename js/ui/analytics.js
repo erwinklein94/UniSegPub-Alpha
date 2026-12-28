@@ -44,7 +44,9 @@
   function referencia() {
     try { return new URL(doc.referrer).origin; } catch { return ''; }
   }
-  function registrarAcesso() {
+  /* Uma linha por página aberta e, com o prefixo "clique/", uma por produto aberto. O painel separa as
+     duas. A autorização é a mesma da análise, e o navegador do administrador não entra na conta. */
+  function gravar(pagina, origem) {
     try {
       if (root.localStorage.getItem('usp_nao_contar') === '1') return;
       let sessao = root.sessionStorage.getItem('usp_sessao');
@@ -56,11 +58,13 @@
       root.fetch('https://luggjibketdxztvsgzgo.supabase.co/rest/v1/acessos', {
         method: 'POST', headers: { apikey: chave, Authorization: 'Bearer ' + chave,
           'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ pagina: (root.location.pathname.replace(/^\//, '') || 'index.html').slice(0, 200),
-          sessao: String(sessao).slice(0, 64), referencia: referencia() || null }), keepalive: true
+        body: JSON.stringify({ pagina: pagina.slice(0, 200), sessao: String(sessao).slice(0, 64),
+          referencia: origem ? origem.slice(0, 300) : null }), keepalive: true
       }).catch(function () {});
     } catch { /* A coleta opcional nunca interfere na página. */ }
   }
+  const paginaAtual = () => root.location.pathname.replace(/^\//, '') || 'index.html';
+  function registrarAcesso() { gravar(paginaAtual(), referencia()); }
   root.addEventListener('usp:consent-change', iniciar);
   iniciar();
   function identidade(href) {
@@ -117,6 +121,7 @@
         items: [{ item_id: produto.id, item_name: String(titulo).trim().slice(0, 100),
           affiliation: produto.plataforma, item_category: achado?.categoria || 'afiliado', quantity: 1 }]
       });
+      gravar('clique/' + produto.id, paginaAtual() + '#' + posicao);
     } catch { /* A medição nunca impede a abertura do produto. */ }
   }
   /* Só a contagem de quem usou o botão; não registra para quem a pessoa enviou. */

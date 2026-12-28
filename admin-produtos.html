@@ -13,10 +13,10 @@
       document.documentElement.style.colorScheme = tema;
     })();
   </script>
-  <link rel="stylesheet" href="css/pages/admin.css?v=20261228data1" />
-  <link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261020api1" />
+  <link rel="stylesheet" href="css/pages/admin.css?v=20261228painel1" />
+  <link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261228painel1" />
   <script defer src="js/services/produtos-disponibilidade.js?v=20261228vendas5"></script>
-<script defer src="js/ui/scroll-reveal.js?v=20261018geral1"></script>
+  <script defer src="js/ui/scroll-reveal.js?v=20261018geral1"></script>
 </head>
 <body>
   <div class="login-envelope" id="tela-login">
@@ -35,51 +35,77 @@
     <header class="barra-topo">
       <a class="marca" href="index.html"><img src="img/LOGO/logoleao.webp" alt="" width="36" height="36" /><span>UNIVERSO<span>SEGURANÇA PÚBLICA</span></span></a>
       <span class="selo-admin">Administração</span>
-      <nav aria-label="Ações do administrador"><a class="link-portal" href="admin.html">Audiência</a><a class="link-portal" href="index.html">Abrir portal ↗</a><button class="btn-icone" id="botao-tema" type="button" aria-label="Alternar tema">◐</button><button class="btn-suave" id="botao-sair" type="button">Sair</button></nav>
+      <nav aria-label="Ações do administrador"><a class="link-portal" href="index.html">Abrir portal ↗</a><button class="btn-icone" id="botao-tema" type="button" aria-label="Alternar tema">◐</button><button class="btn-suave" id="botao-sair" type="button">Sair</button></nav>
     </header>
     <main class="painel">
-<nav class="admin-abas" aria-label="Administração"><a href="admin.html">Audiência e vendas</a><a href="admin-google-analytics.html">Google Analytics</a><a href="admin-produtos.html" aria-current="page">Produtos e comissões</a></nav>
-<div class="painel-topo"><div><p class="sobretitulo">CATÁLOGO E POTENCIAL DE GANHO</p><h1>Produtos anunciados<span class="ponto">.</span></h1><p class="descricao">Controle o que aparece no portal e quanto cada venda pode render.</p></div><div class="acoes"><button class="btn-suave" type="button" id="atualizar-produtos">↻ Atualizar</button><button class="btn-primario" type="button" id="novo-produto" disabled>+ Novo anúncio</button></div></div>
-<div class="hotmart-metricas"><div><span>Produtos publicados</span><strong id="total-produtos">—</strong></div><div><span>Publicados com comissão</span><strong id="com-comissao">—</strong></div><div><span>Publicados sem comissão vigente</span><strong id="sem-comissao">—</strong></div></div>
-<p class="subtitulo">Comissões e anotações são privadas. Valores previstos dependem das regras da plataforma, descontos, taxas e eventuais estornos. Veja as vendas recebidas no painel de audiência e vendas.</p>
-<p class="subtitulo">Preços Hotmart são referências máximas anunciadas; comissões “até” dependem da oferta. Na seleção manual Shopee, confira a taxa do canal externo (“Redes sociais”). Na busca pela API, a comissão retornada é máxima e fica identificada como tal. Produtos sem oferta vigente mantêm os campos em branco.</p><p id="estado-produtos" role="status" aria-live="polite"></p>
-<section class="cartao" aria-labelledby="simulacao-mensal-titulo"><p class="sobretitulo">PLANEJAMENTO · NÃO É RECEITA REAL</p><h2 id="simulacao-mensal-titulo">Ganho mensal simulado</h2><strong id="simulacao-total" class="simulacao-total">R$ 0,00</strong><p id="simulacao-resumo" aria-live="polite"></p><p class="subtitulo">Soma de comissão × vendas mensais de cada produto, inclusive os ocultos pelos filtros da tabela. Valores máximos e estimativas podem variar; não representam saldo ou receita recebida. As quantidades ficam nesta sessão do navegador.</p><button class="btn-suave" type="button" id="zerar-simulacao">Zerar simulação</button></section>
-<section class="cartao" aria-labelledby="shopee-titulo">
-<p class="sobretitulo">SELEÇÃO DE PRODUTOS · SHOPEE</p><h2 id="shopee-titulo">Da oferta ao anúncio</h2>
-<p class="subtitulo">Busque produtos ligados ao portal ou ordene pelos mais vendidos. Selecione uma oferta para gerar o link de afiliado e revisar o anúncio. A busca depende da liberação da API pela Shopee e da configuração das credenciais no servidor.</p>
-<button type="button" class="btn-suave" id="shopee-verificar">Verificar conexão</button>
-<form id="shopee-busca-form" class="shopee-filtros">
-<div><label for="shopee-busca">Produto ou palavra-chave</label><input id="shopee-busca" type="search" required maxlength="100" value="mochila" placeholder="Ex.: mochila, lanterna, concurso" /></div>
-<div><label for="shopee-ordem">Ordenar ofertas</label><select id="shopee-ordem"><option value="2">Mais vendidos</option><option value="1">Relevância</option><option value="4">Menor preço</option><option value="3">Maior preço</option><option value="5">Maior comissão máxima</option></select></div>
-<button type="submit" class="btn-primario" id="shopee-buscar">Buscar / atualizar ofertas</button></form>
-<div class="shopee-sugestoes" aria-label="Sugestões de busca"><button type="button" class="btn-suave" data-shopee-busca="mochila">Mochilas</button><button type="button" class="btn-suave" data-shopee-busca="lanterna">Lanternas</button><button type="button" class="btn-suave" data-shopee-busca="concurso">Estudos e concursos</button><button type="button" class="btn-suave" data-shopee-busca="barra fixa">Preparação física</button><button type="button" class="btn-suave" data-shopee-busca="power bank">Rotina e plantão</button></div>
-<p class="subtitulo">Vendas são o total informado pela Shopee, sem indicação de período mensal. A comissão da API é máxima e pode diferir da taxa para divulgação no site. Cada busca consulta as ofertas novamente; o catálogo só muda quando você salva no editor.</p>
-<div class="shopee-atalhos"><a class="btn-suave" href="https://affiliate.shopee.com.br/offer/product_offer" target="_blank" rel="noopener noreferrer">Buscar ofertas ↗</a><a class="btn-suave" href="https://affiliate.shopee.com.br/offer/custom_link" target="_blank" rel="noopener noreferrer">Gerar link de afiliado ↗</a><a class="btn-suave" href="https://affiliate.shopee.com.br/open_api" target="_blank" rel="noopener noreferrer">Conferir acesso à API ↗</a></div>
-<details class="shopee-importacao"><summary>Importar seleção preparada pelo assistente</summary><label for="shopee-selecao">Cole a seleção de produtos (até 20 por vez)</label><textarea id="shopee-selecao" rows="6" maxlength="150000" spellcheck="false" placeholder="Cole aqui o JSON da seleção preparada pelo assistente."></textarea><p class="subtitulo">A seleção inclui nome, imagem, link gerado pela Shopee, fonte e data de conferência. Preços e comissões são referências e podem mudar. Produtos importados abrem com publicação desmarcada para revisão.</p><button type="button" class="btn-suave" id="shopee-importar">Carregar seleção para revisão</button></details>
-<p id="shopee-estado" role="status" aria-live="polite"></p><div id="shopee-lista" class="shopee-lista"></div><div id="shopee-paginacao" class="shopee-atalhos" hidden><button type="button" class="btn-suave" id="shopee-anterior" disabled>Anterior</button><span id="shopee-pagina">Página 1</span><button type="button" class="btn-suave" id="shopee-proxima" disabled>Próxima</button></div></section>
-<section id="editor-produto" class="cartao" aria-labelledby="editor-titulo" hidden>
-<h2 id="editor-titulo">Editar anúncio</h2>
-<form id="form-produto" class="editor-produtos">
-<div><label for="categoria-produto">Categoria</label><select id="categoria-produto"><option value="produtosFisicos">Equipamentos</option><option value="cursosGerais">Cursos gerais</option><option value="cursosPmesp">Cursos PMESP</option><option value="cursosPcsp">Cursos PCSP</option><option value="livrosEbooks">Livros e digitais</option></select></div>
-<div><label for="titulo-produto">Nome do produto</label><input id="titulo-produto" maxlength="200" required /></div>
-<div class="campo-largo"><label for="descricao-produto">Descrição pública</label><textarea id="descricao-produto" maxlength="2000" rows="3"></textarea></div>
-<div class="campo-largo"><label for="href-produto">Link de afiliação (HTTPS)</label><input id="href-produto" type="url" maxlength="2048" required /></div>
-<div class="campo-largo"><label for="imagem-produto">Imagem (URL HTTPS ou caminho img/)</label><input id="imagem-produto" maxlength="2048" required /></div>
-<div class="opcoes-produto"><label><input id="ativo-produto" type="checkbox" checked /> Publicado no site</label><label><input id="destaque-produto" type="checkbox" /> Priorizar nos anúncios pelo site</label></div>
-<p class="campo-largo subtitulo">Desmarque “Publicado” para pausar sem perder o cadastro. Um link já confirmado como indisponível continua bloqueado. Novos produtos são gerais; os filtros institucionais dos existentes são preservados.</p>
-<div><label for="preco-produto">Preço de referência (R$)</label><input id="preco-produto" type="number" min="0" max="9999999999.99" step="0.01" /></div>
-<div><label for="percentual-produto">Comissão anunciada (%)</label><input id="percentual-produto" type="number" min="0" max="100" step="0.01" /></div>
-<div><label for="comissao-produto">Ganho por venda informado (R$)</label><input id="comissao-produto" type="number" min="0" max="9999999999.99" step="0.01" /></div>
-<div><label for="tipo-comissao">Natureza do valor</label><select id="tipo-comissao"><option value="maxima">Máximo anunciado (até)</option><option value="estimada">Estimativa</option><option value="fixa">Fixo segundo a plataforma</option></select></div>
-<p class="campo-largo subtitulo">O ganho em reais tem prioridade sobre o percentual. Sem ele, preço × percentual é apenas uma estimativa. Deixe em branco o que não souber: zero significa comissão de R$ 0.</p>
-<div><label for="data-comissao">Data da conferência</label><input id="data-comissao" type="date" /></div>
-<div><label for="fonte-comissao">Fonte da informação</label><input id="fonte-comissao" maxlength="1000" placeholder="Ex.: painel Hotmart, produto 1098241" /></div>
-<div class="campo-largo"><label for="notas-comissao">Observações privadas</label><textarea id="notas-comissao" maxlength="2000" rows="3"></textarea></div>
-<p id="erro-editor" class="login-erro campo-largo" role="alert"></p>
-<div class="acoes campo-largo"><button id="salvar-produto" class="btn-primario" type="submit">Salvar anúncio e comissão</button><button id="cancelar-produto" class="btn-suave" type="button">Fechar sem salvar</button></div>
-</form></section>
-<section class="cartao" aria-labelledby="catalogo-titulo"><h2 id="catalogo-titulo">Todos os anúncios</h2>
-<div class="filtros-produtos"><div><label for="busca-produto">Buscar nome ou link</label><input id="busca-produto" type="search" /></div><div><label for="categoria-filtro">Categoria</label><select id="categoria-filtro"><option value="">Todas</option><option value="produtosFisicos">Equipamentos</option><option value="cursosGerais">Cursos gerais</option><option value="cursosPmesp">Cursos PMESP</option><option value="cursosPcsp">Cursos PCSP</option><option value="livrosEbooks">Livros e digitais</option></select></div><div><label for="status-filtro">Situação</label><select id="status-filtro"><option value="">Todas</option><option>Publicado</option><option>Pausado</option><option>Link indisponível</option></select></div><div><label for="quantidade-vendas">Aplicar vendas/mês aos resultados</label><input id="quantidade-vendas" type="number" min="0" max="100000" step="1" value="1" /></div></div>
-<button id="aplicar-vendas" type="button" class="btn-suave">Aplicar quantidade aos produtos filtrados</button><p id="resultado-produtos" role="status"></p><p class="subtitulo">Informe as vendas mensais na linha de cada produto ou aplique uma quantidade aos resultados filtrados. A soma no topo inclui toda a simulação. Comissões não informadas ficam fora da soma.</p>
-<div class="tabela-scroll"><table><caption class="sr-only">Catálogo, links de afiliado e comissões previstas em reais</caption><thead><tr><th scope="col">Produto</th><th scope="col">Categoria</th><th scope="col">Situação</th><th scope="col">Link de afiliação</th><th scope="col">Preço de referência</th><th scope="col">Comissão %</th><th scope="col">Ganho por venda</th><th scope="col">Vendas/mês</th><th scope="col">Ganho mensal previsto</th><th scope="col">Conferido em</th><th scope="col">Ação</th></tr></thead><tbody id="linhas-produtos"></tbody></table></div><p id="vazio-produtos" hidden>Nenhum anúncio encontrado com esses filtros.</p></section>
-</main></div><script type="module" src="js/pages/admin-produtos.js?v=20261228rev1"></script></body></html>
+      <nav class="admin-abas" aria-label="Administração"><a href="admin.html">Visão geral</a><a href="admin-google-analytics.html">Google Analytics</a><a href="admin-produtos.html" aria-current="page">Produtos</a></nav>
+      <div class="painel-topo"><div><h1>Produtos</h1><p class="descricao">O que está no site, quantas vezes cada produto foi aberto e quanto cada venda pode render.</p></div><div class="acoes"><button class="btn-suave" type="button" id="atualizar-produtos">↻ Atualizar</button><button class="btn-primario" type="button" id="novo-produto" disabled>+ Novo</button></div></div>
+      <p id="estado-produtos" class="aviso-estado" role="status" aria-live="polite"></p>
+      <section class="indicadores" aria-label="Resumo dos produtos">
+        <article class="indicador"><h2>Produtos no site</h2><strong id="total-produtos">—</strong><p id="total-detalhe"></p></article>
+        <article class="indicador"><h2>Cliques em 30 dias</h2><strong id="total-cliques">—</strong><p id="cliques-detalhe"></p></article>
+        <article class="indicador"><h2>Produtos abertos</h2><strong id="total-abertos">—</strong><p id="abertos-detalhe"></p></article>
+        <article class="indicador"><h2>Sem comissão anotada</h2><strong id="sem-comissao">—</strong><p>Falta escrever quanto cada venda rende</p></article>
+      </section>
+      <section id="editor-produto" class="cartao" aria-labelledby="editor-titulo" hidden>
+        <h2 id="editor-titulo">Editar produto</h2>
+        <form id="form-produto" class="editor-produtos">
+          <h3 class="campo-largo">O que aparece no site</h3>
+          <div class="campo-largo"><label for="titulo-produto">Nome do produto</label><input id="titulo-produto" maxlength="200" required /></div>
+          <div class="campo-largo"><label for="descricao-produto">Descrição</label><textarea id="descricao-produto" maxlength="2000" rows="3"></textarea></div>
+          <div class="campo-largo"><label for="href-produto">Seu link de afiliado (começa com https)</label><input id="href-produto" type="url" maxlength="2048" required /></div>
+          <div class="campo-largo"><label for="imagem-produto">Imagem (link https ou caminho img/)</label><input id="imagem-produto" maxlength="2048" required /></div>
+          <div><label for="categoria-produto">Categoria</label><select id="categoria-produto"><option value="produtosFisicos">Equipamentos</option><option value="cursosGerais">Cursos gerais</option><option value="cursosPmesp">Cursos PMESP</option><option value="cursosPcsp">Cursos PCSP</option><option value="livrosEbooks">Livros e digitais</option></select></div>
+          <div class="opcoes-produto"><label><input id="ativo-produto" type="checkbox" checked /> Mostrar no site</label><label><input id="destaque-produto" type="checkbox" /> Dar prioridade nos anúncios</label></div>
+          <p class="campo-largo subtitulo">Desmarque “Mostrar no site” para pausar sem perder o cadastro. Um link já confirmado como fora do ar continua bloqueado.</p>
+          <h3 class="campo-largo">Comissão <small>só você vê</small></h3>
+          <div><label for="preco-produto">Preço de referência (R$)</label><input id="preco-produto" type="number" inputmode="decimal" min="0" max="9999999999.99" step="0.01" /></div>
+          <div><label for="percentual-produto">Comissão anunciada (%)</label><input id="percentual-produto" type="number" inputmode="decimal" min="0" max="100" step="0.01" /></div>
+          <div><label for="comissao-produto">Ganho por venda (R$)</label><input id="comissao-produto" type="number" inputmode="decimal" min="0" max="9999999999.99" step="0.01" /></div>
+          <div><label for="tipo-comissao">Esse valor é</label><select id="tipo-comissao"><option value="maxima">O máximo anunciado (até)</option><option value="estimada">Uma estimativa</option><option value="fixa">Fixo, segundo a plataforma</option></select></div>
+          <p class="campo-largo subtitulo">Se o ganho em reais ficar vazio, o painel calcula preço × percentual como estimativa. Deixe em branco o que não souber: zero quer dizer comissão de R$ 0.</p>
+          <div><label for="data-comissao">Conferido em</label><input id="data-comissao" type="date" /></div>
+          <div><label for="fonte-comissao">Onde você viu</label><input id="fonte-comissao" maxlength="1000" placeholder="Ex.: painel Hotmart, produto 1098241" /></div>
+          <div class="campo-largo"><label for="notas-comissao">Anotações</label><textarea id="notas-comissao" maxlength="2000" rows="3"></textarea></div>
+          <p id="erro-editor" class="login-erro campo-largo" role="alert"></p>
+          <div class="acoes campo-largo"><button id="salvar-produto" class="btn-primario" type="submit">Salvar</button><button id="cancelar-produto" class="btn-suave" type="button">Fechar sem salvar</button></div>
+        </form>
+      </section>
+      <section class="cartao" aria-labelledby="catalogo-titulo">
+        <h2 id="catalogo-titulo">Todos os produtos</h2><p class="subtitulo" id="resultado-produtos" role="status"></p>
+        <div class="filtros-produtos">
+          <div><label for="busca-produto">Buscar</label><input id="busca-produto" type="search" placeholder="Nome ou link" autocapitalize="none" /></div>
+          <div><label for="categoria-filtro">Categoria</label><select id="categoria-filtro"><option value="">Todas</option><option value="produtosFisicos">Equipamentos</option><option value="cursosGerais">Cursos gerais</option><option value="cursosPmesp">Cursos PMESP</option><option value="cursosPcsp">Cursos PCSP</option><option value="livrosEbooks">Livros e digitais</option></select></div>
+          <div><label for="status-filtro">Mostrar</label><select id="status-filtro"><option value="">Todos</option><option value="Publicado">No site</option><option value="Pausado">Pausados</option><option value="Link indisponível">Link fora do ar</option><option value="sem-clique">Sem clique em 30 dias</option><option value="sem-comissao">Sem comissão anotada</option></select></div>
+          <div><label for="ordem-produtos">Ordenar por</label><select id="ordem-produtos"><option value="cliques">Mais abertos</option><option value="ganho">Maior ganho por venda</option><option value="nome">Nome</option></select></div>
+        </div>
+        <ul id="linhas-produtos" class="lista-catalogo"></ul>
+        <p id="vazio-produtos" class="sem-dados" hidden>Nenhum produto encontrado com esses filtros.</p>
+        <button id="mostrar-mais" class="btn-suave" type="button" hidden></button>
+      </section>
+      <details class="cartao" id="shopee-secao"><summary><h2 id="shopee-titulo">Buscar produto na Shopee</h2><span class="subtitulo">Escolha uma oferta e cadastre com o seu link</span></summary>
+        <p class="texto-ajuda">Ao escolher uma oferta, o painel gera o seu link de afiliado e abre o cadastro para você revisar. Nada vai para o site sem você salvar.</p>
+        <form id="shopee-busca-form" class="shopee-filtros">
+          <div><label for="shopee-busca">Produto ou palavra-chave</label><input id="shopee-busca" type="search" required maxlength="100" value="mochila" placeholder="Ex.: mochila, lanterna, concurso" /></div>
+          <div><label for="shopee-ordem">Ordenar ofertas</label><select id="shopee-ordem"><option value="2">Mais vendidos</option><option value="1">Relevância</option><option value="4">Menor preço</option><option value="3">Maior preço</option><option value="5">Maior comissão máxima</option></select></div>
+          <button type="submit" class="btn-primario" id="shopee-buscar">Buscar ofertas</button>
+        </form>
+        <div class="shopee-sugestoes" role="group" aria-label="Sugestões de busca"><button type="button" class="btn-suave" data-shopee-busca="mochila">Mochilas</button><button type="button" class="btn-suave" data-shopee-busca="lanterna">Lanternas</button><button type="button" class="btn-suave" data-shopee-busca="concurso">Estudos e concursos</button><button type="button" class="btn-suave" data-shopee-busca="barra fixa">Preparação física</button><button type="button" class="btn-suave" data-shopee-busca="power bank">Rotina e plantão</button></div>
+        <p id="shopee-estado" class="texto-ajuda" role="status" aria-live="polite"></p>
+        <div id="shopee-lista" class="shopee-lista"></div>
+        <div id="shopee-paginacao" class="shopee-atalhos" hidden><button type="button" class="btn-suave" id="shopee-anterior" disabled>Anterior</button><span id="shopee-pagina">Página 1</span><button type="button" class="btn-suave" id="shopee-proxima" disabled>Próxima</button></div>
+        <details class="tabela-dados"><summary>Conexão e atalhos da Shopee</summary><p class="texto-ajuda">A busca só funciona depois que a Shopee libera o acesso à API e as credenciais são colocadas no servidor.</p><div class="shopee-atalhos"><button type="button" class="btn-suave" id="shopee-verificar">Verificar conexão</button><a class="btn-suave" href="https://affiliate.shopee.com.br/offer/product_offer" target="_blank" rel="noopener noreferrer">Ofertas na Shopee ↗</a><a class="btn-suave" href="https://affiliate.shopee.com.br/offer/custom_link" target="_blank" rel="noopener noreferrer">Gerar link de afiliado ↗</a><a class="btn-suave" href="https://affiliate.shopee.com.br/open_api" target="_blank" rel="noopener noreferrer">Acesso à API ↗</a></div></details>
+        <details class="tabela-dados shopee-importacao"><summary>Importar lista preparada pelo assistente</summary><label for="shopee-selecao">Cole a lista de produtos (até 20 por vez)</label><textarea id="shopee-selecao" rows="6" maxlength="150000" spellcheck="false" placeholder="Cole aqui o JSON preparado pelo assistente."></textarea><p class="subtitulo">Preços e comissões são referências e podem mudar. Os produtos abrem sem publicar, para você revisar.</p><button type="button" class="btn-suave" id="shopee-importar">Carregar para revisão</button></details>
+      </details>
+      <details class="cartao" id="simulacao-secao"><summary><h2>Simular ganho por mês</h2><span class="subtitulo">Conta de exemplo, não é dinheiro recebido</span></summary>
+        <strong id="simulacao-total" class="simulacao-total">R$ 0,00</strong><p id="simulacao-resumo" class="texto-ajuda" aria-live="polite"></p>
+        <div class="simulacao-acoes"><label for="quantidade-vendas">Vendas por mês em cada produto</label><input id="quantidade-vendas" type="number" inputmode="numeric" min="0" max="100000" step="1" value="1" /><button id="aplicar-vendas" type="button" class="btn-suave">Usar em todos</button><button class="btn-suave" type="button" id="zerar-simulacao">Zerar</button></div>
+        <div class="tabela-scroll"><table class="tabela-paginas tabela-simulacao"><caption class="sr-only">Vendas simuladas por produto</caption><thead><tr><th scope="col">Produto</th><th scope="col">Vendas no mês</th><th scope="col">Ganho</th></tr></thead><tbody id="simulacao-linhas"></tbody></table></div>
+      </details>
+      <details class="cartao nota-metodologia"><summary><h2>Como ler esta tela</h2></summary><p class="texto-ajuda"><strong>Clique</strong> é a pessoa que abriu a loja a partir do site. Não confirma compra, e só conta quem aceitou os cookies de análise. As vendas da Hotmart ficam na Visão geral.</p><p class="texto-ajuda"><strong>Ganho por venda</strong> é o que você anotou. Desconto, taxa e reembolso podem mudar o valor. “Até” quer dizer que é o máximo anunciado.</p><p class="texto-ajuda">Na Shopee, a comissão mostrada pela busca é a máxima. Confira no painel da Shopee a taxa para divulgação em site ou rede social.</p></details>
+      <footer class="rodape-admin"><span>Comissões e anotações aparecem só aqui, nunca no site.</span><span id="produtos-ultima"></span></footer>
+    </main>
+  </div>
+  <script type="module" src="js/pages/admin-produtos.js?v=20261228painel1"></script>
+</body>
+</html>

@@ -13,8 +13,8 @@
       document.documentElement.style.colorScheme = tema;
     })();
   </script>
-  <link rel="stylesheet" href="css/pages/admin.css?v=20261228data1" />
-<link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261018p1" />
+  <link rel="stylesheet" href="css/pages/admin.css?v=20261228painel1" />
+<link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261228painel1" />
 <script defer src="js/ui/scroll-reveal.js?v=20261018geral1"></script>
 </head>
 <body>
@@ -37,49 +37,64 @@
       <nav aria-label="Ações do administrador"><a class="link-portal" href="index.html">Abrir portal ↗</a><button class="btn-icone" id="botao-tema" type="button" aria-label="Alternar tema">◐</button><button class="btn-suave" id="botao-sair" type="button">Sair</button></nav>
     </header>
     <main class="painel">
-<nav class="admin-abas" aria-label="Administração"><a href="admin.html" aria-current="page">Audiência e vendas</a><a href="admin-google-analytics.html">Google Analytics</a><a href="admin-produtos.html">Produtos e comissões</a></nav>
+      <nav class="admin-abas" aria-label="Administração"><a href="admin.html" aria-current="page">Visão geral</a><a href="admin-google-analytics.html">Google Analytics</a><a href="admin-produtos.html">Produtos</a></nav>
       <div class="painel-topo">
-        <div><p class="sobretitulo">ANÁLISE DE AUDIÊNCIA</p><h1>Visão geral do portal<span class="ponto" aria-hidden="true">.</span></h1><p class="descricao">Entenda seus acessos, descubra tendências e acompanhe o que desperta interesse.</p></div>
-        <div class="acoes"><button class="btn-suave" id="botao-atualizar" type="button">↻ Atualizar</button><button class="btn-primario" id="botao-exportar" type="button" disabled>↓ Exportar CSV</button></div>
+        <div><h1>Como está o site</h1><p class="descricao">Visitas, cliques em produtos e comissões, no mesmo período.</p></div>
+        <div class="acoes"><button class="btn-suave" id="botao-atualizar" type="button">↻ Atualizar</button></div>
       </div>
-      <section class="filtros" aria-label="Filtrar todos os indicadores por data">
-        <div class="filtros-linha">
-          <div class="periodos" role="group" aria-label="Períodos rápidos"><button data-periodo="1" type="button" aria-pressed="false">Hoje</button><button data-periodo="7" type="button" aria-pressed="false">7 dias</button><button data-periodo="30" type="button" aria-pressed="true">30 dias</button><button data-periodo="90" type="button" aria-pressed="false">90 dias</button></div>
-          <form id="form-periodo" class="datas"><label for="data-inicio">De<input id="data-inicio" type="date" required /></label><span class="separador-data" aria-hidden="true">→</span><label for="data-fim">Até<input id="data-fim" type="date" required /></label><button class="btn-suave" type="submit">Aplicar</button></form>
-        </div>
-        <div class="contexto-periodo"><p id="periodo-legenda"></p><span>Horário de Brasília · todos os indicadores</span></div>
-        <p class="erro-filtro" id="erro-periodo" role="alert" hidden></p>
+      <section class="filtros" aria-label="Período de todos os números">
+        <div class="periodos" role="group" aria-label="Períodos rápidos"><button data-periodo="1" type="button" aria-pressed="false">Hoje</button><button data-periodo="7" type="button" aria-pressed="false">7 dias</button><button data-periodo="30" type="button" aria-pressed="true">30 dias</button><button data-periodo="90" type="button" aria-pressed="false">90 dias</button></div>
+        <details class="outras-datas"><summary>Escolher datas</summary><form id="form-periodo" class="datas"><label for="data-inicio">De<input id="data-inicio" type="date" required /></label><label for="data-fim">Até<input id="data-fim" type="date" required /></label><button class="btn-suave" type="submit">Aplicar</button></form><p class="erro-filtro" id="erro-periodo" role="alert" hidden></p></details>
+        <p class="contexto-periodo"><strong id="periodo-legenda"></strong><span id="comparacao-legenda"></span></p>
       </section>
       <div class="estado-painel" id="estado-painel" role="status" aria-live="polite">Carregando os dados do período…</div>
       <div class="aviso-erro" id="erro-painel" role="alert" hidden><div><strong>Não foi possível carregar os dados.</strong><p id="erro-detalhe"></p></div><button class="btn-suave" id="botao-tentar" type="button">Tentar novamente</button></div>
-      <section class="cartao hotmart-cartao" aria-labelledby="hotmart-titulo">
-        <div class="cartao-topo"><div><p class="sobretitulo">VENDAS E COMISSÕES REAIS</p><h2 id="hotmart-titulo">Hotmart</h2><p class="subtitulo" id="hotmart-status" role="status" aria-live="polite">Conexão pendente</p></div><button type="button" class="btn-suave" id="hotmart-atualizar">Conferir conexão</button></div>
-        <p class="subtitulo">Eventos recebidos após a ativação do Webhook. As datas seguem o filtro do painel. Comissão de afiliado é diferente do preço do produto e do saldo disponível para saque.</p>
-        <div class="hotmart-metricas"><div><span>Vendas aprovadas / completas</span><strong id="hotmart-vendas">—</strong></div><div><span>Comissões informadas por moeda</span><strong id="hotmart-comissao">—</strong></div><div><span>Reembolsos / contestações</span><strong id="hotmart-estornos">—</strong></div></div>
-        <p class="subtitulo" id="hotmart-nota" role="status"></p>
-        <details class="tabela-dados"><summary>Transações recebidas no período (até 100)</summary><div class="tabela-scroll"><table><thead><tr><th>Produto</th><th>Situação atual observada</th><th>Comissão informada no evento</th><th>Último evento</th></tr></thead><tbody id="hotmart-linhas"></tbody></table></div></details>
-        <p class="simulador-nota">O período usa a data de aprovação quando conhecida; nos demais casos, usa a data do evento. O estado mais recente observado é aplicado, incluindo reembolsos posteriores. Comissões de vendas parcialmente reembolsadas não entram no total. Moedas não são somadas entre si. O histórico anterior à ativação não é importado automaticamente. Não representa todas as vendas da Hotmart nem identifica sozinho quais vieram deste site.</p>
-        <div class="hotmart-acoes"><button type="button" id="hotmart-api" class="btn-suave" disabled>Consultar comissões pela API</button><button type="button" id="hotmart-api-mais" class="btn-suave" hidden>Próxima página da API</button></div><p class="hotmart-api-resultado subtitulo" id="hotmart-api-resultado" role="status"></p>
-        <details class="tabela-dados"><summary>Configuração da integração</summary><p class="subtitulo">Endereço reservado para o Webhook v2. Cadastre na Hotmart somente depois de a função estar publicada, o Hottok estar configurado no servidor e o teste de envio ser aprovado.</p><code class="hotmart-endpoint">https://luggjibketdxztvsgzgo.supabase.co/functions/v1/hotmart-integration/webhook</code><div class="hotmart-acoes"><button type="button" class="btn-suave" id="hotmart-copiar">Copiar endereço</button><a class="btn-suave" href="https://developers.hotmart.com/docs/pt-BR/2.0.0/webhook/purchase-webhook/" target="_blank" rel="noopener noreferrer">Documentação oficial ↗</a></div><p id="hotmart-copia-status" class="subtitulo" role="status"></p><p class="simulador-nota">Credenciais e Hottok ficam nos Secrets do Supabase. Não devem ser colocados nesta página, no GitHub ou em mensagens. A API é opcional e depende das permissões da sua conta.</p></details>
-      </section>
       <div id="conteudo-painel" aria-busy="true" hidden>
-        <div class="cabecalho-secao"><h2>O período em números</h2><span id="comparacao-legenda"></span></div>
-        <section class="indicadores" aria-label="Indicadores principais">
-          <article class="indicador destaque"><div class="indicador-topo"><h3>Acessos</h3><span class="icone-metrica" aria-hidden="true">↗</span></div><strong id="tile-total">—</strong><p>Carregamentos de páginas</p><div class="indicador-base"><span class="variacao" id="delta-total"></span><span class="mini-grafico" id="spark-total" aria-hidden="true"></span></div></article>
-          <article class="indicador"><div class="indicador-topo"><h3>Sessões únicas</h3><span class="icone-metrica" aria-hidden="true">◎</span></div><strong id="tile-visitantes">—</strong><p>Identificadores distintos no período</p><div class="indicador-base"><span class="variacao" id="delta-visitantes"></span><span class="mini-grafico" id="spark-visitantes" aria-hidden="true"></span></div></article>
-          <article class="indicador"><div class="indicador-topo"><h3>Páginas por sessão</h3><span class="icone-metrica" aria-hidden="true">▤</span></div><strong id="tile-profundidade">—</strong><p>Acessos com sessão identificada</p><div class="indicador-base"><span class="variacao" id="delta-profundidade"></span></div></article>
-          <article class="indicador"><div class="indicador-topo"><h3>Média diária</h3><span class="icone-metrica" aria-hidden="true">◷</span></div><strong id="tile-media">—</strong><p>Inclui os dias sem acessos</p><div class="indicador-base"><span class="variacao" id="delta-media"></span></div></article>
+        <section class="indicadores" aria-label="Números principais">
+          <article class="indicador"><h2>Visitas</h2><strong id="tile-visitantes">—</strong><span class="variacao" id="delta-visitantes"></span><p id="tile-visitantes-detalhe"></p></article>
+          <article class="indicador"><h2>Páginas vistas</h2><strong id="tile-total">—</strong><span class="variacao" id="delta-total"></span><p id="tile-total-detalhe"></p></article>
+          <article class="indicador"><h2>Cliques em produtos</h2><strong id="tile-cliques">—</strong><span class="variacao" id="delta-cliques"></span><p id="tile-cliques-detalhe"></p></article>
+          <article class="indicador"><h2>Comissão na Hotmart</h2><strong id="tile-comissao">—</strong><span class="variacao" id="tile-vendas"></span><p id="tile-comissao-detalhe"></p></article>
         </section>
-        <section class="resumo-secundario" aria-label="Destaques do período">
-          <div><span>Páginas acessadas</span><strong id="tile-paginas">—</strong><small>Endereços distintos</small></div>
-          <div><span>Maior movimento</span><strong id="tile-pico">—</strong><small id="tile-pico-dia"></small></div>
-          <div><span>Origem principal</span><strong id="tile-origem">—</strong><small id="tile-origem-detalhe"></small></div>
-          <div><span>Horário de destaque</span><strong id="tile-hora">—</strong><small id="tile-hora-detalhe"></small></div>
+        <section class="cartao" aria-labelledby="titulo-frases"><h2 id="titulo-frases">O que os números dizem</h2><ul class="frases" id="frases"></ul></section>
+        <section class="cartao evolucao" aria-labelledby="titulo-evolucao">
+          <div class="cartao-topo"><div><h2 id="titulo-evolucao">Dia a dia</h2><p class="subtitulo" id="subtitulo-dias"></p></div><div class="periodos compacto" role="group" aria-label="O que mostrar no gráfico"><button type="button" data-metrica="visitantes" aria-pressed="true">Visitas</button><button type="button" data-metrica="total" aria-pressed="false">Páginas vistas</button><button type="button" data-metrica="cliques" aria-pressed="false">Cliques</button></div></div>
+          <div class="grafico-envelope" id="grafico-dias"></div>
+          <p class="legenda" id="legenda-dias"><span><i class="chip-atual"></i>Período escolhido</span><span><i class="chip-anterior"></i>Período anterior</span></p>
+          <details class="tabela-dados"><summary>Ver os valores de cada dia</summary><div class="tabela-scroll"><table><thead><tr><th scope="col">Dia</th><th scope="col">Visitas</th><th scope="col">Páginas vistas</th><th scope="col">Cliques</th></tr></thead><tbody id="tabela-dias"></tbody></table></div></details>
         </section>
-        <section class="cartao simulador-adsense" aria-labelledby="adsense-titulo">
-          <div class="cartao-topo"><div><p class="sobretitulo">SEU TRÁFEGO, OUTRAS POSSIBILIDADES</p><h2 id="adsense-titulo">Simulador de AdSense</h2><p class="subtitulo" id="adsense-base"></p></div><span class="etiqueta">Estimativa · não é receita real</span></div>
-          <p class="simulador-intro">Quanto esse movimento poderia render? Ajuste as hipóteses abaixo. Os acessos vêm do período selecionado; os valores de RPM e CTR são apenas exemplos, não taxas fornecidas pelo Google.</p>
-          <form id="form-adsense" class="simulador-campos" novalidate>
+        <div class="grade-dupla">
+          <section class="cartao" aria-labelledby="titulo-produtos"><h2 id="titulo-produtos">Produtos mais abertos</h2><p class="subtitulo" id="nota-produtos"></p><div class="barras" id="lista-produtos"></div><a class="ligacao" href="admin-produtos.html">Ver e editar os produtos →</a></section>
+          <section class="cartao" aria-labelledby="titulo-lugares"><h2 id="titulo-lugares">Onde as pessoas clicam</h2><p class="subtitulo">Páginas que levam aos produtos e lugar do clique.</p><div class="barras" id="lista-paginas-clique"></div><div class="barras" id="lista-lugares"></div></section>
+        </div>
+        <section class="cartao paginas-cartao" aria-labelledby="titulo-paginas">
+          <div class="cartao-topo"><div><h2 id="titulo-paginas">Páginas do site</h2><p class="subtitulo">Quantas vezes cada página foi vista e quanto mudou.</p></div><label class="busca"><span class="sr-only">Buscar página</span><input type="search" id="busca-pagina" placeholder="Buscar: PMMG, salário…" /></label></div>
+          <div class="periodos compacto ordenar" role="group" aria-label="Ordenar páginas"><button type="button" data-ordem="total" aria-pressed="true">Mais vistas</button><button type="button" data-ordem="subiram" aria-pressed="false">Cresceram</button><button type="button" data-ordem="cairam" aria-pressed="false">Caíram</button></div>
+          <div class="tabela-scroll"><table class="tabela-paginas"><thead><tr><th scope="col">Página</th><th scope="col">Vistas</th><th scope="col">Mudança</th><th scope="col">Cliques</th></tr></thead><tbody id="tabela-paginas"></tbody></table></div>
+          <div class="tabela-rodape"><span id="paginas-contagem"></span><div><button class="btn-suave" id="paginas-anterior" type="button" aria-label="Página anterior da lista">←</button><span id="paginas-paginacao"></span><button class="btn-suave" id="paginas-proxima" type="button" aria-label="Próxima página da lista">→</button></div></div>
+        </section>
+        <div class="grade-dupla">
+          <section class="cartao" aria-labelledby="titulo-assuntos"><h2 id="titulo-assuntos">Assuntos mais vistos</h2><p class="subtitulo">Páginas vistas, somadas por assunto.</p><div class="barras" id="lista-assuntos"></div></section>
+          <section class="cartao" aria-labelledby="titulo-origens"><h2 id="titulo-origens">De onde vêm as visitas</h2><p class="subtitulo">Site em que a pessoa estava antes de entrar.</p><div class="barras" id="lista-origens"></div></section>
+        </div>
+        <div class="grade-dupla">
+          <section class="cartao" aria-labelledby="titulo-horas"><h2 id="titulo-horas">Melhor horário</h2><p class="subtitulo" id="nota-horas"></p><div class="grafico-envelope" id="grafico-horas"></div><details class="tabela-dados"><summary>Ver os valores por hora</summary><div class="tabela-scroll"><table><thead><tr><th scope="col">Hora de Brasília</th><th scope="col">Páginas vistas</th></tr></thead><tbody id="tabela-horas"></tbody></table></div></details></section>
+          <section class="cartao" aria-labelledby="titulo-semana"><h2 id="titulo-semana">Melhor dia da semana</h2><p class="subtitulo" id="nota-semana"></p><div class="grafico-envelope" id="grafico-semana"></div><details class="tabela-dados"><summary>Ver os valores por dia</summary><div class="tabela-scroll"><table><thead><tr><th scope="col">Dia da semana</th><th scope="col">Páginas vistas</th></tr></thead><tbody id="tabela-semana"></tbody></table></div></details></section>
+        </div>
+      </div>
+      <section class="cartao" aria-labelledby="titulo-concursos"><div class="cartao-topo"><div><h2 id="titulo-concursos">Concursos no site</h2><p class="subtitulo" id="concursos-revisao">Conferindo a última revisão…</p></div><span class="etiqueta" id="concursos-situacao" hidden></span></div><ul class="prazos" id="concursos-prazos"></ul></section>
+      <section class="cartao hotmart-cartao" aria-labelledby="hotmart-titulo">
+        <div class="cartao-topo"><div><h2 id="hotmart-titulo">Vendas na Hotmart</h2><p class="subtitulo" id="hotmart-status" role="status" aria-live="polite">Conexão pendente</p></div><button type="button" class="btn-suave" id="hotmart-atualizar">Conferir conexão</button></div>
+        <div class="hotmart-metricas"><div><span>Vendas aprovadas</span><strong id="hotmart-vendas">—</strong></div><div><span>Comissão informada</span><strong id="hotmart-comissao">—</strong></div><div><span>Reembolsos e contestações</span><strong id="hotmart-estornos">—</strong></div></div>
+        <p class="subtitulo" id="hotmart-nota" role="status"></p>
+        <details class="tabela-dados"><summary>Ver as vendas do período (até 100)</summary><div class="tabela-scroll"><table><thead><tr><th>Produto</th><th>Situação</th><th>Comissão informada</th><th>Último aviso</th></tr></thead><tbody id="hotmart-linhas"></tbody></table></div></details>
+        <details class="tabela-dados"><summary>Como ler estes valores</summary><p class="texto-ajuda">São as vendas que a Hotmart avisou ao site depois que a conexão foi ativada; o que veio antes não aparece. A comissão é diferente do preço do produto e do saldo disponível para saque. Vendas com reembolso parcial ficam fora do total, e moedas diferentes não são somadas. A Hotmart não informa aqui se a venda veio deste site ou de outro link seu. Vendas da Shopee não aparecem.</p></details>
+        <details class="tabela-dados"><summary>Configuração da conexão</summary><p class="texto-ajuda">Endereço reservado para o Webhook v2. Cadastre na Hotmart somente depois de a função estar publicada, o Hottok estar configurado no servidor e o teste de envio ser aprovado.</p><code class="hotmart-endpoint">https://luggjibketdxztvsgzgo.supabase.co/functions/v1/hotmart-integration/webhook</code><div class="hotmart-acoes"><button type="button" class="btn-suave" id="hotmart-copiar">Copiar endereço</button><a class="btn-suave" href="https://developers.hotmart.com/docs/pt-BR/2.0.0/webhook/purchase-webhook/" target="_blank" rel="noopener noreferrer">Documentação oficial ↗</a></div><p id="hotmart-copia-status" class="subtitulo" role="status"></p><p class="texto-ajuda">Credenciais e Hottok ficam nos Secrets do Supabase. Não devem ser colocados nesta página, no GitHub ou em mensagens. A consulta abaixo é opcional e depende das permissões da sua conta.</p><div class="hotmart-acoes"><button type="button" id="hotmart-api" class="btn-suave" disabled>Consultar comissões pela API</button><button type="button" id="hotmart-api-mais" class="btn-suave" hidden>Próxima página da API</button></div><p class="hotmart-api-resultado subtitulo" id="hotmart-api-resultado" role="status"></p></details>
+      </section>
+      <details class="cartao simulador-adsense" id="simulador-adsense"><summary><h2>Simular ganho com anúncios do Google</h2><span class="subtitulo">Conta de exemplo, não é dinheiro recebido</span></summary>
+        <p class="texto-ajuda" id="adsense-base"></p>
+        <p class="texto-ajuda">Os valores abaixo são hipóteses suas, não taxas informadas pelo Google.</p>
+        <form id="form-adsense" class="simulador-campos" novalidate>
             <div><label for="adsense-rpm">RPM de página (R$)</label><input id="adsense-rpm" type="number" min="0" step="any" inputmode="decimal" value="5" required aria-describedby="adsense-rpm-ajuda" /><small id="adsense-rpm-ajuda">Receita hipotética por mil páginas com publicidade.</small></div>
             <div><label for="adsense-percentual">Páginas com publicidade (%)</label><input id="adsense-percentual" type="number" min="0" max="100" step="any" inputmode="decimal" value="100" required aria-describedby="adsense-percentual-ajuda" /><small id="adsense-percentual-ajuda">Hipótese de quantos acessos poderiam ser monetizados.</small></div>
             <div><label for="adsense-ctr">CTR de página hipotético (%)</label><input id="adsense-ctr" type="number" min="0" max="100" step="any" inputmode="decimal" value="1" required aria-describedby="adsense-ctr-ajuda" /><small id="adsense-ctr-ajuda">Simula cliques em anúncios. Não altera a receita por RPM.</small></div>
@@ -92,28 +107,12 @@
           </div>
           <div class="simulador-base"><p>Páginas consideradas <strong id="adsense-paginas">—</strong></p><p>Cliques hipotéticos <strong id="adsense-cliques">—</strong><small>Estimativa, não cliques observados.</small></p></div>
           <details class="tabela-dados"><summary>Comparar três RPMs de exemplo</summary><p class="subtitulo">Mesmo tráfego e percentual de páginas com publicidade. Exemplos livres, sem referência de mercado.</p><div class="tabela-scroll"><table><thead><tr><th scope="col">RPM hipotético</th><th scope="col">No período</th><th scope="col">Em 30 dias</th></tr></thead><tbody id="adsense-cenarios"></tbody></table></div></details>
-          <p class="simulador-nota">O AdSense não está conectado. Cliques em menus ou produtos não são cliques em anúncios do Google. Os acessos registrados pelo portal podem diferir das páginas monetizadas validadas pelo AdSense; bloqueadores, disponibilidade de anúncios e tráfego inválido influenciam o resultado. O RPM já representa a receita total por mil páginas: não somamos um ganho extra por clique. Se o período inclui hoje, a média ainda pode estar parcial. <a href="https://support.google.com/adsense/answer/112030?hl=pt-BR" target="_blank" rel="noopener noreferrer">Entenda o RPM de página ↗</a></p>
-        </section>
-        <section class="cartao evolucao">
-          <div class="cartao-topo"><div><p class="sobretitulo">EVOLUÇÃO DA AUDIÊNCIA</p><h2>Acessos ao longo do tempo</h2><p class="subtitulo" id="subtitulo-dias"></p></div><div class="legenda"><span><i class="chip-barras"></i>Acessos</span><span><i class="chip-linha"></i>Sessões diárias</span></div></div>
-          <div class="grafico-envelope" id="grafico-dias"></div>
-          <p class="dica-mobile">↔ Deslize o gráfico para explorar o período.</p>
-          <p class="nota-grafico">Passe o cursor, toque ou use Tab sobre o gráfico para ver os valores. Uma mesma sessão pode aparecer em mais de um dia.</p>
-          <details class="tabela-dados"><summary>Consultar dados diários</summary><div class="tabela-scroll"><table><thead><tr><th scope="col">Dia</th><th scope="col">Sessões</th><th scope="col">Acessos</th></tr></thead><tbody id="tabela-dias"></tbody></table></div></details>
-        </section>
-        <div class="grade-dupla">
-          <section class="cartao"><div class="cartao-topo"><div><p class="sobretitulo">QUANDO SEU PÚBLICO CHEGA</p><h2>Movimento por horário</h2><p class="subtitulo">Acessos por hora, no período selecionado.</p></div></div><div class="grafico-envelope" id="grafico-horas"></div><details class="tabela-dados"><summary>Consultar dados por hora</summary><div class="tabela-scroll"><table><thead><tr><th scope="col">Hora de Brasília</th><th scope="col">Acessos</th></tr></thead><tbody id="tabela-horas"></tbody></table></div></details></section>
-          <section class="cartao"><div class="cartao-topo"><div><p class="sobretitulo">RITMO DA SEMANA</p><h2>Movimento por dia da semana</h2><p class="subtitulo">Soma dos acessos em cada dia, no período.</p></div></div><div class="grafico-envelope" id="grafico-semana"></div><details class="tabela-dados"><summary>Consultar dados por dia da semana</summary><div class="tabela-scroll"><table><thead><tr><th scope="col">Dia da semana</th><th scope="col">Acessos</th></tr></thead><tbody id="tabela-semana"></tbody></table></div></details></section>
-        </div>
-        <section class="cartao"><div class="cartao-topo"><div><p class="sobretitulo">AQUISIÇÃO</p><h2>De onde vêm as sessões</h2><p class="subtitulo">Primeira origem observada no período para cada sessão identificada.</p></div><span class="etiqueta" id="origens-total"></span></div><div class="origens-layout"><div class="rosca" id="grafico-origens" role="img" aria-label="Distribuição das origens"><div><strong id="rosca-total">0</strong><span>sessões</span></div></div><div id="lista-origens" class="lista-origens"></div></div></section>
-        <section class="cartao paginas-cartao"><div class="cartao-topo"><div><p class="sobretitulo">CONTEÚDO EM DESTAQUE</p><h2>Páginas mais acessadas</h2><p class="subtitulo">Ranking completo do período, com participação no total de acessos.</p></div><label class="busca"><span class="sr-only">Buscar página</span><span aria-hidden="true">⌕</span><input type="search" id="busca-pagina" placeholder="Buscar página…" /></label></div>
-          <div class="tabela-scroll"><table class="tabela-paginas"><thead><tr><th scope="col">#</th><th scope="col">Página</th><th scope="col" aria-sort="descending" id="th-acessos"><button id="ordenar-acessos" type="button">Acessos ↓</button></th><th scope="col">Sessões</th><th scope="col">Participação</th></tr></thead><tbody id="tabela-paginas"></tbody></table></div><div class="tabela-rodape"><span id="paginas-contagem"></span><div><button class="btn-suave" id="paginas-anterior" type="button" aria-label="Página anterior do ranking">←</button><span id="paginas-paginacao"></span><button class="btn-suave" id="paginas-proxima" type="button" aria-label="Próxima página do ranking">→</button></div></div>
-        </section>
-        <aside class="nota-metodologia"><strong>Como ler estes dados</strong><p>Acessos são carregamentos de páginas. Sessões são identificadores do navegador, não pessoas únicas. O comparativo considera o intervalo anterior com a mesma duração. O dia atual pode estar incompleto. Registros sem identificador entram nos acessos, mas não nas sessões e origens.</p></aside>
-      </div>
-      <footer class="rodape-admin"><span>Universo Segurança Pública <span aria-hidden="true">/</span> Inteligência de audiência</span><span id="ultima-atualizacao"></span></footer>
+        <p class="texto-ajuda">RPM é quanto se ganha a cada mil páginas com anúncio; ele já inclui os cliques. O AdSense não está ligado a este painel. <a href="https://support.google.com/adsense/answer/112030?hl=pt-BR" target="_blank" rel="noopener noreferrer">Entenda o RPM ↗</a></p>
+      </details>
+      <details class="cartao nota-metodologia"><summary><h2>Como ler este painel</h2></summary><p class="texto-ajuda"><strong>Só entra quem aceitou os cookies de análise.</strong> O número real de visitas é maior, tanto aqui quanto no Google Analytics.</p><p class="texto-ajuda"><strong>Visita</strong> é uma aba do navegador aberta no site: a mesma pessoa pode contar mais de uma vez. <strong>Página vista</strong> conta cada página aberta. O <strong>clique</strong> mostra que a pessoa abriu a loja; não confirma compra.</p><p class="texto-ajuda">A comparação usa os dias imediatamente anteriores, na mesma quantidade. O dia de hoje ainda está incompleto. Os horários são de Brasília e as suas próprias visitas não entram na conta neste navegador.</p></details>
+      <footer class="rodape-admin"><button class="btn-suave" id="botao-exportar" type="button" disabled>↓ Baixar tudo em planilha</button><span id="ultima-atualizacao"></span></footer>
     </main>
   </div>
-  <script type="module" src="js/pages/admin.js?v=20261228rev1"></script>
+  <script type="module" src="js/pages/admin.js?v=20261228painel1"></script>
 </body>
 </html>

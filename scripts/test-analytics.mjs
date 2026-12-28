@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { idProduto } from '../js/pages/admin-analytics.js';
 
 const codigo = fs.readFileSync(new URL('../js/ui/analytics.js', import.meta.url), 'utf8');
 function ambiente(hostname = 'universosegpub.com.br', pathname = '/produtos.html', consentimento = true, search = '') {
@@ -145,5 +146,26 @@ test('ignora catálogo pausado, admin e ambientes de teste', () => {
     const b = ambiente(host, path);
     assert.equal(b.scripts.length, 0);
     assert.equal(b.dados().length, 0);
+  }
+});
+test('clique em produto é gravado para o painel com produto, página e lugar, sem o endereço da loja', () => {
+  const a = ambiente('universosegpub.com.br', '/artigos/concurso-pmmg.html'); assert.equal(a.requisicoes.length, 1);
+  a.clicar('https://go.hotmart.com/ABC123?dp=1&email=nao-transmitir'); assert.equal(a.requisicoes.length, 2);
+  const [endereco, opcoes] = a.requisicoes[1];
+  assert.ok(endereco.endsWith('/rest/v1/acessos')); assert.equal(opcoes.keepalive, true); // A gravação sobrevive à troca de página.
+  assert.deepEqual(JSON.parse(opcoes.body), { pagina: 'clique/hotmart:ABC123', sessao: 'sessao-de-teste', referencia: 'artigos/concurso-pmmg.html#vitrine' });
+  assert.equal(JSON.stringify(a.requisicoes).includes('nao-transmitir'), false);
+});
+test('clique não é gravado sem consentimento, depois da recusa nem no navegador do administrador', () => {
+  const recusado = ambiente('universosegpub.com.br', '/produtos.html', false); recusado.clicar('https://go.hotmart.com/ABC123'); assert.equal(recusado.requisicoes.length, 0);
+  const mudou = ambiente(); mudou.autorizacao.analytics = false; mudou.clicar('https://go.hotmart.com/ABC123'); assert.equal(mudou.requisicoes.length, 1);
+  const admin = ambiente(); admin.window.localStorage.getItem = chave => chave === 'usp_nao_contar' ? '1' : null; admin.clicar('https://go.hotmart.com/ABC123'); assert.equal(admin.requisicoes.length, 1);
+});
+test('o painel reconhece o produto pelo mesmo código que o site grava', () => {
+  const produtos = [{ href: 'https://go.hotmart.com/K105562484Y?dp=1', titulo: 'Curso' }, { href: 'https://s.shopee.com.br/Ab123xyz/', titulo: 'Bota' }, { href: 'https://shope.ee/LinkAPI?sub_id=x', titulo: 'Mochila' },
+    { href: 'https://www.estrategiaconcursos.com.br/curso/exemplo/?codigo=x', titulo: 'Curso PMMG: Soldado & Oficial (Pós-Edital)' }];
+  for (const produto of produtos) {
+    const a = ambiente(); a.window.UNISEGPUB_PRODUTOS = { cursosGerais: produtos }; a.clicar(produto.href);
+    assert.equal(JSON.parse(a.requisicoes[1][1].body).pagina, 'clique/' + idProduto(produto), produto.titulo);
   }
 });

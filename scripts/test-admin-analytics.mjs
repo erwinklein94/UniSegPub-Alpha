@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agregarAcessos, criarPeriodo, carregarRegistros, diaSP, inicioDiaSP, somarDias, classificarOrigem, gerarCSV, escapar } from '../js/pages/admin-analytics.js';
+import { agregarAcessos, agregarCliques, agruparAssuntos, compararPaginas, criarPeriodo, carregarRegistros, diaSP, grupoPagina, identificarProdutos, inicioDiaSP, separarCliques, somarDias, classificarOrigem, gerarCSV, escapar, linkPagina, tituloPagina, SO_CLIQUES } from '../js/pages/admin-analytics.js';
 
 const registros = [
   { id: 1, criado_em: '2026-10-10T15:00:00Z', pagina: 'index.html', sessao: 'antiga', referencia: '' },
@@ -79,6 +79,9 @@ test('origem usa o primeiro acesso observado na janela e ignora URLs que imitam 
   assert.equal(classificarOrigem('https://example.com/?google.com'), 'example.com');
   assert.equal(classificarOrigem('<svg onload=alert(1)>'), 'Outros');
   assert.equal(classificarOrigem('https://www.facebook.com/post'), 'Facebook');
+  assert.equal(classificarOrigem('https://br.search.yahoo.com'), 'Yahoo');
+  assert.equal(classificarOrigem('https://gemini.google.com'), 'Gemini');
+  assert.equal(classificarOrigem('https://chatgpt.com/'), 'ChatGPT');
 });
 
 test('paginação não trunca em 1000 registros nem quando o servidor impõe um limite menor', async () => {
@@ -119,4 +122,72 @@ test('exportação contém todo o recorte e neutraliza HTML e fórmulas nos dado
   assert.ok(csv.includes('"\'=HYPERLINK(""evil"")"'));
   assert.ok(csv.includes('"Hora de Brasília"'));
   assert.equal(escapar('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+});
+
+const cliquesDeTeste = [
+  { id: 20, criado_em: '2027-01-02T12:00:00Z', pagina: 'clique/hotmart:ABC123', sessao: 'a', referencia: 'artigos/concurso-pmmg.html#oferta_guia' },
+  { id: 21, criado_em: '2027-01-02T12:01:00Z', pagina: 'clique/hotmart:ABC123', sessao: 'a', referencia: 'artigos/concurso-pmmg.html#oferta_fixa' },
+  { id: 22, criado_em: '2027-01-03T12:00:00Z', pagina: 'clique/hotmart:ABC123', sessao: 'b', referencia: 'index.html#lugar-inventado' },
+  { id: 23, criado_em: '2027-01-03T12:00:00Z', pagina: 'clique/shopee:Xyz9', sessao: null, referencia: null }
+];
+const visitasDeTeste = ['a', 'b', 'c', 'd'].map((sessao, id) => ({ id, criado_em: '2027-01-03T15:00:00Z', pagina: 'index.html', sessao, referencia: '' }));
+
+test('clique em produto não conta como página vista e é somado por produto, página e lugar', () => {
+  const { acessos, cliques } = separarCliques([...visitasDeTeste, ...cliquesDeTeste]);
+  assert.equal(acessos.length, 4);
+  assert.equal(agregarAcessos(acessos, '2027-01-01', '2027-01-05').total, 4);
+  const c = agregarCliques(cliques, acessos, '2027-01-01', '2027-01-05');
+  assert.equal(c.total, 4);
+  assert.equal(c.comClique, 2); // A mesma visita abrindo o produto duas vezes conta uma.
+  assert.equal(c.taxa, .5);
+  assert.deepEqual(c.produtos.map(p => [p.chave, p.total, p.visitas, p.pagina]), [['hotmart:ABC123', 3, 2, 'artigos/concurso-pmmg.html'], ['shopee:Xyz9', 1, 0, '']]);
+  assert.deepEqual(c.paginas.map(p => [p.chave, p.total]), [['artigos/concurso-pmmg.html', 2], ['(sem página)', 1], ['index.html', 1]]);
+  assert.deepEqual(Object.fromEntries(c.lugares.map(l => [l.chave, l.total])), { oferta_guia: 1, oferta_fixa: 1, link_produto: 2 });
+  assert.deepEqual(c.dias, { '2027-01-02': 2, '2027-01-03': 2 });
+});
+
+test('antes do primeiro dia de contagem o clique é "sem contagem", nunca zero', () => {
+  assert.equal(agregarCliques([], visitasDeTeste, '2026-12-01', '2026-12-20'), null);
+  const c = agregarCliques([], [{ ...visitasDeTeste[0], criado_em: '2026-12-20T12:00:00Z' }], '2026-12-15', '2027-01-05');
+  assert.equal(c.parcial, true); assert.equal(c.de, '2026-12-28');
+  assert.equal(c.visitas, 0); // Visita anterior à contagem não entra na taxa.
+  assert.equal(c.taxa, 0);
+});
+
+test('consulta só de cliques leva o filtro em todas as páginas da API', async () => {
+  const caminhos = [];
+  await carregarRegistros(async caminho => { caminhos.push(new URLSearchParams(caminho.split('?')[1])); return new Response(JSON.stringify(caminhos.length < 3 ? [{ id: 1 }] : [])); }, { anteriorInicio: '2027-01-01', fim: '2027-01-02' }, new Date('2027-01-02T12:00:00Z'), undefined, SO_CLIQUES);
+  assert.deepEqual(caminhos.map(c => c.get('pagina')), ['like.clique/*', 'like.clique/*', 'like.clique/*']);
+});
+
+test('páginas têm nome legível e página nova ganha nome sozinha', () => {
+  for (const [endereco, nome, grupo] of [['index.html', 'Página inicial', 'Página inicial'], ['/', 'Página inicial', 'Página inicial'], ['artigos/concurso-pmmg.html', 'Concurso PMMG', 'Concursos'],
+    ['/artigos/salario-pmesp-2026-tabela-completa.html', 'Salário PMESP', 'Salários'], ['artigos/salario-brigada-militar-rs-2026-tabela-completa.html', 'Salário Brigada Militar (RS)', 'Salários'],
+    ['novidades/edital-novo.html', 'Edital novo', 'Concursos'], ['artigos/taf-policia-tabela-de-indices.html', 'TAF: tabela de índices', 'Preparação'], ['constructor', 'constructor', 'Outras páginas']]) {
+    assert.equal(tituloPagina(endereco), nome); assert.equal(grupoPagina(endereco), grupo, endereco);
+  }
+});
+
+test('comparação por página mostra quem subiu, quem caiu, quem sumiu e quem é nova', () => {
+  const lista = compararPaginas({ paginas: [{ pagina: 'a', total: 5 }, { pagina: 'nova', total: 2 }] }, { paginas: [{ pagina: 'a', total: 9 }, { pagina: 'sumiu', total: 4 }] });
+  assert.deepEqual(lista.map(p => [p.pagina, p.total, p.anterior, p.diferenca]), [['a', 5, 9, -4], ['nova', 2, 0, 2], ['sumiu', 0, 4, -4]]);
+  assert.deepEqual(agruparAssuntos([{ pagina: 'concursos.html', total: 3, anterior: 1 }, { pagina: 'artigos/concurso-pcmg.html', total: 2, anterior: 4 }, { pagina: 'remuneracao.html', total: 9, anterior: 0 }]),
+    [{ nome: 'Salários', total: 9, anterior: 0 }, { nome: 'Concursos', total: 5, anterior: 5 }]);
+});
+
+test('planilha traz os cliques pelo nome do produto e não inventa zero quando não havia contagem', () => {
+  const { acessos, cliques } = separarCliques([...visitasDeTeste, ...cliquesDeTeste]), periodo = criarPeriodo('2027-01-01', '2027-01-05', '2027-01-05');
+  const nomes = identificarProdutos({ cursosGerais: [{ href: 'https://go.hotmart.com/ABC123?dp=1', titulo: 'Curso de teste' }] });
+  const d = agregarAcessos(acessos, periodo.inicio, periodo.fim), vazio = agregarAcessos([], periodo.anteriorInicio, periodo.anteriorFim);
+  const csv = gerarCSV(d, vazio, periodo, agregarCliques(cliques, acessos, periodo.inicio, periodo.fim), id => nomes.get(id) || id);
+  assert.ok(csv.includes('"Curso de teste";"3";"Concurso PMMG"')); assert.ok(csv.includes('"Cliques em produtos";"4"'));
+  assert.ok(gerarCSV(d, vazio, periodo, null).includes('"Cliques em produtos";"sem contagem no período"'));
+});
+
+test('endereço gravado por visitante só vira link quando é página do portal', () => {
+  assert.equal(linkPagina('artigos/concurso-pmmg.html'), '<a href="/artigos/concurso-pmmg.html" target="_blank" rel="noopener">Concurso PMMG</a>');
+  assert.match(linkPagina('/remuneracao.html'), /href="\/remuneracao\.html"/); assert.match(linkPagina('/'), /href="\/index\.html"/); assert.match(linkPagina('artigos/'), /href="\/artigos\/"/);
+  for (const ruim of ['javascript:alert(1)', '/javascript:alert(1)', 'JaVaScRiPt:alert(1)//.html', '//evil.example/x.html', '/\\evil.example', 'https://evil.example/', 'data:text/html,x', 'a/../../x.html', '"><img src=x onerror=alert(1)>', 'x.html"onclick="alert(1)', 'pagina.html\nx']) {
+    const saida = linkPagina(ruim); assert.ok(!saida.includes('<'), ruim + ' → ' + saida);
+  }
 });

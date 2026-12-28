@@ -64,6 +64,6 @@ npm run import:supabase
 
 - [Integração e pendências do AdSense](docs/ADSENSE-2026-10-19.md)
 - [Comparador, guias e transparência das fontes](docs/ADEQUACAO-EDITORIAL-ADSENSE-2026-10-19.md)
-- [Google Analytics no painel](docs/GOOGLE-ANALYTICS-ADMIN.md)
+- [Painel do administrador](docs/PAINEL-ADMIN.md) e [Google Analytics no painel](docs/GOOGLE-ANALYTICS-ADMIN.md)
 - [Hotmart](docs/INTEGRACAO-HOTMART.md) e [Shopee](docs/SHOPEE-API.md)
 - [Migração do Supabase](docs/MIGRACAO-SUPABASE-2026-10-18.md)

@@ -1,12 +1,14 @@
 # Produtos e comissões no admin
 
-Página: `/admin-produtos.html`, acessível pela aba “Produtos e comissões”
-no painel atual. Usa o mesmo login e a mesma sessão do administrador.
+Página: `/admin-produtos.html`, aba “Produtos” do painel. Usa o mesmo login e a
+mesma sessão do administrador. Visão geral do painel: `docs/PAINEL-ADMIN.md`.
 
 ## Operação
 
 - Lista todas as cinco categorias do catálogo Supabase, inclusive anúncios
-  pausados e links bloqueados. Filtros por categoria, situação, nome ou link.
+  pausados e links bloqueados, com os cliques dos últimos 30 dias e o ganho por
+  venda. Filtros por categoria, situação, nome ou link, e também “Sem clique em
+  30 dias” e “Sem comissão anotada”. Ordem por cliques, ganho ou nome.
 - Permite cadastrar, editar e pausar anúncios sem apagar o cadastro. Edita
   nome, descrição, imagem, Hotlink e prioridade. Categorias e filtros
   institucionais existentes são preservados; novos anúncios têm escopo geral.
@@ -15,8 +17,8 @@ no painel atual. Usa o mesmo login e a mesma sessão do administrador.
   aos usuários de `hotmart_admins`. Não são incorporados ao catálogo público.
 - Ganho informado em reais tem prioridade. Sem ele, preço × percentual
   aparece como estimativa. Campos vazios significam “não informado”, e zero
-  significa R$ 0. A projeção por quantidade de vendas é por produto,
-  independente das vendas recebidas no painel Hotmart.
+  significa R$ 0. “Simular ganho por mês” usa só produtos no site com ganho
+  conhecido e é independente das vendas recebidas no painel Hotmart.
 - Apenas Hiper-Estudo começa com valores conferidos: preço de referência
   R$ 298, comissão anunciada de até R$ 134 e percentual de 50%, em 18/10/2026.
   O percentual não substitui o teto informado e não garante ganho mínimo.

@@ -42,6 +42,8 @@ nos links de produtos Hotmart e Shopee. O evento informa produto, categoria,
 plataforma e lista (página + posição: vitrine, início, lateral, mobile ou
 anúncio no conteúdo). Links e parâmetros de campanha não são alterados.
 Os eventos não incluem preços, comissões, receita ou consultas da URL.
+Desde 28/12/2026 o mesmo clique também é gravado na tabela de acessos do portal,
+para o painel mostrar os produtos mais abertos (`docs/PAINEL-ADMIN.md`).
 
 O módulo também é carregado nos artigos e nas páginas públicas com conteúdo
 que não usam `head.js`. Ignora ambiente local e páginas do admin e evita

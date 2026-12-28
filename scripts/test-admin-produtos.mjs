@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {ganho,legendaGanho,listar,linkSeguro,chaveSimulacao,somarSimulacao} from '../js/pages/admin-produtos-modelo.js';
+import {ganho,legendaGanho,listar,linkSeguro,chaveSimulacao,somarSimulacao,filtrarProdutos} from '../js/pages/admin-produtos-modelo.js';
 test('comissão desconhecida não vira zero; comissão em reais tem prioridade sobre percentual',()=>{
   assert.equal(ganho(),null);assert.equal(ganho({preco:298}),null);
   assert.equal(ganho({comissao:0}),0);
@@ -37,4 +37,16 @@ test('soma mensal combina quantidades individuais e avisa vendas sem comissão, 
   assert.equal(somarSimulacao(itens,{}).total,0);
   quantidades[chaveSimulacao(itens[0])]=-1;quantidades[chaveSimulacao(itens[1])]=1.5;
   assert.equal(somarSimulacao(itens,quantidades).total,0);
+});
+test('lista de produtos: busca sem acento, filtros de atenção e ordem por cliques, com os do site na frente',()=>{
+  const p=(titulo,cliques,situacao='Publicado',comissao)=>({categoria:'cursosGerais',produto:{titulo,href:'https://go.hotmart.com/'+titulo.length},situacao,cliques,comissao});
+  const itens=[p('Zebra',0),p('Alfa pausado',0,'Pausado'),p('Polícia Civil MG',7,'Publicado',{comissao:20}),p('Beta',3,'Publicado',{comissao:90}),p('Fora',9,'Link indisponível')];
+  const nomes=filtros=>filtrarProdutos(itens,filtros).map(i=>i.produto.titulo);
+  assert.deepEqual(nomes({ordem:'cliques'}),['Fora','Polícia Civil MG','Beta','Zebra','Alfa pausado']);
+  assert.deepEqual(nomes({ordem:'ganho'}).slice(0,2),['Beta','Polícia Civil MG']);
+  assert.deepEqual(nomes({busca:'  MG policia '}),['Polícia Civil MG']);
+  assert.deepEqual(nomes({mostrar:'sem-clique'}),['Zebra']);assert.deepEqual(nomes({mostrar:'sem-comissao'}),['Zebra']);
+  assert.deepEqual(nomes({mostrar:'Pausado'}),['Alfa pausado']);assert.deepEqual(nomes({categoria:'livrosEbooks'}),[]);
+  // Contagem que não pôde ser lida não vira "sem clique".
+  assert.deepEqual(filtrarProdutos([p('Sem leitura',null)],{mostrar:'sem-clique'}),[]);
 });

@@ -1,11 +1,11 @@
 import { lerSelecaoShopee, chaveShopee } from './admin-shopee-modelo.js?v=20261020api1';
-import { diaSP } from './admin-analytics.js';
-import { dinheiro } from './admin-produtos-modelo.js';
+import { diaSP } from './admin-analytics.js?v=20261228painel1';
+import { dinheiro } from './admin-produtos-modelo.js?v=20261228painel1';
 export function montarSelecaoShopee({ listarAtuais, revisar, preparar, sessao, aoExpirar }) {
   const $ = id => document.getElementById(id);
   let ocupado = false, pagina = 1, consulta = null, geracao = 0, controle;
   const estado = texto => { $('shopee-estado').textContent = texto; };
-  const botoes = () => $('shopee-titulo').closest('section').querySelectorAll('button');
+  const botoes = () => $('shopee-secao').querySelectorAll('button');
   function editar(item) {
     const existente = listarAtuais().find(atual => chaveShopee(atual.produto.href) && chaveShopee(atual.produto.href) === chaveShopee(item.href));
     if (existente) { revisar(existente); estado('Este link já está cadastrado. Abri o anúncio existente para evitar duplicação.'); }
