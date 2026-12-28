@@ -6,7 +6,7 @@
   "tema": "remuneracao",
   "status": "Referência conferida documentalmente",
   "titulo": "Referências remuneratórias da PCAM",
-  "resumo": "Conferidos 31 vencimentos básicos de seis carreiras e comissário. A implementação da revisão de 2025 ocorre em dezembro/2025. A Lei 8.441/2026 prevê valores a partir de novembro/2026, ainda futuros na consulta de 20/10; não foram antecipados. A gratificação e as parcelas do escalonamento não são parte destes vencimentos básicos.",
+  "resumo": "Conferidos 31 vencimentos básicos de seis carreiras e comissário. A implementação da revisão de 2025 ocorre em dezembro/2025. A Lei 8.441/2026 prevê valores novos desde novembro/2026, ainda não conferidos por nós no documento oficial. A gratificação e as parcelas do escalonamento não são parte destes vencimentos básicos.",
   "linhas": [
     {
       "cargo": "Delegado de Polícia — ESP",
@@ -571,12 +571,12 @@
   "classe_atualizacao": "conferida",
   "precisa_revisao_humana": false,
   "alertas": [
-    "Conferidos 31 vencimentos básicos de seis carreiras e comissário. A implementação da revisão de 2025 ocorre em dezembro/2025. A Lei 8.441/2026 prevê valores a partir de novembro/2026, ainda futuros na consulta de 20/10; não foram antecipados. A gratificação e as parcelas do escalonamento não são parte destes vencimentos básicos.",
+    "Conferidos 31 vencimentos básicos de seis carreiras e comissário. A implementação da revisão de 2025 ocorre em dezembro/2025. A Lei 8.441/2026 prevê valores novos desde novembro/2026, ainda não conferidos por nós no documento oficial. A gratificação e as parcelas do escalonamento não são parte destes vencimentos básicos.",
     "Valores brutos de referência no recorte descrito. Consulte o tipo de valor, a data e as exclusões; a tabela não representa pagamento líquido individual."
   ],
   "revisao_dados": {
     "data": "2026-10-20",
     "situacao": "conferida",
-    "nota": "Conferidos 31 vencimentos básicos de seis carreiras e comissário. A implementação da revisão de 2025 ocorre em dezembro/2025. A Lei 8.441/2026 prevê valores a partir de novembro/2026, ainda futuros na consulta de 20/10; não foram antecipados. A gratificação e as parcelas do escalonamento não são parte destes vencimentos básicos."
+    "nota": "Conferidos 31 vencimentos básicos de seis carreiras e comissário. A implementação da revisão de 2025 ocorre em dezembro/2025. A Lei 8.441/2026 prevê valores novos desde novembro/2026, ainda não conferidos por nós no documento oficial. A gratificação e as parcelas do escalonamento não são parte destes vencimentos básicos."
   }
 }

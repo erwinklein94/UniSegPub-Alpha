@@ -60,7 +60,9 @@ const militar = g => /militar/.test(g.quem);
 function notaComum(d) {
   const contagem = new Map();
   d.linhas.forEach(l => contagem.set(l.benefDesc, (contagem.get(l.benefDesc) || 0) + 1));
-  return [...contagem].sort((a, b) => b[1] - a[1])[0][0];
+  const [nota, vezes] = [...contagem].sort((a, b) => b[1] - a[1])[0];
+  // Quando cada linha tem a sua observação, nenhuma é geral: todas aparecem na tabela.
+  return vezes > 1 || d.linhas.length === 1 ? nota : '';
 }
 function tabela(g, i, d) {
   const chave = l => `${tipoValor(l)}|${vigencia(l)}`;
@@ -144,7 +146,7 @@ ${secaoServico({ tema: militar(g) ? 'militar' : 'civil', titulo: 'Já está na c
 <p class="inst-note">Por Universo Segurança Pública. Publicado em <time datetime="${g.publicado}">${data(g.publicado)}</time> e atualizado em <time datetime="${atualizado}">${data(atualizado)}</time>.</p>`;
 }
 /* Estados com etapa legal já prevista, mas ainda não conferida em tabela oficial. */
-const AVISOS_SOLDADO = { pmam: 'Há etapa prevista em lei para 01/11/2026, ainda não conferida.', pmes: 'Há etapa prevista para dezembro de 2026, ainda não conferida.', pmms: 'O menor e o maior valor incluem os quadros com e sem acordo.' };
+const AVISOS_SOLDADO = { pmes: 'Há etapa prevista para dezembro de 2026, ainda não conferida.', pmms: 'O menor e o maior valor incluem os quadros com e sem acordo.' };
 /* Página que reúne o soldado das 27 polícias militares, separando soldo de remuneração. */
 export function conteudoSoldados(itens, guias) {
   const linhas = itens.map(({ i, d }) => {

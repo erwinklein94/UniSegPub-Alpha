@@ -6,7 +6,7 @@
   "tema": "remuneracao",
   "status": "Referência conferida documentalmente",
   "titulo": "Referências remuneratórias da PPES",
-  "resumo": "Conferidas 60 referências de subsídio (quatro classes por 15 referências), etapa estrutural de dezembro/2025 com revisões gerais de 2024, 2025 e julho/2026. A etapa de dezembro/2026 não foi antecipada.",
+  "resumo": "Conferidas 60 referências de subsídio (quatro classes por 15 referências), etapa estrutural de dezembro/2025 com revisões gerais de 2024, 2025 e julho/2026. A etapa de dezembro/2026 ainda não foi conferida em documento oficial.",
   "linhas": [
     {
       "cargo": "Policial Penal — ESPECIAL, referência 1",
@@ -1071,12 +1071,12 @@
   "classe_atualizacao": "conferida",
   "precisa_revisao_humana": false,
   "alertas": [
-    "Conferidas 60 referências de subsídio (quatro classes por 15 referências), etapa estrutural de dezembro/2025 com revisões gerais de 2024, 2025 e julho/2026. A etapa de dezembro/2026 não foi antecipada.",
+    "Conferidas 60 referências de subsídio (quatro classes por 15 referências), etapa estrutural de dezembro/2025 com revisões gerais de 2024, 2025 e julho/2026. A etapa de dezembro/2026 ainda não foi conferida em documento oficial.",
     "Valores brutos de referência no recorte descrito. Consulte o tipo de valor, a data e as exclusões; a tabela não representa pagamento líquido individual."
   ],
   "revisao_dados": {
     "data": "2026-10-20",
     "situacao": "conferida",
-    "nota": "Conferidas 60 referências de subsídio (quatro classes por 15 referências), etapa estrutural de dezembro/2025 com revisões gerais de 2024, 2025 e julho/2026. A etapa de dezembro/2026 não foi antecipada."
+    "nota": "Conferidas 60 referências de subsídio (quatro classes por 15 referências), etapa estrutural de dezembro/2025 com revisões gerais de 2024, 2025 e julho/2026. A etapa de dezembro/2026 ainda não foi conferida em documento oficial."
   }
 }

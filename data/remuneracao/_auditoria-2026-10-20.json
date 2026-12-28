@@ -3648,5 +3648,42 @@
       "referencia": "2026-07-01",
       "tipo_valor": "subsidio"
     }
+  ],
+  "atualizacoes": [
+    {
+      "data": "2026-12-28",
+      "instituicao_id": "pcba",
+      "linhas_antes": 28,
+      "linhas_depois": 60,
+      "motivo": "Troca do vencimento isolado pela soma de vencimento e gratificação (GAJ ou GAPJ), por classe e nível, com valores de junho de 2026."
+    },
+    {
+      "data": "2026-12-28",
+      "instituicao_id": "pmdf",
+      "linhas_antes": 16,
+      "linhas_depois": 16,
+      "motivo": "Troca do soldo isolado pela soma das parcelas fixadas em lei federal para todos os militares do DF."
+    },
+    {
+      "data": "2026-12-28",
+      "instituicao_id": "bmdf",
+      "linhas_antes": 16,
+      "linhas_depois": 16,
+      "motivo": "Troca do soldo isolado pela soma das parcelas fixadas em lei federal para todos os militares do DF."
+    },
+    {
+      "data": "2026-12-28",
+      "instituicao_id": "pmam",
+      "linhas_antes": 18,
+      "linhas_depois": 18,
+      "motivo": "Tabela da Lei 8.442/2026, em vigor desde 1º de novembro de 2026."
+    },
+    {
+      "data": "2026-12-28",
+      "instituicao_id": "bmam",
+      "linhas_antes": 18,
+      "linhas_depois": 18,
+      "motivo": "Tabela da Lei 8.442/2026, em vigor desde 1º de novembro de 2026."
+    }
   ]
 }

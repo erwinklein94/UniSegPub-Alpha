@@ -18,7 +18,7 @@ export const EDITAIS = {
     taf: { barra: ['3 repetições', '10 segundos'], abdominal: ['31', '26'], corrida: ['2.350 m em 12 min', '2.021 m em 12 min'], outros: [['Meio sugado', '20', '16'], ['Vai e vem (shuttle run)', '12 s', '15 s']],
       regra: 'O mínimo de cada teste vale 50 pontos, mas a soma tem de chegar a 60%. Fazer só o mínimo em todos reprova.' },
     prova: { banca: 'Cebraspe', questoes: '120 itens', tipo: 'Certo ou errado', texto: 'Redação de até 30 linhas', minimo: MINIMO_CEB, detalhe: itens(50, 70), desconta: true } },
-  pmdf: { sigla: 'PMDF', cargo: 'Oficial (CFO)', ano: '2025', nome: 'Edital nº 03/2025 – DGP/PMDF', url: CEB + 'pm_df_25_cfo/arquivos/ED_03.2025_PMDF_CFO_25_ABERTURA_ATUALIZADO_RET_20.PDF',
+  pmdf: { sigla: 'PMDF', cargo: 'Oficial (CFO)', ano: '2025', nome: 'Edital nº 03/2025 – DGP/PMDF', url: CEB + 'pm_df_25_cfo/arquivos/B3535EC95E6200EDF81432851F27044E108E86AF2688C7C874E8DEA10809787F.pdf',
     taf: { barra: ['6 repetições', '15 segundos'], abdominal: ['35', '28'], corrida: ['2.400 m em 12 min', '2.200 m em 12 min'], natacao: ['50 m em 1 min', '50 m em 1min10s'], regra: CADA },
     prova: { banca: 'Cebraspe', questoes: '80 questões', tipo: 'Múltipla escolha', texto: 'Redação', minimo: '40 de 80', detalhe: '40 questões gerais e 40 específicas.' } },
   pmesp: { sigla: 'PMESP', cargo: 'Soldado', ano: '2024/2025', nome: 'Edital DP-3/321/24', url: FGV + '7.-minuta-do-edital-no-dp-3.321.24_-v.final_ccb_fgv-e-site-pmesp.pdf',
@@ -96,7 +96,15 @@ export const EDITAIS = {
     prova: { banca: 'Cebraspe', questoes: '100 questões', tipo: 'Múltipla escolha', texto: 'Quatro questões discursivas e uma peça', minimo: 'mais de 50 de 100 na objetiva e 60 de 100 na discursiva', detalhe: 'Oito matérias: seis de Direito, legislação da instituição e História e Geografia de Rondônia. O cargo exigia diploma em Direito.' } },
   pcro: { sigla: 'PCRO', cargo: 'Agente de Polícia', ano: '2022', nome: 'Edital nº 02/2022/PC-DGPC', url: CEB + 'PC_RO_22/arquivos/ED_1_PCRO_2022_ABERTURA.PDF',
     taf: { barra: ['3 repetições', '10 segundos'], abdominal: ['34', '25'], corrida: ['2.200 m em 12 min', '1.800 m em 12 min'], regra: CADA },
-    prova: { banca: 'Cebraspe', questoes: '100 questões', tipo: 'Múltipla escolha', texto: 'Redação de até 30 linhas', minimo: '15 de 30 nos gerais, 35 de 70 nos específicos e 60 de 100 na redação', detalhe: 'Português 15, dez de cada uma das outras sete matérias principais e cinco de Raciocínio Lógico, Estatística e Medicina Legal. Erro não desconta ponto.' } }
+    prova: { banca: 'Cebraspe', questoes: '100 questões', tipo: 'Múltipla escolha', texto: 'Redação de até 30 linhas', minimo: '15 de 30 nos gerais, 35 de 70 nos específicos e 60 de 100 na redação', detalhe: 'Português 15, dez de cada uma das outras sete matérias principais e cinco de Raciocínio Lógico, Estatística e Medicina Legal. Erro não desconta ponto.' } },
+  pmam: { sigla: 'PMAM', cargo: 'Aluno Soldado', ano: '2021/2022', nome: 'Edital nº 01/2021 – PMAM', url: FGV + 'edital_retificado_8.pdf',
+    taf: { barra: ['4 repetições', '15 flexões no solo'], abdominal: ['35', '30'], corrida: ['2.400 m em 12 min', '2.000 m em 12 min'], natacao: ['25 m, tempo livre', '25 m, tempo livre'],
+      regra: `${CADA} No lugar da barra, as mulheres fizeram flexões com seis apoios.` },
+    prova: { banca: 'FGV', questoes: '60 questões', tipo: 'Múltipla escolha', texto: 'Redação de até 30 linhas e uma questão dissertativa', minimo: '30 de 60 na objetiva, sem zerar matéria, e 3 de 10 na parte escrita', detalhe: 'Dez questões de cada matéria: Português, Raciocínio Lógico, Informática, Geografia do Amazonas, História do Amazonas e legislação da PMAM.' } },
+  bmam: { sigla: 'CBMAM', cargo: 'Soldado', ano: '2021/2022', nome: 'Edital nº 1 – CBMAM/2021', url: FGV + 'edital_retificado_6_cbmam.pdf',
+    taf: { barra: ['5 repetições', '15 flexões no solo'], abdominal: ['35', '30'], corrida: ['2.400 m em 12 min', '2.000 m em 12 min'], natacao: ['25 m, tempo livre', '25 m, tempo livre'],
+      regra: `${CADA} No lugar da barra, as mulheres fizeram flexões com seis apoios.` },
+    prova: { banca: 'FGV', questoes: '60 questões', tipo: 'Múltipla escolha', texto: 'Redação de até 30 linhas e uma questão dissertativa', minimo: '30 de 60 na objetiva, sem zerar matéria, e 3 de 10 na parte escrita', detalhe: 'Dez questões de cada matéria: Português, Raciocínio Lógico, Direito Constitucional, Geografia do Amazonas, História do Amazonas e legislação do CBMAM.' } }
 };
 /* "5 segundos" é tempo de sustentação; "3 repetições" é barra feita com o corpo subindo. */
 const barra = v => /segundo/.test(v) ? `${v} de sustentação` : v;
@@ -105,6 +113,8 @@ export function treinoDoEdital(id) {
   const x = EDITAIS[id]; if (!x) return { treino: 'treino', texto: '' };
   const { taf } = x;
   if (taf.semBarra) return { treino: 'corrida', texto: `O edital de ${x.ano} para ${x.cargo} da ${x.sigla} não cobrou barra. Pediu ${taf.corrida[0]} para homens e ${taf.corrida[1]} para mulheres.` };
-  const iguais = taf.barra[0] === taf.barra[1];
-  return { treino: 'treino', texto: `O edital de ${x.ano} para ${x.cargo} pediu, na barra, ${iguais ? barra(taf.barra[0]) + ' para todos' : `${barra(taf.barra[0])} para homens e ${barra(taf.barra[1])} para mulheres`}.` };
+  const [homens, mulheres] = taf.barra, iguais = homens === mulheres;
+  // Onde as mulheres fizeram flexões no solo, a barra foi só dos homens.
+  if (/solo/.test(mulheres)) return { treino: 'treino', texto: `O edital de ${x.ano} para ${x.cargo} pediu ${barra(homens)} na barra para homens e ${mulheres} para mulheres.` };
+  return { treino: 'treino', texto: `O edital de ${x.ano} para ${x.cargo} pediu, na barra, ${iguais ? barra(homens) + ' para todos' : `${barra(homens)} para homens e ${barra(mulheres)} para mulheres`}.` };
 }

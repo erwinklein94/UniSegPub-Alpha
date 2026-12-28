@@ -12,7 +12,7 @@ const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const data=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('/'):'não informada';
 const instituicoes=config.map(i=>({...i,estado:i.uf==='BR'?'União / Federal':UFS_INICIO.find(([uf])=>uf===i.uf)?.[1]||i.uf})).sort((a,b)=>a.estado.localeCompare(b.estado,'pt-BR')||a.sigla.localeCompare(b.sigla,'pt-BR'));
 const conferidas=config.filter(i=>base.get(i.id).revisao_dados?.situacao==='conferida').length;
-const ATUALIZADO='2026-12-28',VERSAO='20261228vendas4',SITE='https://universosegpub.com.br/';
+const ATUALIZADO='2026-12-28',VERSAO='20261228vendas5',SITE='https://universosegpub.com.br/';
 const artigos=GUIAS,concursos=ler('data/concursos/destaques.json');
 /* Imagem mostrada no WhatsApp, nas redes e no Discover: scripts/gerar-imagens-compartilhar.mjs cria uma por página. */
 const imagemDe=path=>{const slug='img/compartilhar/'+path.replace(/^artigos\//,'').replace(/\.html$/,'')+'.jpg';return SITE+(fs.existsSync(slug)?slug:'img/compartilhar/portal.jpg');};

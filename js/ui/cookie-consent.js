@@ -65,16 +65,16 @@
     notice.className = 'usp-consent';
     notice.setAttribute('role', 'region');
     notice.setAttribute('aria-label', 'Preferências de cookies');
-    notice.innerHTML = '<h2>Você escolhe os cookies</h2>' +
-      '<p>Usamos armazenamento necessário para o funcionamento do portal. Com sua autorização, medimos a audiência e carregamos anúncios do Google sem personalização. Você pode recusar e continuar navegando.</p>' +
-      '<p><a href="/privacidade.html">Privacidade</a> · <a href="/cookies.html">Política de Cookies</a></p>' +
-      '<details><summary>Personalizar preferências</summary><div class="usp-consent__options">' +
+    // Texto curto e botões lado a lado: no celular, o aviso não pode esconder o conteúdo que a pessoa veio ler.
+    notice.innerHTML = '<p><strong>Você escolhe os cookies.</strong> Com sua autorização, medimos a audiência e mostramos anúncios do Google, sem personalização. Pode recusar e continuar navegando.</p>' +
+      '<div class="usp-consent__links"><a href="/privacidade.html">Privacidade</a> <a href="/cookies.html">Política de cookies</a>' +
+      '<details><summary>Personalizar</summary><div class="usp-consent__options">' +
       '<label><input type="checkbox" checked disabled> Necessários — tema, preferências e funcionamento</label>' +
       '<label><input type="checkbox" name="analytics"> Análise — estatísticas do portal e Google Analytics</label>' +
       '<label><input type="checkbox" name="advertising"> Publicidade — anúncios e cookies do Google AdSense</label>' +
-      '<button type="button" data-choice="save">Salvar minhas escolhas</button></div></details>' +
-      '<div class="usp-consent__actions"><button type="button" data-choice="reject">Recusar opcionais</button>' +
-      '<button type="button" data-choice="accept">Aceitar opcionais</button></div>';
+      '<button type="button" data-choice="save">Salvar minhas escolhas</button></div></details></div>' +
+      '<div class="usp-consent__actions"><button type="button" data-choice="reject" aria-label="Recusar cookies opcionais">Recusar</button>' +
+      '<button type="button" data-choice="accept" aria-label="Aceitar cookies opcionais">Aceitar</button></div>';
     notice.querySelector('[name="analytics"]').checked = state.analytics;
     notice.querySelector('[name="advertising"]').checked = state.advertising;
     notice.querySelector('details').open = details;

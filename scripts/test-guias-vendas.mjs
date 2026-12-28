@@ -79,7 +79,7 @@ test('soldado por estado cobre as 27 polícias militares e separa quem publica s
   const html = fs.readFileSync('artigos/salario-soldado-pm-por-estado-2026.html', 'utf8');
   assert.equal((html.match(/: ver tabela<\/a>/g) || []).length, 27);
   const [total, soldo] = html.split('Onde a tabela traz somente o soldo');
-  assert.ok(!total.includes('Somente soldo ·')); assert.ok(soldo.includes('Acre') && soldo.includes('Distrito Federal'));
+  assert.ok(!total.includes('Somente soldo ·')); assert.ok(soldo.includes('Acre') && total.includes('Distrito Federal') && !soldo.includes('Distrito Federal'));
 });
 test('as regras de produto carregam depois da lista de suspensos e antes dos anúncios', () => {
   const arquivos = fs.readdirSync('.').filter(f => f.endsWith('.html')).concat(fs.readdirSync('artigos').map(f => 'artigos/' + f));

@@ -6,7 +6,7 @@
   "tema": "remuneracao",
   "status": "Referência conferida documentalmente",
   "titulo": "Referências remuneratórias da PCES",
-  "resumo": "Conferidas 60 referências de oficial investigador e 60 de delegado. OIP: etapa dezembro/2025 da LC de 2024, com revisões de 2025 e julho/2026. Delegado: nova matriz da Lei 12.590/2025, anexo sancionado lido visualmente, com revisão de julho/2026. Lei 11.984/2023 revogada; sua matriz não foi usada. Etapas de dezembro/2026 ainda não aplicadas.",
+  "resumo": "Conferidas 60 referências de oficial investigador e 60 de delegado. OIP: etapa dezembro/2025 da LC de 2024, com revisões de 2025 e julho/2026. Delegado: nova matriz da Lei 12.590/2025, anexo sancionado lido visualmente, com revisão de julho/2026. Lei 11.984/2023 revogada; sua matriz não foi usada. As etapas de dezembro/2026 ainda não foram conferidas em documento oficial.",
   "linhas": [
     {
       "cargo": "Oficial Investigador de Polícia — ESPECIAL, referência 1",
@@ -2091,12 +2091,12 @@
   "classe_atualizacao": "conferida",
   "precisa_revisao_humana": false,
   "alertas": [
-    "Conferidas 60 referências de oficial investigador e 60 de delegado. OIP: etapa dezembro/2025 da LC de 2024, com revisões de 2025 e julho/2026. Delegado: nova matriz da Lei 12.590/2025, anexo sancionado lido visualmente, com revisão de julho/2026. Lei 11.984/2023 revogada; sua matriz não foi usada. Etapas de dezembro/2026 ainda não aplicadas.",
+    "Conferidas 60 referências de oficial investigador e 60 de delegado. OIP: etapa dezembro/2025 da LC de 2024, com revisões de 2025 e julho/2026. Delegado: nova matriz da Lei 12.590/2025, anexo sancionado lido visualmente, com revisão de julho/2026. Lei 11.984/2023 revogada; sua matriz não foi usada. As etapas de dezembro/2026 ainda não foram conferidas em documento oficial.",
     "Valores brutos de referência no recorte descrito. Consulte o tipo de valor, a data e as exclusões; a tabela não representa pagamento líquido individual."
   ],
   "revisao_dados": {
     "data": "2026-10-20",
     "situacao": "conferida",
-    "nota": "Conferidas 60 referências de oficial investigador e 60 de delegado. OIP: etapa dezembro/2025 da LC de 2024, com revisões de 2025 e julho/2026. Delegado: nova matriz da Lei 12.590/2025, anexo sancionado lido visualmente, com revisão de julho/2026. Lei 11.984/2023 revogada; sua matriz não foi usada. Etapas de dezembro/2026 ainda não aplicadas."
+    "nota": "Conferidas 60 referências de oficial investigador e 60 de delegado. OIP: etapa dezembro/2025 da LC de 2024, com revisões de 2025 e julho/2026. Delegado: nova matriz da Lei 12.590/2025, anexo sancionado lido visualmente, com revisão de julho/2026. Lei 11.984/2023 revogada; sua matriz não foi usada. As etapas de dezembro/2026 ainda não foram conferidas em documento oficial."
   }
 }

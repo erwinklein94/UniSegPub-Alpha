@@ -24,7 +24,7 @@ test('todas as instituições têm revisão, fonte e somas consistentes', () => 
       if (d.revisao_dados.situacao === 'conferida') {
         assert.equal(l.verificacao, 'fonte_oficial');
         assert.ok(l.vigencia_inicio || l.referencia_data, item.id);
-        assert.ok(!l.vigencia_inicio || l.vigencia_inicio <= audit.resumo.data, item.id);
+        assert.ok(!l.vigencia_inicio || l.vigencia_inicio <= d.revisao_dados.data, item.id);
         assert.ok(['subsidio', 'soldo', 'vencimento_base', 'remuneracao'].includes(l.tipo_valor));
       } else {
         assert.equal(l.verificacao, 'vigencia_a_confirmar');
@@ -34,7 +34,9 @@ test('todas as instituições têm revisão, fonte e somas consistentes', () => 
   }
   assert.equal(audit.instituicoes.length, config.length);
   assert.equal(audit.resumo.conferidas, Object.values(dados).filter(d => d.revisao_dados.situacao === 'conferida').length);
-  assert.equal(audit.resumo.linhas_depois, Object.values(dados).reduce((s,d) => s+d.linhas.length, 0));
+  const mudancas = audit.atualizacoes.reduce((s, a) => s + a.linhas_depois - a.linhas_antes, 0);
+  assert.equal(audit.resumo.linhas_depois + mudancas, Object.values(dados).reduce((s,d) => s+d.linhas.length, 0));
+  for (const a of audit.atualizacoes) assert.equal(dados[a.instituicao_id].linhas.length, a.linhas_depois, a.instituicao_id);
 });
 
 test('valores críticos e etapas de 2026 permanecem vinculados à referência correta', () => {
@@ -45,12 +47,26 @@ test('valores críticos e etapas de 2026 permanecem vinculados à referência co
   assert.equal(valor('pmrr', 'SOLDADO/1'), 5128.32);
   assert.equal(valor('pmpr', 'Soldado de 1ª Classe — classe I'), 6856.06);
   assert.equal(valor('ppap', 'Policial Penal — 3ª classe, padrão I (PP01)'), 6025.92);
-  assert.equal(valor('pmam', 'SOLDADO'), 5725.66); // novembro ainda não vigente
+  // Amazonas: tabela de novembro de 2026, igual para policiais e bombeiros militares.
+  for (const id of ['pmam', 'bmam']) { assert.equal(valor(id, 'SOLDADO'), 5962.70); assert.equal(valor(id, 'ALUNO SOLDADO'), 3279.49); assert.ok(dados[id].linhas.every(l => l.vigencia_inicio === '2026-11-01')); }
   assert.equal(valor('pmsc', 'Soldado de 3ª Classe'), 7290);
   assert.equal(valor('ppsc', 'Policial Penal — classe V'), 10969.02);
   assert.equal(valor('ppsc', 'Policial Penal — classe VII'), 15181.43);
   assert.ok(dados.pcsp.linhas.every(l => l.tipo_valor === 'vencimento_base'));
-  assert.ok(dados.pmdf.linhas.every(l => l.tipo_valor === 'soldo'));
+  // Distrito Federal: soma das parcelas em lei. Aspirante confere com o edital da PMDF (R$ 14.359,70, com arredondamento de 1 centavo).
+  for (const id of ['pmdf', 'bmdf']) {
+    assert.ok(dados[id].linhas.every(l => l.tipo_valor === 'remuneracao' && l.vigencia_inicio === '2026-01-01'));
+    assert.equal(valor(id, 'Soldado de 1ª Classe'), 8941.22); assert.equal(valor(id, 'Aspirante a Oficial'), 14359.71); assert.equal(valor(id, 'Coronel'), 26636.60);
+    for (const l of dados[id].linhas) {
+      const parcelas = [...l.criterio.matchAll(/R\$ ([\d.]+,\d{2})/g)].map(m => Number(m[1].replace(/\./g, '').replace(',', '.')));
+      assert.ok(Math.abs(parcelas.reduce((s, v) => s + v, 0) - l.total) < .011, `${id}: ${l.cargo}`);
+    }
+  }
+  assert.deepEqual(dados.pmdf.linhas.map(l => l.total), dados.bmdf.linhas.map(l => l.total));
+  // Bahia: vencimento mais a gratificação do nível, sem acumular níveis.
+  assert.equal(valor('pcba', 'Investigador / Escrivão / Perito Técnico — classe 3 — GAPJ III'), 4002.13);
+  assert.equal(valor('pcba', 'Delegado de Polícia Civil — classe 3 — GAJ III'), 8433.44);
+  assert.equal(valor('pcba', 'Delegado de Polícia Civil — classe Especial — GAJ V'), 15669.18);
   assert.equal(dados.pcap.linhas.length, 22);
   assert.equal(dados.pcdf.linhas.length, 20);
 });
@@ -81,7 +97,7 @@ test('primeiro lote de 30 preserva composição, colunas e referências oficiais
 });
 
 test('complemento preserva matrizes completas, enquadramentos e etapas históricas', () => {
-  for (const [id, quantidade] of Object.entries({ppal:28,pcam:31,pmba:50,bmba:50,pcba:28,ppba:21,pmms:154,bmms:154,pcms:378,ppto:63,pcto:362,pmac:22,bmac:22,pcac:30,ppac:30,pmes:199,bmes:199,ppes:60,pces:120,pmmt:38,bmmt:38,pcmt:85,ppmt:48,pmrs:11,bmrs:11,pcrs:8,ppma:11,pcma:136,pprr:12,pcrr:29})) {
+  for (const [id, quantidade] of Object.entries({ppal:28,pcam:31,pmba:50,bmba:50,pcba:60,ppba:21,pmms:154,bmms:154,pcms:378,ppto:63,pcto:362,pmac:22,bmac:22,pcac:30,ppac:30,pmes:199,bmes:199,ppes:60,pces:120,pmmt:38,bmmt:38,pcmt:85,ppmt:48,pmrs:11,bmrs:11,pcrs:8,ppma:11,pcma:136,pprr:12,pcrr:29})) {
     assert.equal(dados[id].linhas.length, quantidade, id);
     assert.equal(new Set(dados[id].linhas.map(l=>l.cargo)).size, quantidade, id);
   }

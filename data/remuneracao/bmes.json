@@ -6,7 +6,7 @@
   "tema": "remuneracao",
   "status": "Referência conferida documentalmente",
   "titulo": "Referências remuneratórias da CBMES",
-  "resumo": "Conferidas 195 referências de subsídio e quatro de formação. Usa etapa estrutural de dezembro/2025 e revisões gerais posteriores à edição da lei de 2023. A etapa estrutural de dezembro/2026 permanece futura. Auxílio-alimentação e gratificações não somados.",
+  "resumo": "Conferidas 195 referências de subsídio e quatro de formação. Usa etapa estrutural de dezembro/2025 e revisões gerais posteriores à edição da lei de 2023. A etapa estrutural de dezembro/2026 ainda não foi conferida em documento oficial. Auxílio-alimentação e gratificações não somados.",
   "linhas": [
     {
       "cargo": "CORONEL — referência 1",
@@ -3427,12 +3427,12 @@
   "classe_atualizacao": "conferida",
   "precisa_revisao_humana": false,
   "alertas": [
-    "Conferidas 195 referências de subsídio e quatro de formação. Usa etapa estrutural de dezembro/2025 e revisões gerais posteriores à edição da lei de 2023. A etapa estrutural de dezembro/2026 permanece futura. Auxílio-alimentação e gratificações não somados.",
+    "Conferidas 195 referências de subsídio e quatro de formação. Usa etapa estrutural de dezembro/2025 e revisões gerais posteriores à edição da lei de 2023. A etapa estrutural de dezembro/2026 ainda não foi conferida em documento oficial. Auxílio-alimentação e gratificações não somados.",
     "Valores brutos de referência no recorte descrito. Consulte o tipo de valor, a data e as exclusões; a tabela não representa pagamento líquido individual."
   ],
   "revisao_dados": {
     "data": "2026-10-20",
     "situacao": "conferida",
-    "nota": "Conferidas 195 referências de subsídio e quatro de formação. Usa etapa estrutural de dezembro/2025 e revisões gerais posteriores à edição da lei de 2023. A etapa estrutural de dezembro/2026 permanece futura. Auxílio-alimentação e gratificações não somados."
+    "nota": "Conferidas 195 referências de subsídio e quatro de formação. Usa etapa estrutural de dezembro/2025 e revisões gerais posteriores à edição da lei de 2023. A etapa estrutural de dezembro/2026 ainda não foi conferida em documento oficial. Auxílio-alimentação e gratificações não somados."
   }
 }
