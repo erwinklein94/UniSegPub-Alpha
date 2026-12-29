@@ -3,6 +3,14 @@
 Três telas com o mesmo login: **Visão geral** (`admin.html`), **Google Analytics**
 (`admin-google-analytics.html`) e **Produtos** (`admin-produtos.html`).
 
+## Login
+
+`js/pages/admin-sessao.js` cuida da entrada nas três telas. Depois de um tempo sem visitas, o relógio do
+servidor de dados pode atrasar e ele recusa, por alguns segundos, um login recém-feito (401 `PGRST303`,
+“JWT issued at future”, corrigido no PostgREST 14.18). `pedir()` repete o pedido por até 14 segundos; só o login
+vencido (`JWT expired`) devolve a pessoa à tela de entrada. Cada falha tem uma frase própria e, quando ajuda,
+um código entre parênteses: peça esse código antes de procurar a causa.
+
 ## De onde vem cada número
 
 | Na tela | Fonte | Observação |

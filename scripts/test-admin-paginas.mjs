@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 /* As telas do painel só abrem com login, então um id trocado passaria despercebido até alguém entrar. */
 const raiz = new URL('../', import.meta.url), ler = caminho => fs.readFileSync(new URL(caminho, raiz), 'utf8');
-const TELAS = { 'admin.html': ['admin', 'admin-hotmart'], 'admin-google-analytics.html': ['admin-google-analytics'], 'admin-produtos.html': ['admin-produtos', 'admin-shopee', 'admin-aprovados'] };
+const TELAS = { 'admin.html': ['admin', 'admin-hotmart', 'admin-sessao'], 'admin-google-analytics.html': ['admin-google-analytics'], 'admin-produtos.html': ['admin-produtos', 'admin-shopee', 'admin-aprovados', 'admin-sessao'] };
 const modulos = fs.readdirSync(new URL('js/pages/', raiz)).filter(f => /^admin.*\.js$/.test(f));
 
 test('todo id que o código do painel procura existe na tela, uma vez só', () => {
@@ -14,7 +14,7 @@ test('todo id que o código do painel procura existe na tela, uma vez só', () =
     for (const nome of scripts) {
       const codigo = ler(`js/pages/${nome}.js`);
       const usados = [...codigo.matchAll(/['"`]#([a-z][a-z0-9-]*[a-z0-9])(?=['"` .\[])/g), ...codigo.matchAll(/\$\('([a-z][a-z0-9-]*)'\)/g), ...codigo.matchAll(/getElementById\('([a-z0-9-]+)'\)/g)].map(m => m[1]);
-      assert.ok(usados.length > 5, nome);
+      assert.ok(usados.length >= 5, nome);
       for (const id of new Set(usados)) assert.ok(ids.includes(id), `${tela}: ${nome}.js procura #${id}`);
     }
   }

@@ -3,7 +3,7 @@ import { agregarCliques, carregarRegistros, diaSP, idProduto, somarDias, tituloP
 import { montarSelecaoShopee } from './admin-shopee.js?v=20261228painel1';
 import { montarAprovados } from './admin-aprovados.js?v=20261228aprovados1';
 import { fonteDoCurso, linkAfiliado, problemaDoLink, semLinkDeAfiliado, separar } from './admin-aprovados-modelo.js?v=20261228aprovados1';
-import { SUPABASE_URL as URL_BASE, CHAVE, sessaoSalva as sessao, encerrarSessao, entrar } from './admin-sessao.js?v=20261228rev1';
+import { SUPABASE_URL as URL_BASE, CHAVE, sessaoSalva as sessao, encerrarSessao, pedir, ligarFormulario } from './admin-sessao.js?v=20261229login1';
 
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
@@ -17,19 +17,20 @@ try { simulacao = JSON.parse(sessionStorage.getItem('usp_simulacao_mensal') || '
 function mensagem(texto, erro = false) { $('#estado-produtos').hidden = !texto; $('#estado-produtos').textContent = texto; $('#estado-produtos').classList.toggle('erro', erro); }
 function criar(tag, texto = '', classe = '') { const e = document.createElement(tag); e.textContent = texto; e.className = classe; return e; }
 
-function sair() {
+const SESSAO_VENCIDA = 'Sua sessão expirou. Entre novamente.';
+function sair(motivo = '') {
   encerrarSessao(); selecaoShopee.limpar(); secaoAprovados.limpar();
   catalogo = {}; comissoes = []; versao = null; cliques = null; selecionado = null;
   $('#linhas-produtos').replaceChildren(); $('#simulacao-linhas').replaceChildren();
   $('#form-produto').reset(); $('#editor-produto').hidden = true;
   $('#shopee-selecao').value = ''; $('#shopee-estado').textContent = '';
-  $('#tela-dashboard').hidden = true; $('#tela-login').hidden = false;
+  $('#tela-dashboard').hidden = true; $('#tela-login').hidden = false; $('#login-erro').textContent = motivo;
 }
 
 async function buscar(caminho, headers = {}, opcoes = {}) {
-  const s = sessao(); if (!s) { sair(); throw Error('Sua sessão expirou. Entre novamente.'); }
-  const r = await fetch(URL_BASE + '/rest/v1/' + caminho, { ...opcoes, cache: 'no-store', headers: { apikey: CHAVE, Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json', ...headers } });
-  if (r.status === 401) { sair(); throw Error('Sessão expirada. Entre novamente.'); }
+  const s = sessao(); if (!s) { sair(SESSAO_VENCIDA); throw Error(SESSAO_VENCIDA); }
+  const r = await pedir(URL_BASE + '/rest/v1/' + caminho, { ...opcoes, headers: { apikey: CHAVE, Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json', ...headers } });
+  if (r.status === 401) { sair(SESSAO_VENCIDA); throw Error(SESSAO_VENCIDA); }
   if (!r.ok) { let e = {}; try { e = await r.json(); } catch { /* Resposta sem detalhe. */ } throw Error(r.status === 403 ? 'Acesso restrito ao administrador.' : e.message || 'Não foi possível salvar/consultar. Tente novamente.'); }
   return r;
 }
@@ -179,7 +180,7 @@ const secaoAprovados = montarAprovados({ editar, editorAberto: () => !$('#editor
   salvar: (item, { produto, comissao }) => salvarProduto(item, item.categoria, produto, comissao),
   recarregar: async (texto, erro) => { await carregar(); if (!$('#estado-produtos').classList.contains('erro')) mensagem(texto, erro); }
 });
-const selecaoShopee = montarSelecaoShopee({ sessao, aoExpirar: sair, listarAtuais: () => listar(catalogo, comissoes),
+const selecaoShopee = montarSelecaoShopee({ sessao, aoExpirar: () => sair(SESSAO_VENCIDA), listarAtuais: () => listar(catalogo, comissoes),
   revisar: item => { conferirEditorShopee(); editar(item); },
   preparar: item => {
     conferirEditorShopee(); editar();
@@ -207,13 +208,8 @@ $('#form-produto').addEventListener('submit', async e => {
     if (!$('#estado-produtos').classList.contains('erro')) mensagem('Produto salvo. O site mostra a mudança quando a página for aberta de novo.');
   } catch (e) { $('#erro-editor').textContent = e.message; } finally { $('#salvar-produto').disabled = false; }
 });
-$('#form-login').addEventListener('submit', async e => {
-  e.preventDefault(); $('#login-botao').disabled = true; $('#login-erro').textContent = '';
-  try { await entrar($('#login-email').value, $('#login-senha').value); $('#login-senha').value = ''; abrir(); }
-  catch (e) { $('#login-erro').textContent = e.message; } finally { $('#login-botao').disabled = false; }
-});
 function abrir() { $('#tela-login').hidden = true; $('#tela-dashboard').hidden = false; try { localStorage.setItem('usp_nao_contar', '1'); } catch { /* Preserva a exclusão quando possível. */ } carregar(); }
-$('#botao-sair').onclick = sair;
+$('#botao-sair').onclick = () => sair();
 $('#botao-tema').onclick = () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t;
@@ -225,4 +221,5 @@ $('#mostrar-mais').onclick = () => { const primeiro = mostrando; mostrando += PO
 $('#aplicar-vendas').onclick = () => { const q = Number($('#quantidade-vendas').value); if (!$('#quantidade-vendas').reportValidity() || !Number.isInteger(q)) return; for (const item of itensSimulacao()) simulacao[chaveSimulacao(item)] = q; guardarSimulacao(); renderizarSimulacao(); };
 $('#zerar-simulacao').onclick = () => { simulacao = {}; guardarSimulacao(); renderizarSimulacao(); };
 for (const id of ['busca-produto', 'categoria-filtro', 'status-filtro', 'ordem-produtos']) $('#' + id).addEventListener('input', () => { mostrando = POR_VEZ; renderizarLista(); });
+ligarFormulario(abrir);
 if (sessao()) abrir();

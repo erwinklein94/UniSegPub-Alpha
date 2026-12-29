@@ -3,7 +3,7 @@ import { FUSO, DIAS_SEMANA, INICIO_CLIQUES, LUGARES_CLIQUE, diaSP, somarDias, cr
 import { frasesDoPeriodo, movimento, mudancaRelevante, situacaoConcursos } from './admin-resumo.js?v=20261228painel1';
 import { graficoColunas, graficoLinhas, barras } from './admin-graficos.js?v=20261228painel1';
 import { simularAdSense } from './admin-adsense.js';
-import { SUPABASE_URL, CHAVE, sessaoSalva, encerrarSessao, entrar } from './admin-sessao.js?v=20261228rev1';
+import { SUPABASE_URL, CHAVE, sessaoSalva, encerrarSessao, pedir, ligarFormulario } from './admin-sessao.js?v=20261229login1';
 
 const $ = seletor => document.querySelector(seletor);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
@@ -39,28 +39,14 @@ function sair(mensagem = '') {
 async function api(caminho, headers, signal) {
   const s = sessaoSalva();
   if (!s) { sair('Sua sessão expirou. Entre novamente.'); throw new Error('Sessão expirada.'); }
-  const resposta = await fetch(SUPABASE_URL + '/rest/v1/' + caminho, {
-    headers: { apikey: CHAVE, Authorization: 'Bearer ' + s.token, Accept: 'application/json', ...headers }, signal, cache: 'no-store'
+  const resposta = await pedir(SUPABASE_URL + '/rest/v1/' + caminho, {
+    headers: { apikey: CHAVE, Authorization: 'Bearer ' + s.token, Accept: 'application/json', ...headers }, signal
   });
   if (resposta.status === 401) { sair('Sua sessão expirou. Entre novamente.'); throw new Error('Sessão expirada.'); }
   if (!resposta.ok) throw new Error(resposta.status === 403 ? 'Sua conta não tem permissão para consultar os acessos.' : 'Falha na consulta dos acessos (HTTP ' + resposta.status + '). Tente novamente.');
   return resposta;
 }
 
-$('#form-login').addEventListener('submit', async evento => {
-  evento.preventDefault();
-  $('#login-erro').textContent = '';
-  $('#login-botao').disabled = true;
-  try {
-    await entrar($('#login-email').value, $('#login-senha').value);
-    try { localStorage.setItem('usp_nao_contar', '1'); } catch { /* Armazenamento opcional. */ }
-    $('#login-senha').value = '';
-    if (new URLSearchParams(location.search).get('retorno') === 'analytics') location.assign('admin-google-analytics.html');
-    else abrirPainel();
-  } catch (e) {
-    $('#login-erro').textContent = e.message || 'Não foi possível conectar. Tente novamente.';
-  } finally { $('#login-botao').disabled = false; }
-});
 $('#botao-sair').addEventListener('click', () => sair());
 $('#botao-tema').addEventListener('click', () => {
   const tema = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -316,13 +302,15 @@ $('#botao-exportar').addEventListener('click', () => {
 });
 
 function abrirPainel() {
-  try { localStorage.setItem('usp_nao_contar', '1'); } catch { /* Preserva exclusão do administrador quando possível. */ }
   $('#tela-login').hidden = true;
   $('#tela-dashboard').hidden = false;
   sincronizarFiltro(30);
   atualizar();
 }
-if (sessaoSalva()) {
+function continuar() {
+  try { localStorage.setItem('usp_nao_contar', '1'); } catch { /* Preserva exclusão do administrador quando possível. */ }
   if (new URLSearchParams(location.search).get('retorno') === 'analytics') location.assign('admin-google-analytics.html');
   else abrirPainel();
 }
+ligarFormulario(continuar);
+if (sessaoSalva()) continuar();

@@ -2,7 +2,7 @@ import { diaSP, somarDias, criarPeriodo, linkPagina } from './admin-analytics.js
 import { movimento, mudancaRelevante } from './admin-resumo.js?v=20261228painel1';
 import { graficoLinhas, barras } from './admin-graficos.js?v=20261228painel1';
 import { CANAIS, compararPaginasGoogle, nomeCanal, nomePais, preencherDias } from './admin-google-analytics-modelo.js?v=20261228painel1';
-import { SUPABASE_URL as BASE, CHAVE, sessaoSalva as sessao, encerrarSessao } from './admin-sessao.js?v=20261228rev1';
+import { SUPABASE_URL as BASE, CHAVE, sessaoSalva as sessao, encerrarSessao } from './admin-sessao.js?v=20261229login1';
 
 const $ = s => document.querySelector(s);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
@@ -95,10 +95,11 @@ async function atualizar(evento) {
     mensagem(r.resumo.linhas.length ? '' : 'Nenhum dado encontrado para estes filtros.');
   } catch (e) {
     if (atual !== versao || e.name === 'AbortError') return;
-    if (e.status === 401) { encerrarSessao(); exigirLogin(); return; }
+    if (!sessao()) { exigirLogin(); return; }
     $('#ga-resultados').hidden = true; dias = null;
     $('#ga-config').hidden = e.codigo !== 'CONFIGURACAO_PENDENTE';
-    mensagem(e instanceof TypeError ? 'Não foi possível acessar o servidor. Confira a conexão e tente de novo.' : e.message, true);
+    // Login ainda válido: pedir a entrada de novo só faria a pessoa andar em círculo.
+    mensagem(e.status === 401 ? 'O servidor do Google Analytics não reconheceu seu login desta vez. Espere um minuto e toque em “Atualizar”. Se continuar, toque em “Sair” e entre de novo.' : e instanceof TypeError ? 'Não foi possível acessar o servidor. Confira a conexão e tente de novo.' : e.message, true);
   } finally { if (atual === versao) { $('#ga-atualizar').disabled = false; $('#ga-resultados').setAttribute('aria-busy', 'false'); } }
 }
 
