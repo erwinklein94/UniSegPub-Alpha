@@ -83,6 +83,8 @@ inclusive a pausa. No painel, esses itens aparecem como "incluído pela revisão
 - Curso com nota abaixo de 4 ou que promete aprovação sem mostrar o conteúdo.
 - Curso que ensina a responder testes psicológicos usados na seleção.
 - Produto sem relação com concurso, treino ou serviço policial.
+- Curso que a pessoa dona do site cancelou: Polícia Civil 3.0, do QG Concursos
+  (Hotmart nº 2173782, em 28/12/2026).
 - Número de comissão, venda ou acesso: o repositório é público.
 
 ## Shopee

@@ -120,7 +120,7 @@ function conferirTexto(p, nome) {
 }
 test('cada candidato tem texto completo e aparece entre as primeiras ofertas da página da instituição dele', () => {
   // Página de cada curso, com o lugar dele entre as ofertas. O treino do TAF não é de uma instituição só.
-  const destino = { L9628302E: { pmmg: 1 }, H104234291A: { pcmg: 1 }, B72544234K: { pmesp: 1 }, L39257253W: { pmerj: 1 }, N52138468G: { pmpr: 1 }, I106704164G: { pppe: 1 }, L72102401J: { pcsp: 1 },
+  const destino = { L9628302E: { pmmg: 1 }, H104234291A: { pcmg: 1 }, B72544234K: { pmesp: 1 }, L39257253W: { pmerj: 1 }, N52138468G: { pmpr: 1 }, I106704164G: { pppe: 1 },
     H107334219D: { pmpe: 1 }, N107940877B: { bmpe: 1, pmpe: 2 }, R96102902Q: { pcto: 1 }, B10824889G: { ppmg: 1 }, V53100178C: {} };
   assert.deepEqual(Object.keys(candidatos).sort(), Object.keys(destino).sort());
   const incluidos = Object.entries(candidatos).map(([referencia, c], i) => montar({ link: `https://go.hotmart.com/T${100000 + i}A?dp=1`, pagina: { situacao: 'à venda', referencia }, candidatos }).produto);

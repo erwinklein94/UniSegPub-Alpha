@@ -50,7 +50,13 @@
       <section class="cartao" id="aprovados-secao" aria-labelledby="aprovados-titulo" hidden>
         <h2 id="aprovados-titulo">Cursos novos que você aprovou</h2><p class="subtitulo" id="aprovados-resumo"></p>
         <div class="aprovados-corpo">
-          <ul id="aprovados-lista" class="lista-aprovados"></ul>
+          <div>
+            <ul id="aprovados-lista" class="lista-aprovados"></ul>
+            <details id="aprovados-fechados" class="tabela-dados" hidden><summary id="aprovados-fechados-titulo"></summary>
+              <p class="texto-ajuda">Não aparecem no site: ou o produtor não aceita afiliados, ou o curso não estava no mercado da Hotmart. Se a afiliação de algum abrir, toque em “Pôr o link”.</p>
+              <ul id="aprovados-fechados-lista" class="lista-aprovados"></ul>
+            </details>
+          </div>
           <div class="aprovados-passos" id="aprovados-passos">
             <h3>Como conseguir os links, no computador</h3>
             <ol>
@@ -127,6 +133,6 @@
       <footer class="rodape-admin"><span>Comissões e anotações aparecem só aqui, nunca no site.</span><span id="produtos-ultima"></span></footer>
     </main>
   </div>
-  <script type="module" src="js/pages/admin-produtos.js?v=20261229login1"></script>
+  <script type="module" src="js/pages/admin-produtos.js?v=20261229espera1"></script>
 </body>
 </html>

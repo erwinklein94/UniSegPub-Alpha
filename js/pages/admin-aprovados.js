@@ -32,14 +32,26 @@ export function montarAprovados({ editar, salvar, recarregar, editorAberto }) {
     li.append(foto, nome, quanto, botao);
     return li;
   }
-  const mostrarLista = () => $('aprovados-lista').replaceChildren(...pendentes.map(linha));
-  /* Quem não aceita afiliados não entra de novo na instrução. */
-  const paraPedir = () => pendentes.filter(i => i.curso && etiquetaDeEspera(i.comissao?.observacoes)?.[1] !== 'atencao').map(i => i.curso);
+  /* Sem afiliação aberta não há o que a pessoa fazer agora: o curso não conta como pendente nem volta à instrução.
+     A lista colada pode mudar isso antes mesmo de salvar. */
+  function semAfiliacao(item) {
+    const registro = prontos.find(x => x.item === item)?.registro;
+    return Boolean(item.semLink && !registro?.entraNoSite && etiquetaDeEspera((registro?.comissao || item.comissao)?.observacoes)?.[1] === 'atencao');
+  }
+  function mostrarLista() {
+    const fechados = pendentes.filter(semAfiliacao);
+    $('aprovados-lista').replaceChildren(...pendentes.filter(i => !fechados.includes(i)).map(linha));
+    $('aprovados-fechados-lista').replaceChildren(...fechados.map(linha));
+    $('aprovados-fechados').hidden = !fechados.length;
+    $('aprovados-fechados-titulo').textContent = plural(fechados.length, 'curso sem afiliação aberta', 'cursos sem afiliação aberta');
+    if (fechados.some(i => prontos.some(x => x.item === i))) $('aprovados-fechados').open = true;
+  }
+  const paraPedir = () => pendentes.filter(i => i.curso && !semAfiliacao(i)).map(i => i.curso);
   function renderizar(itens, todosOsAprovados) {
     pendentes = itens; aprovados = todosOsAprovados; prontos = []; $('aprovados-salvar').hidden = true;
-    const semLink = pendentes.filter(i => i.semLink).length, semGanho = pendentes.filter(i => ganho(i.comissao) == null).length;
+    const esperando = pendentes.filter(i => !semAfiliacao(i)), semLink = esperando.filter(i => i.semLink).length, semGanho = esperando.filter(i => ganho(i.comissao) == null).length;
     $('aprovados-secao').hidden = !pendentes.length;
-    $('aprovados-resumo').textContent = `Falta ${[semLink && `o seu link de afiliado em ${semLink}`, semGanho && `o ganho por venda em ${semGanho}`].filter(Boolean).join(' e ')}. O curso entra no site com o link, e o ganho só você vê.`;
+    $('aprovados-resumo').textContent = !esperando.length ? 'Nenhum curso espera por você agora.' : `Falta ${[semLink && `o seu link de afiliado em ${semLink}`, semGanho && `o ganho por venda em ${semGanho}`].filter(Boolean).join(' e ')}. O curso entra no site com o link, e o ganho só você vê.`;
     $('aprovados-passos').hidden = !paraPedir().length; $('aprovados-instrucao').value = instrucao(paraPedir());
     mostrarLista();
   }
@@ -75,5 +87,5 @@ export function montarAprovados({ editar, salvar, recarregar, editorAberto }) {
     catch { $('aprovados-ver').open = true; campo.focus(); campo.select(); estado('Não consegui copiar sozinho. O texto está selecionado: copie com Ctrl+C.'); }
   };
   $('aprovados-conferir').onclick = conferir; $('aprovados-salvar').onclick = salvarTudo;
-  return { renderizar, limpar() { pendentes = []; aprovados = []; prontos = []; estado(''); $('aprovados-texto').value = ''; $('aprovados-avisos').replaceChildren(); $('aprovados-lista').replaceChildren(); $('aprovados-secao').hidden = true; } };
+  return { renderizar, limpar() { pendentes = []; aprovados = []; prontos = []; estado(''); $('aprovados-texto').value = ''; $('aprovados-avisos').replaceChildren(); $('aprovados-lista').replaceChildren(); $('aprovados-fechados-lista').replaceChildren(); $('aprovados-secao').hidden = true; } };
 }

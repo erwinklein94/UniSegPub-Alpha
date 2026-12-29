@@ -43,6 +43,9 @@ comum. Esses cursos não contam em “Produtos no site” enquanto não têm lin
 3. Com link, o curso entra no site. Sem link, fica guardado como pausado, com a
    página de venda no lugar do link e a situação do pedido nas anotações.
 
+Curso sem afiliação aberta (o produtor não aceita ou ele não está no mercado da
+Hotmart) fica recolhido embaixo da lista e não conta como pendência.
+
 O link do próprio produtor e a página de venda não rendem comissão: o painel recusa
 os dois quando “Mostrar no site” está marcado. O ganho por venda vai só para
 `produtos_comissoes`. Nunca escreva esse valor em `candidatos.json` nem em outro

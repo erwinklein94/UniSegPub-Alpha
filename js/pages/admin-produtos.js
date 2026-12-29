@@ -1,7 +1,7 @@
 import { categorias, dinheiro, ganho, legendaGanho, listar, linkSeguro, chaveSimulacao, somarSimulacao, filtrarProdutos } from './admin-produtos-modelo.js?v=20261228painel1';
 import { agregarCliques, carregarRegistros, diaSP, idProduto, somarDias, tituloPagina, INICIO_CLIQUES, SO_CLIQUES } from './admin-analytics.js?v=20261228painel1';
 import { montarSelecaoShopee } from './admin-shopee.js?v=20261228painel1';
-import { montarAprovados } from './admin-aprovados.js?v=20261228aprovados1';
+import { montarAprovados } from './admin-aprovados.js?v=20261229espera1';
 import { fonteDoCurso, linkAfiliado, problemaDoLink, semLinkDeAfiliado, separar } from './admin-aprovados-modelo.js?v=20261228aprovados1';
 import { SUPABASE_URL as URL_BASE, CHAVE, sessaoSalva as sessao, encerrarSessao, pedir, ligarFormulario } from './admin-sessao.js?v=20261229login1';
 
