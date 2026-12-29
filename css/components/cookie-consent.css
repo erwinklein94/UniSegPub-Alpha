@@ -17,4 +17,7 @@
 .usp-policy-footer { padding:28px 20px; margin-top:36px; background:#111d32; color:#fff; text-align:center; font:14px/1.7 Inter,system-ui,sans-serif; }
 .usp-policy-footer nav { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
 .usp-policy-footer a { color:#fff; text-decoration:underline; }
+html[data-theme="dark"] .usp-consent { background:#0d2036; color:#dbe7f7; border-color:#e4c2473d; box-shadow:0 12px 48px #00000080; }
+html[data-theme="dark"] .usp-consent strong { color:#f4f8ff; }
+html[data-theme="dark"] .usp-consent a { color:#f1d36b; }
 @media(max-width:480px) { .usp-consent { bottom:8px; left:8px; width:calc(100% - 16px); padding:12px 14px; font-size:13px; } }

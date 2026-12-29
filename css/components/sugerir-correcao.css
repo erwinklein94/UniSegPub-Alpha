@@ -51,6 +51,13 @@
   outline-offset: 3px;
 }
 
+html[data-theme="dark"] .usp-sugerir-correcao__botao {
+  border-color: rgba(228, 194, 71, 0.34);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1d36b;
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
   .usp-sugerir-correcao {
     margin-top: 24px;

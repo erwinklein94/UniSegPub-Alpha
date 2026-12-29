@@ -38,6 +38,7 @@
 .usp-remuneracao .usp-remu-table-section, .usp-remuneracao .remu-guia { padding: 64px 0; scroll-margin-top: 24px; }
 .remu-section-head { display: flex; gap: 28px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
 .remu-section-head h2 { margin: 10px 0 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; line-height: 1.15; color: var(--usp-ink); }
+.remu-section-head .usp-eyebrow--gold { color: #7a5f08; }
 .remu-section-head > p { max-width: 360px; margin: 0; font-size: 14px; line-height: 1.7; color: var(--usp-muted); }
 .usp-remuneracao .usp-remu-toolbar { padding: 18px; border: 1px solid var(--usp-line); border-radius: 14px; margin-bottom: 20px; }
 .usp-remuneracao .usp-remu-chip-group button[hidden] { display: none; }

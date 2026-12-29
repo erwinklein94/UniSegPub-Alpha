@@ -363,6 +363,53 @@ html[data-theme="dark"] body.app-soft-theme .lead::first-letter {
   color: var(--usp-dark-gold) !important;
 }
 
+/* Contraste no tema escuro: caixas que ficavam brancas com letra clara e textos quase da cor do fundo.
+   Para conferir, abra cada página com o tema escuro ligado; o texto comum precisa de contraste 4,5 para 1. */
+html[data-theme="dark"] {
+  --usp-surface: var(--usp-dark-card);
+}
+
+html[data-theme="dark"] body.usp-home button.usp-btn--gold:not(.usp-theme-toggle):not(.brasao-lightbox-close) {
+  background: var(--usp-dark-gold) !important;
+  color: #06101c !important;
+  border-color: var(--usp-dark-gold) !important;
+}
+
+html[data-theme="dark"] body.usp-home :is(.usp-stats, .usp-warning, .usp-product, .anuncie-media-list > div, .legal-index nav a) {
+  background: var(--usp-dark-card);
+  border-color: var(--usp-dark-border-soft);
+}
+
+html[data-theme="dark"] body.usp-home .legal-index nav a:hover,
+html[data-theme="dark"] body.usp-home .cmp-opcao:hover {
+  background: var(--usp-dark-card-2);
+}
+
+html[data-theme="dark"] body.usp-home :is(.cmp-criterios article, .cmp-card, .cmp-filtros, .cmp-diretorio) {
+  border-color: var(--usp-dark-border);
+}
+
+html[data-theme="dark"] body.usp-home .cmp-status {
+  background: rgba(228, 194, 71, 0.16);
+}
+
+html[data-theme="dark"] body.usp-home .cmp-status--ok {
+  background: #173a2e;
+}
+
+html[data-theme="dark"] body.usp-home .anuncie-media-list span {
+  color: #06101c;
+}
+
+html[data-theme="dark"] body.usp-home :is(.usp-stat, .usp-consulta-card, .usp-product, .ad-placeholder-link, .anuncie-media-list, .usp-table td, .usp-associacoes-filter-actions) small,
+html[data-theme="dark"] body.usp-home :is(.usp-stat > span, .usp-brasoes-method-grid article span, .usp-consulta-card strong span, .usp-form-grid label span, .usp-uf-card span, .usp-remu-sort span, .anuncie-contact-notes span, .anuncie-contact-form label > span, .char-counter:not(.over), .usp-breadcrumb .usp-container) {
+  color: var(--usp-dark-muted);
+}
+
+html[data-theme="dark"] body.usp-home #direitos-contador-cards {
+  color: var(--usp-dark-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .usp-theme-toggle {
     transition: none;
