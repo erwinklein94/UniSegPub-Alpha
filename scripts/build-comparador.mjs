@@ -27,7 +27,7 @@ for(const nome of legados)html=html.replace(new RegExp(`\\s*<script[^>]*src="[^"
 html=html.replace(/\s*<script type="module" src="js\/pages\/comparador\.js[^>]*><\/script>/g,'');
 html=html.replace(/\s*<link[^>]*href="css\/pages\/comparador\.css[^>]*>/g,'');
 /* A oferta abaixo do resultado usa só o catálogo de produtos; volta aqui depois da limpeza dos scripts antigos. */
-const VERSAO='20261228vendas5',servico=(nome,versao=VERSAO,extra='')=>`  <script defer src="js/services/${nome}.js?v=${versao}"${extra}></script>\n`;
+const VERSAO='20261229vitrine1',servico=(nome,versao=VERSAO,extra='')=>`  <script defer src="js/services/${nome}.js?v=${versao}"${extra}></script>\n`;
 const vitrine=servico('produtos-disponibilidade')+servico('campanhas-hotmart')+servico('produtos-relevancia')+servico('dados-portal','20261228rev1',' data-chaves="UNISEGPUB_PRODUTOS"')+servico('anuncios-produtos');
 html=html.replace('</head>',vitrine+'  <link rel="stylesheet" href="css/pages/comparador.css?v=20261019editorial1">\n</head>');
 html=html.replace('</body>','  <script type="module" src="js/pages/comparador.js?v=20261019editorial1"></script>\n</body>');

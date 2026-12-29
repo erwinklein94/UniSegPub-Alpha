@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { vitrine } from './lib/catalogo.mjs';
 
 const CARREGADOR = fs.readFileSync('js/services/dados-portal.js', 'utf8');
 const PRODUTOS = 'UNISEGPUB_PRODUTOS';
@@ -10,10 +11,10 @@ const PRODUTOS = 'UNISEGPUB_PRODUTOS';
 function navegador(banco, chaves) {
   const armazenamento = new Map();
   const estado = { fora: false };
-  const visitar = async () => {
+  const visitar = async links => {
     const consultas = [];
     const eventos = [];
-    const window = {};
+    const window = links ? { UNISEGPUB_LINKS_PRODUTOS: links } : {};
     vm.runInContext(CARREGADOR, vm.createContext({
       window,
       document: { currentScript: { getAttribute: () => chaves || null }, dispatchEvent: evento => eventos.push(evento.type) },
@@ -49,6 +50,15 @@ test('página que declara data-chaves baixa só esses datasets; as demais baixam
   assert.equal(restrita.window.CONCURSOS, undefined);
   const completa = await navegador(banco()).visitar();
   assert.deepEqual(completa.consultas[0].chaves, [PRODUTOS, 'CONCURSOS']);
+});
+
+test('o site recebe o catálogo sem produto repetido, na primeira visita e com o cache', async () => {
+  const p = codigo => ({ titulo: 'Curso de exemplo', href: 'https://go.hotmart.com/' + codigo });
+  const { visitar } = navegador({ [PRODUTOS]: { conteudo: { cursosGerais: [p('A1A'), p('B2B')] }, updated_at: '1' } }), { links } = vitrine();
+  for (const vez of ['primeira visita', 'com cache']) {
+    const { window } = await visitar(links);
+    assert.equal(window[PRODUTOS].cursosGerais.filter(x => x.titulo === 'Curso de exemplo').length, 1, vez);
+  }
 });
 
 test('segunda visita só confere versões; mudança no painel baixa apenas o que mudou', async () => {

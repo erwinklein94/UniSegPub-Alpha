@@ -16,6 +16,8 @@ página de cada curso da Hotmart:
 - link novo salvo no painel, de um curso que tem texto em `candidatos.json`: o curso
   ganha esse texto e o prazo da prova. Se o link abre outro curso, a rotina só avisa,
   com “CONFIRA NO PAINEL”;
+- o mesmo curso cadastrado com dois links: a rotina avisa, com “CONFIRA NO PAINEL”,
+  e o registro da execução lista as instituições com mais de um curso no site;
 - resposta duvidosa: nada muda.
 
 Se mais de cinco cursos caírem no mesmo dia, ou se metade não responder, a rotina
@@ -56,9 +58,29 @@ Para tirar: `node scripts/incluir-produtos.mjs --retirar CODIGO`.
 O painel vence. Se o mesmo link for salvo em Produtos, vale o que está lá,
 inclusive a pausa. No painel, esses itens aparecem como "incluído pela revisão".
 
+## Produto repetido
+
+A pessoa dona do site não quer curso nem produto repetido na loja. O site mostra um
+só quando dois cadastros têm o mesmo link, o mesmo nome ou a mesma foto da loja:
+fica o primeiro. A regra está em `prepararVitrine`, em
+`js/services/produtos-disponibilidade.js`. No painel, o que ficou de fora aparece
+como “Repetido”, com o nome do que a loja mostra no lugar.
+
+Curso novo para a mesma prova e o mesmo cargo de outro que já está no site entra no
+lugar dele. Escreva em `candidatos.json` o campo `noLugarDe`, com o código do link do
+antigo, e rode `incluir-produtos.mjs` com o link do novo. Se o novo parar de vender,
+for pausado ou a prova passar, o antigo volta sozinho. Copie também o `tambem` da
+ficha antiga, que mostra o curso nas páginas vizinhas do mesmo estado.
+
+Siglas parecidas são cursos diferentes: PMMG é a Polícia Militar, e PPMG, a Polícia
+Penal de Minas. Quando a capa for quase igual, ponha em `NOMES`
+(`js/services/produtos-relevancia.js`) um nome que comece pela corporação.
+
 ## Duas vezes por mês
 
-1. `node scripts/conferir-produtos.mjs` mostra a situação de todos.
+1. `node scripts/conferir-produtos.mjs` mostra a situação de todos e as instituições
+   com mais de um curso. Se dois servirem à mesma prova e ao mesmo cargo, fica o
+   melhor, com `noLugarDe`.
 2. `gh run list -R erwinklein94/UniSegPub-Alpha --workflow conferir-produtos.yml -L 14`
    mostra se a rotina diária está rodando. Falhou? `gh run view ID --log-failed`.
 3. Para cada página de concurso e para os editais que saíram desde a última vez,

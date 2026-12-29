@@ -15,7 +15,7 @@
   </script>
   <link rel="stylesheet" href="css/pages/admin.css?v=20261228painel1" />
   <link rel="stylesheet" href="css/pages/admin-produtos.css?v=20261228aprovados1" />
-  <script defer src="js/services/produtos-disponibilidade.js?v=20261228aprovados1"></script>
+  <script defer src="js/services/produtos-disponibilidade.js?v=20261229vitrine1"></script>
   <script defer src="js/ui/scroll-reveal.js?v=20261018geral1"></script>
 </head>
 <body>
@@ -103,7 +103,7 @@
         <div class="filtros-produtos">
           <div><label for="busca-produto">Buscar</label><input id="busca-produto" type="search" placeholder="Nome ou link" autocapitalize="none" /></div>
           <div><label for="categoria-filtro">Categoria</label><select id="categoria-filtro"><option value="">Todas</option><option value="produtosFisicos">Equipamentos</option><option value="cursosGerais">Cursos gerais</option><option value="cursosPmesp">Cursos PMESP</option><option value="cursosPcsp">Cursos PCSP</option><option value="livrosEbooks">Livros e digitais</option></select></div>
-          <div><label for="status-filtro">Mostrar</label><select id="status-filtro"><option value="">Todos</option><option value="Publicado">No site</option><option value="Pausado">Pausados</option><option value="Link indisponível">Link fora do ar</option><option value="sem-clique">Sem clique em 30 dias</option><option value="sem-comissao">Sem comissão anotada</option></select></div>
+          <div><label for="status-filtro">Mostrar</label><select id="status-filtro"><option value="">Todos</option><option value="Publicado">No site</option><option value="Pausado">Pausados</option><option value="Link indisponível">Link fora do ar</option><option value="Repetido">Repetidos</option><option value="sem-clique">Sem clique em 30 dias</option><option value="sem-comissao">Sem comissão anotada</option></select></div>
           <div><label for="ordem-produtos">Ordenar por</label><select id="ordem-produtos"><option value="cliques">Mais abertos</option><option value="ganho">Maior ganho por venda</option><option value="nome">Nome</option></select></div>
         </div>
         <ul id="linhas-produtos" class="lista-catalogo"></ul>
@@ -133,6 +133,6 @@
       <footer class="rodape-admin"><span>Comissões e anotações aparecem só aqui, nunca no site.</span><span id="produtos-ultima"></span></footer>
     </main>
   </div>
-  <script type="module" src="js/pages/admin-produtos.js?v=20261229espera1"></script>
+  <script type="module" src="js/pages/admin-produtos.js?v=20261229vitrine1"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ const $ = s => document.querySelector(s);
 const fmt = n => Number(n || 0).toLocaleString('pt-BR');
 const data = d => d.split('-').reverse().join('/');
 const POR_VEZ = 15;
-let catalogo = {}, comissoes = [], aprovados = [], versao = null, cliques = null;
+let catalogo = {}, comissoes = [], aprovados = [], versao = null, cliques = null, repetidos = new Map();
 let selecionado = null, carregando = false, mostrando = POR_VEZ;
 let simulacao = {};
 try { simulacao = JSON.parse(sessionStorage.getItem('usp_simulacao_mensal') || '{}'); if (!simulacao || typeof simulacao !== 'object') simulacao = {}; } catch { /* Simulação é opcional. */ }
@@ -57,7 +57,8 @@ async function carregar() {
     const [dados, privados, contagem, escolhidos] = await Promise.all([api('datasets?chave=eq.UNISEGPUB_PRODUTOS&select=conteudo,updated_at'), api('produtos_comissoes?select=*&limit=5000'), carregarCliques(), carregarAprovados()]);
     if (!dados[0]) throw Error('Catálogo não encontrado.');
     // Entram também os produtos que a revisão pôs no site sem passar pelo painel.
-    catalogo = window.UNISEGPUB_LINKS_PRODUTOS?.completar(dados[0].conteudo) || dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados; cliques = contagem; aprovados = escolhidos;
+    catalogo = window.UNISEGPUB_LINKS_PRODUTOS?.completar(dados[0].conteudo) || dados[0].conteudo; versao = dados[0].updated_at; comissoes = privados;
+    repetidos = window.UNISEGPUB_LINKS_PRODUTOS?.repetidos(catalogo) || new Map(); cliques = contagem; aprovados = escolhidos;
     renderizar(); mensagem(''); $('#novo-produto').disabled = false;
     $('#produtos-ultima').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   } catch (e) { mensagem(e.message, true); }
@@ -65,8 +66,8 @@ async function carregar() {
 }
 
 function bloqueado(p) { return !window.UNISEGPUB_LINKS_PRODUTOS?.permitido(p.href); }
-function situacao(p) { return window.UNISEGPUB_LINKS_PRODUTOS?.vencido(p.href) ? 'Prova encerrada' : bloqueado(p) ? 'Link indisponível' : p.ativo === false ? 'Pausado' : 'Publicado'; }
-const NOMES_SITUACAO = { Publicado: ['No site', 'bom'], Pausado: ['Pausado', 'neutra'], 'Link indisponível': ['Link fora do ar', 'atencao'], 'Prova encerrada': ['A prova já passou', 'neutra'] };
+function situacao(p) { return window.UNISEGPUB_LINKS_PRODUTOS?.vencido(p.href) ? 'Prova encerrada' : bloqueado(p) ? 'Link indisponível' : p.ativo === false ? 'Pausado' : repetidos.has(p) ? 'Repetido' : 'Publicado'; }
+const NOMES_SITUACAO = { Publicado: ['No site', 'bom'], Pausado: ['Pausado', 'neutra'], 'Link indisponível': ['Link fora do ar', 'atencao'], 'Prova encerrada': ['A prova já passou', 'neutra'], Repetido: ['Repetido', 'neutra'] };
 const separados = () => separar(aprovados, listar(catalogo, comissoes), comissoes, window.UNISEGPUB_LINKS_PRODUTOS?.referencia);
 function todosOsItens() {
   const porProduto = new Map(cliques?.produtos.map(p => [p.chave, p]));
@@ -78,9 +79,9 @@ function todosOsItens() {
 
 function renderizar() {
   const todos = todosOsItens(), noSite = todos.filter(i => i.situacao === 'Publicado');
-  const pausados = todos.filter(i => i.situacao === 'Pausado').length, fora = todos.filter(i => i.situacao === 'Link indisponível').length;
+  const pausados = todos.filter(i => i.situacao === 'Pausado').length, fora = todos.filter(i => i.situacao === 'Link indisponível').length, iguais = todos.filter(i => i.situacao === 'Repetido').length;
   $('#total-produtos').textContent = fmt(noSite.length);
-  $('#total-detalhe').textContent = [pausados && `${pausados} pausados`, fora && `${fora} com link fora do ar`].filter(Boolean).join(' · ') || 'Nenhum pausado';
+  $('#total-detalhe').textContent = [pausados && `${pausados} pausados`, fora && `${fora} com link fora do ar`, iguais && `${iguais} ${iguais === 1 ? 'repetido' : 'repetidos'}, fora da loja`].filter(Boolean).join(' · ') || 'Nenhum pausado';
   const desde = !cliques ? 'Não foi possível contar agora' : cliques.parcial ? 'Contagem desde ' + data(INICIO_CLIQUES) : 'Vezes que alguém abriu a loja';
   $('#total-cliques').textContent = cliques ? fmt(cliques.total) : '—';
   $('#cliques-detalhe').textContent = desde;
@@ -108,6 +109,7 @@ function linha(item) {
     a.href = p.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', 'Abrir a loja: ' + p.titulo); complemento.append(a);
   } else complemento.append('sem link válido');
   nome.append(criar('strong', p.titulo), complemento);
+  if (item.situacao === 'Repetido') complemento.append(` · a loja mostra “${repetidos.get(p).titulo}” no lugar`);
   const numero = (valor, legenda) => { const d = document.createElement('div'); d.append(criar('strong', valor), criar('small', legenda)); return d; };
   const [estado, tom] = NOMES_SITUACAO[item.situacao], dados = criar('div', '', 'produto-dados'), valor = ganho(c);
   dados.append(criar('span', estado, 'etiqueta ' + tom), numero(item.cliques == null ? '—' : fmt(item.cliques), item.cliques === 1 ? 'clique' : 'cliques'),
@@ -200,6 +202,8 @@ $('#form-produto').addEventListener('submit', async e => {
   if (problema) { $('#erro-editor').textContent = problema; return; }
   if (!linkSeguro(p.href) || !linkSeguro(p.imagem, true)) { $('#erro-editor').textContent = 'Use um link HTTPS e uma imagem HTTPS ou em img/.'; return; }
   if (p.ativo && bloqueado(p)) { $('#erro-editor').textContent = (situacao(p) === 'Prova encerrada' ? 'A prova deste curso já passou.' : 'Este link foi confirmado como indisponível.') + ' Troque o link ou desmarque “Mostrar no site”.'; return; }
+  const igual = p.ativo && listar(catalogo, comissoes).find(i => i.produto !== selecionado?.produto && situacao(i.produto) === 'Publicado' && window.UNISEGPUB_LINKS_PRODUTOS.mesmoProduto(i.produto, { ...p, imagem: { src: p.imagem } }));
+  if (igual) { $('#erro-editor').textContent = `Este produto já está na loja como “${igual.produto.titulo}”, em ${categorias[igual.categoria]}. Edite aquele ou desmarque “Mostrar no site”.`; return; }
   const c = {}; for (const [campo, id] of Object.entries({ preco: 'preco-produto', comissao: 'comissao-produto', percentual: 'percentual-produto', tipo: 'tipo-comissao', conferido_em: 'data-comissao', fonte: 'fonte-comissao', observacoes: 'notas-comissao' })) c[campo] = $('#' + id).value || null;
   $('#salvar-produto').disabled = true; $('#erro-editor').textContent = '';
   try {

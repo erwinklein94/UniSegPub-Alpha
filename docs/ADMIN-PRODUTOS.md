@@ -16,6 +16,9 @@ mesma sessão do administrador. Visão geral do painel: `docs/PAINEL-ADMIN.md`.
 - Mostra também os produtos que a revisão pôs no site sem passar pelo painel
   (`docs/REVISAO-PRODUTOS.md`), com a marca “incluído pela revisão”. Ao salvar um
   deles aqui, passa a valer o que está no painel, inclusive a pausa.
+- O filtro “Repetidos” mostra o que está ativo no painel, mas não aparece na loja
+  porque outro cadastro já mostra o mesmo produto (`docs/REVISAO-PRODUTOS.md`). Ao
+  salvar um produto que já está no site, o painel avisa e não grava.
 - Comissão, preço de referência, percentual, natureza do valor, fonte, data
   de conferência e observações ficam em `produtos_comissoes`, com RLS restrita
   aos usuários de `hotmart_admins`. Não são incorporados ao catálogo público.
@@ -57,10 +60,11 @@ execução, quando o link abre um curso diferente do nome.
 
 ## Publicidade no portal
 
-Nos guias de salário e de concurso, a indicação principal aparece antes da tabela
-(no computador) ou em uma barra no rodapé que a pessoa pode fechar (no celular),
-em uma linha no meio do texto e em um bloco com os cursos e itens de treino. Nas
-outras páginas há até três faixas. A ordem vem de
+Nos guias de salário e de concurso, a indicação principal aparece em uma linha antes
+da tabela, no cartão com os detalhes e, no celular, em uma barra no rodapé que a
+pessoa pode fechar e que some quando há oferta na tela. A linha do meio do texto e
+os outros cartões mostram, cada um, um produto diferente. Nas outras páginas há até
+três faixas, também sem repetir. A ordem vem de
 `js/services/produtos-relevancia.js`: primeiro o curso da instituição que o
 visitante está lendo, depois um de estudo e um de treino para o TAF. Curso de
 outro estado não aparece. Produto destacado no painel ganha prioridade entre os
@@ -87,8 +91,9 @@ mudar, a ficha deixa de aparecer e volta o texto do painel. Só entra na ficha o
 que a página de venda informa, e a nota da Hotmart só é mostrada com cinco
 avaliações ou mais. `baixa` tira da indicação principal o curso mal avaliado.
 
-O site encurta o nome só dos anúncios antigos listados em `NOMES`. Se o título
-for alterado no painel, vale o que foi escrito no painel.
+O site troca o nome só dos anúncios listados em `NOMES`: os antigos, com título
+comprido, e os cursos do mesmo produtor com capas quase iguais. Se o título for
+alterado no painel, vale o que foi escrito no painel.
 
 Endereços como `produtos.html?inst=pmerj` abrem a loja já filtrada.
 Nos guias, o SRC da Hotmart usa a sigla: `usp|pmerj|art1|produto`.

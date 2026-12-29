@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import '../js/services/produtos-relevancia.js';
 import '../js/services/campanhas-hotmart.js';
+import '../js/services/anuncios-produtos.js';
 import { GUIAS, PERIODO } from './lib/guias-salariais.mjs';
 import { linhasDe, tituloGuia, descricaoGuia } from './lib/guia-salarial.mjs';
 const R = globalThis.UNISEGPUB_RELEVANCIA, { campanha } = globalThis.UNISEGPUB_CAMPANHAS;
@@ -126,6 +127,19 @@ test('tema troca a seleção pelos itens do assunto, sem repetir o que já está
   assert.deepEqual(escolher({ tema: 'enxoval', limite: 4 }), ['bota', 'meia', 'organizador', 'mochila']);
   assert.equal(escolher({ tema: 'taf', limite: 1 })[0], 'barra');
   assert.ok(!escolher({ tema: 'enxoval', limite: 6, fora: ['bota'] }).includes('bota'));
+});
+test('nenhum produto se repete nos cartões e nas chamadas de uma página', () => {
+  const base = { cursosGerais: [p('pmmg', 'Curso PMMG'), p('hiper', 'Hiper-Estudo', { destaque: true })], livrosEbooks: [p('mapas', 'Mapas mentais para concursos'), p('livro', 'Memória')],
+    produtosFisicos: [p('barra', 'Barra fixa para porta'), p('elastico', 'Elástico para barra fixa'), p('cronometro', 'Cronômetro'), p('bota', 'Coturno em couro'), p('meia', 'Meia militar'), p('mochila', 'Mochila tática'), p('lanterna', 'Lanterna')] };
+  const repartir = opcoes => { const r = globalThis.UNISEGPUB_ANUNCIOS.repartir(base, opcoes), h = l => l.map(x => x.href); return { principal: r.principal?.href, cartoes: h(r.cartoes), complementos: h(r.complementos), rotina: h(r.rotina) }; };
+  const guia = repartir({ inst: 'pmmg', topo: true, chamadas: 1, servico: 'militar' });
+  assert.deepEqual([guia.principal, guia.cartoes, guia.complementos], ['pmmg', ['pmmg', 'hiper', 'barra'], ['mapas']], 'o meio do texto recebe outro material de estudo');
+  assert.deepEqual(guia.rotina, ['bota', 'meia', 'lanterna']);
+  // Página de assunto: o produto do topo e os que o texto cita não voltam nos cartões.
+  assert.deepEqual(repartir({ tema: 'enxoval', topo: true, limite: 2, citados: ['bota'] }), { principal: 'meia', cartoes: ['mochila', 'lanterna'], complementos: [], rotina: [] });
+  assert.deepEqual(repartir({ tema: 'taf', topo: true, limite: 1, citados: ['elastico'] }), { principal: 'barra', cartoes: ['cronometro'], complementos: [], rotina: [] });
+  for (const opcoes of [guia, repartir({ topo: true, chamadas: 3, limite: 4 }), repartir({ inst: 'pmesp', topo: true, chamadas: 2, servico: 'civil' })]) { const todos = [...opcoes.cartoes, ...opcoes.complementos, ...opcoes.rotina]; assert.equal(new Set(todos).size, todos.length, todos.join()); }
+  assert.deepEqual(globalThis.UNISEGPUB_ANUNCIOS.repartir({}, { topo: true, chamadas: 2, servico: 'militar' }), { principal: undefined, cartoes: [], complementos: [], rotina: [] });
 });
 test('loja mostra cursos antes de equipamentos', () => {
   const html = fs.readFileSync('produtos.html', 'utf8');

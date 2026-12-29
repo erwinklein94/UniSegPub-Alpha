@@ -20,14 +20,14 @@ export function montar({ link, pagina, candidatos, noPainel = new Map() }) {
   if (salvo && codigoDe(salvo.href) !== codigoDe(link)) return { recusado: `"${pagina.nome}" já está no painel como "${salvo.titulo}", com outro link` };
   const pronto = candidatos[pagina.referencia];
   if (!pronto) return { recusado: `falta o texto do anúncio de "${pagina.nome}" (${pagina.produtor}) em data/produtos/candidatos.json, na chave ${pagina.referencia}` };
-  const { categoria, titulo, descricao, ficha, destaque, ate } = pronto;
-  return { produto: { categoria, referencia: pagina.referencia, ...(ate && { ate }), ...(destaque && { destaque }), titulo, descricao, href: link,
+  const { categoria, titulo, descricao, ficha, destaque, ate, noLugarDe } = pronto;
+  return { produto: { categoria, referencia: pagina.referencia, ...(ate && { ate }), ...(noLugarDe && { noLugarDe }), ...(destaque && { destaque }), titulo, descricao, href: link,
     imagem: { src: `img/HOTMART/${nomeDeArquivo(titulo)}.webp`, alt: titulo }, ficha } };
 }
 
 /* Em quais páginas o produto aparece entre as ofertas, e se é a principal. */
 function ondeAparece(href, catalogo) {
-  const { links, relevancia } = vitrine(), completo = links.completar(catalogo), paginas = [];
+  const { links, relevancia } = vitrine(), completo = links.prepararVitrine(catalogo), paginas = [];
   for (const arquivo of fs.readdirSync('artigos').filter(nome => nome.endsWith('.html'))) {
     const secao = /<section[^>]*\bdata-ofertas\b[^>]*>/.exec(fs.readFileSync('artigos/' + arquivo, 'utf8'))?.[0];
     if (!secao) continue;

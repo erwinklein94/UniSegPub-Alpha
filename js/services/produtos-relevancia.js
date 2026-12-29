@@ -67,7 +67,12 @@
     'CBM RJ (Corpo de Bombeiros Militar do Rio de Janeiro) - Soldado': 'Curso CBMERJ para Soldado',
     'PC AL (Polícia Civil de Alagoas) - Agente/Escrivão': 'Curso PCAL para Agente e Escrivão',
     'PC MG (Polícia Civil de Minas Gerais) - Investigador': 'Curso PCMG para Investigador',
-    'Preparatório Completo POLÍCIA PENAL do Distrito Federal PPDF - Instituto Óliver': 'Curso completo PPDF (Instituto Óliver)',
+    /* Capas quase iguais e siglas que só mudam uma letra: o nome começa pela corporação, para não parecer repetido. */
+    'Curso completo PMMG (Instituto Óliver)': 'Curso Polícia Militar MG – PMMG (Instituto Óliver)',
+    'Curso completo PPMG (Instituto Óliver)': 'Curso Polícia Penal MG – PPMG (Instituto Óliver)',
+    'Curso completo PMERJ (Instituto Óliver)': 'Curso Polícia Militar RJ – PMERJ (Instituto Óliver)',
+    'Curso completo PMPR (Instituto Óliver)': 'Curso Polícia Militar PR – PMPR (Instituto Óliver)',
+    'Preparatório Completo POLÍCIA PENAL do Distrito Federal PPDF - Instituto Óliver': 'Curso Polícia Penal DF – PPDF (Instituto Óliver)',
     'PC DF (Polícia Civil do Distrito Federal) - Analista de Apoio às Atividades Policiais - Agente Administrativo': 'Curso PCDF para Agente Administrativo',
     'PC DF (Polícia Civil do Distrito Federal) - Agente Policial de Custódia': 'Curso PCDF para Agente de Custódia',
     'MAPA PMTO: Método de Aprovação Policial Acelerado na Polícia Militar de Tocantins': 'Curso MAPA PMTO',
@@ -135,7 +140,7 @@
   /* Assuntos das páginas sem instituição e da parte "já está na carreira". Cada padrão rende um item. */
   const BOTA = /^(?!.*motociclista).*(?:coturno|\bbota\b)/;
   const TEMAS = {
-    taf: [/barra fixa|paralelas/, /\btaf\b/, /cronometro/, /corrida/, /cantil/, /smartwatch/],
+    taf: [/^barra fixa/, /barra fixa|paralelas/, /\btaf\b/, /cronometro/, /corrida/, /cantil/, /smartwatch/],
     calcado: [BOTA, /meia militar/, /palmilha/],
     enxoval: [BOTA, /meia militar/, /cinto.*fivela/, /organizador/, /mochila/, /lanterna/],
     militar: [BOTA, /meia militar/, /palmilha/, /lanterna/],

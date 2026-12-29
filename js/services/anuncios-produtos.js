@@ -6,7 +6,22 @@
   function selecionar(catalogo,inst,permitido,limite=3,extra={}){
     return relevancia()?relevancia().selecionar(catalogo,{inst,limite,permitido,...extra}):[];
   }
-  root.UNISEGPUB_ANUNCIOS=Object.freeze({selecionar});
+  /* Reparte os produtos de um guia sem repetir na vitrine. O mais indicado fica na chamada do topo, no cartão com os
+     detalhes e na barra do celular, que some quando há oferta na tela. Página de assunto (`tema`) não tem esse cartão:
+     o produto do topo não volta. As outras chamadas recebem material de estudo que não está em mais nenhum ponto, e o
+     que o texto já cita (`citados`, pelo código do link) também fica fora. */
+  function repartir(catalogo,{inst='',permitido=()=>true,limite=3,topo=false,chamadas=0,citados=[],servico='',...opcoes}={}){
+    const R=relevancia(),pegar=(quantos,fora,extra=opcoes)=>selecionar(catalogo,inst,permitido,quantos,{...extra,fora});
+    const noTexto=Object.values(catalogo).filter(Array.isArray).flat().filter(p=>citados.includes(R.codigo(p.href))).map(p=>p.href);
+    const soNoTopo=topo&&opcoes.tema?1:0,escolhidos=pegar(limite+soNoTopo,noTexto),usados=[...noTexto,...escolhidos.map(p=>p.href)];
+    const nota=p=>{
+      const c=R.classificar(p),estudo=['curso','apostila','livro'].includes(R.tipo(p,p.categoria));
+      return !estudo||!(c.geral||c.instituicoes.includes(inst))?0:/concurso/.test(R.normalizar(p.titulo))?2:1;
+    };
+    const complementos=chamadas?pegar(8,usados).map((p,i)=>({p,i})).sort((a,b)=>nota(b.p)-nota(a.p)||a.i-b.i).slice(0,chamadas).map(x=>x.p):[];
+    return{principal:escolhidos[0],cartoes:escolhidos.slice(soNoTopo),complementos,rotina:servico?pegar(3,[...usados,...complementos.map(p=>p.href)],{tema:servico}):[]};
+  }
+  root.UNISEGPUB_ANUNCIOS=Object.freeze({selecionar,repartir});
   if(!root.document)return;
   const doc=root.document,permitido=href=>Boolean(root.UNISEGPUB_LINKS_PRODUTOS?.permitido(href));
   const raiz=/\/artigos\//.test(root.location.pathname)?'../':'';
@@ -56,8 +71,9 @@
     secao.querySelector('[data-ofertas-grade]').replaceChildren(...produtos.map((p,i)=>comPrincipal&&i===0?principal(p,secao):cartao(p,secao)));
     secao.classList.toggle('ofertas--com-itens',produtos.length>0);
   }
-  /* Uma linha com a indicação principal no ponto do texto em que se fala da prova. */
+  /* Uma linha com um produto no ponto do texto em que se fala da prova. */
   function linha(alvo,p){
+    if(!p)return alvo.replaceChildren();
     const v=apresentar(p),texto=criar('span'),dito=[v.chamada,v.fatos[0]].filter(Boolean).join(', com ');
     texto.append(criar('strong','',v.titulo),dito?`: ${dito.charAt(0).toLowerCase()+dito.slice(1)}. `:'. ',linkAfiliado(p,'',`${v.cta} →`));
     alvo.replaceChildren(criar('small','','Publicidade · link de afiliado'),texto);
@@ -94,7 +110,7 @@
     const olho=new root.IntersectionObserver(entradas=>{
       entradas.forEach(e=>{if(e.target===inicio)passou=!e.isIntersecting&&e.boundingClientRect.bottom<=0;else naTela[e.isIntersecting?'add':'delete'](e.target);});agendar();
     });
-    [inicio,...doc.querySelectorAll('[data-ofertas],[data-ofertas-servico],[data-oferta-linha],.inst-footer')].forEach(el=>olho.observe(el));
+    [inicio,...doc.querySelectorAll('[data-ofertas],[data-ofertas-servico],[data-oferta-linha],[data-linha-produto],.inst-footer')].forEach(el=>olho.observe(el));
     root.addEventListener('scroll',agendar,{passive:true});root.addEventListener('usp:consent-change',agendar);
     desligarBarra=()=>{olho.disconnect();root.removeEventListener('scroll',agendar);root.removeEventListener('usp:consent-change',agendar);root.cancelAnimationFrame(pedido);faixa.remove();desligarBarra=null;};
     fechar.addEventListener('click',()=>{try{root.sessionStorage.setItem('usp_oferta_fixa','fechada');}catch{ /* Fecha só nesta página. */ }desligarBarra();});
@@ -129,23 +145,29 @@
       if(alvo)alvo.insertAdjacentElement('afterend',faixa);else main.append(faixa);
     });
   }
+  const mudou=itens=>{const nova=JSON.stringify(itens),igual=nova===assinatura;assinatura=nova;return!igual;};
   function renderizar(){
     const main=doc.querySelector('main'),base=root.UNISEGPUB_PRODUTOS;if(!main||!base||!relevancia())return;
     const secao=doc.querySelector('[data-ofertas]'),servico=doc.querySelector('[data-ofertas-servico]'),inicio=doc.querySelector('.usp-product-grid'),inst=instituicaoAtual();
-    const produtos=selecionar(base,inst,permitido,inicio?4:Number(secao?.dataset.limite)||3,{treino:secao?.dataset.treino,tema:secao?.dataset.tema});
-    const daRotina=servico?selecionar(base,inst,permitido,3,{tema:servico.dataset.ofertasServico,fora:produtos.map(p=>p.href)}):[];
-    const nova=JSON.stringify([produtos,daRotina]);if(nova===assinatura)return;assinatura=nova;
-    referencias(base);
     if(secao){
-      ofertas(secao,produtos,!secao.dataset.tema);
-      if(servico){ofertas(servico,daRotina,false);servico.hidden=!daRotina.length;}
-      if(produtos[0]){doc.querySelectorAll('[data-oferta-linha]').forEach(el=>linha(el,produtos[0]));barra(produtos[0]);}
+      const topo=doc.querySelector('.oferta-linha--topo'),outras=[...doc.querySelectorAll('[data-oferta-linha]:not(.oferta-linha--topo)')],citados=[...doc.querySelectorAll('[data-produto-ref]')].map(el=>el.dataset.produtoRef.toLowerCase());
+      const{principal,cartoes,complementos,rotina}=repartir(base,{inst,permitido,citados,topo:Boolean(topo),chamadas:outras.length,limite:Number(secao.dataset.limite)||3,
+        treino:secao.dataset.treino,tema:secao.dataset.tema,servico:servico?.dataset.ofertasServico});
+      if(!mudou([principal,cartoes,complementos,rotina]))return;
+      referencias(base);
+      ofertas(secao,cartoes,!secao.dataset.tema);
+      if(servico){ofertas(servico,rotina,false);servico.hidden=!rotina.length;}
+      if(topo)linha(topo,principal);
+      outras.forEach((el,i)=>linha(el,complementos[i]));
+      if(principal)barra(principal);
       return;
     }
+    const produtos=selecionar(base,inst,permitido,inicio?5:3);if(!mudou(produtos))return;
+    referencias(base);
     if(!inicio)return faixas(main,produtos);
-    // Início: o item mais indicado abre a página; a vitrine do fim repete a seleção completa.
-    vitrineInicio(inicio,produtos.slice(0,3));
-    faixas(main,[produtos[0],produtos[3]].filter(Boolean));
+    // Início: o mais indicado abre a página, e cada cartão da vitrine e a segunda faixa mostram outro produto.
+    vitrineInicio(inicio,produtos.slice(1,4));
+    faixas(main,[produtos[0],produtos[4]].filter(Boolean));
   }
   doc.addEventListener('dados-portal:pronto',renderizar);
   doc.addEventListener('change',evento=>{if(evento.isTrusted&&evento.target.matches?.('select[id*="instituicao"]')){escolhida=evento.target.value;renderizar();}});

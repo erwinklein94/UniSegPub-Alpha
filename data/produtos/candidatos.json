@@ -1,5 +1,5 @@
 {
-  "sobre": "Cursos escolhidos para a loja. `aprovado` é o dia em que a pessoa dona do site aprovou: só esses aparecem no painel, em Produtos, para receber o link de afiliado. A ordem é a do pedido de afiliação. Textos escritos só com o que a página de venda informava em 'conferido_em'. A chave é o código do produto na Hotmart e `numero` é o número dele no mercado de afiliação. Uso: docs/REVISAO-PRODUTOS.md.",
+  "sobre": "Cursos escolhidos para a loja. `aprovado` é o dia em que a pessoa dona do site aprovou: só esses aparecem no painel, em Produtos, para receber o link de afiliado. A ordem é a do pedido de afiliação. Textos escritos só com o que a página de venda informava em 'conferido_em'. A chave é o código do produto na Hotmart e `numero` é o número dele no mercado de afiliação. `noLugarDe` é o link do curso antigo, da mesma prova, que sai da loja quando este entra. Uso: docs/REVISAO-PRODUTOS.md.",
   "conferido_em": "2026-12-28",
   "candidatos": {
     "I106704164G": {
@@ -182,11 +182,17 @@
         "M56869462K"
       ],
       "categoria": "cursosGerais",
+      "noLugarDe": "K105806643Y",
       "foto": "img/HOTMART/curso-pcmg-para-investigador-2027-victor-martins.webp",
       "destaque": true,
       "titulo": "Curso PCMG para Investigador 2027 (Victor Martins)",
       "descricao": "Preparatório para Investigador da PCMG, com aulas ao vivo e gravadas.",
       "ficha": {
+        "tambem": [
+          "pmmg",
+          "ppmg",
+          "bmmg"
+        ],
         "motivo": "Lista as 12 matérias da última prova de Investigador, com Raciocínio Lógico e legislação extravagante.",
         "fatos": [
           "Aulas ao vivo e gravadas, com PDFs",
@@ -207,10 +213,14 @@
         "J99691940B"
       ],
       "categoria": "cursosGerais",
+      "noLugarDe": "A105806523R",
       "foto": "img/HOTMART/curso-completo-pmerj-instituto-oliver.webp",
       "titulo": "Curso completo PMERJ (Instituto Óliver)",
       "descricao": "Preparatório para Soldado da PMERJ, da prova objetiva ao teste físico.",
       "ficha": {
+        "tambem": [
+          "bmrj"
+        ],
         "motivo": "Para Soldado da PMERJ, com todas as matérias da última prova, redação e a legislação da corporação.",
         "fatos": [
           "181 aulas em vídeo, com apostilas em PDF",

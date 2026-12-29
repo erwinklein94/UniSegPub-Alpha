@@ -18,9 +18,9 @@
 
   function aplicar(mapa) {
     Object.keys(mapa).forEach(function (chave) { window[chave] = mapa[chave]; });
-    // Produtos incluídos pela revisão entram junto com os do painel (js/services/produtos-disponibilidade.js).
+    // Entram os produtos incluídos pela revisão e saem os repetidos (js/services/produtos-disponibilidade.js).
     var links = window.UNISEGPUB_LINKS_PRODUTOS;
-    if (mapa.UNISEGPUB_PRODUTOS && links && links.completar) window.UNISEGPUB_PRODUTOS = links.completar(mapa.UNISEGPUB_PRODUTOS);
+    if (mapa.UNISEGPUB_PRODUTOS && links && links.prepararVitrine) window.UNISEGPUB_PRODUTOS = links.prepararVitrine(mapa.UNISEGPUB_PRODUTOS);
     window.DADOS_PORTAL_PRONTO = true;
     document.dispatchEvent(new CustomEvent('dados-portal:pronto'));
   }

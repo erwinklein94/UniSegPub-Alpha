@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { consultar, linkAfiliado, porPartes } from './lib/hotmart.mjs';
-import { anotarResumo, codigoDe, gravarDados, lerCatalogo, lerDados, produtosDe, semCampanha } from './lib/catalogo.mjs';
+import { anotarResumo, codigoDe, gravarDados, lerCatalogo, lerDados, produtosDe, semCampanha, vitrine } from './lib/catalogo.mjs';
 import { montar } from './incluir-produtos.mjs';
 
 const PAROU = ['venda desligada', 'sem página'], LIMITE = 5;
@@ -46,10 +46,20 @@ export function ligarFichas(dados, respostas, candidatos) {
   return { dados: { ...dados, incluidos }, ligados, trocados };
 }
 
+/* O site já não repete link, nome e foto. Aqui aparece o que só se vê pela página de venda: o mesmo curso em dois
+   links, e as instituições com mais de um curso, para quem revisa decidir se é a mesma prova. */
+export function parecidos(catalogo, respostas, { links, relevancia: R } = vitrine()) {
+  const referencia = new Map(respostas.map(r => [codigoDe(r.endereco), r.referencia]));
+  const noSite = Object.entries(links.prepararVitrine(catalogo)).filter(([, lista]) => Array.isArray(lista))
+    .flatMap(([categoria, lista]) => lista.map(p => ({ ...p, categoria }))).filter(p => p.ativo !== false && links.permitido(p.href));
+  const juntar = chaves => { const grupos = new Map(); for (const p of noSite) for (const c of chaves(p)) grupos.set(c, [...(grupos.get(c) || []), p.titulo]); return [...grupos].filter(([, nomes]) => nomes.length > 1); };
+  return { iguais: juntar(p => [referencia.get(codigoDe(p.href))].filter(Boolean)), daInstituicao: juntar(p => R.tipo(p, p.categoria) === 'curso' ? R.classificar(p).instituicoes : []) };
+}
+
 async function principal() {
   const dados = lerDados(), { candidatos } = JSON.parse(fs.readFileSync('data/produtos/candidatos.json', 'utf8'));
   const porEndereco = (catalogo, incluidos) => new Map(produtosDe('go.hotmart.com', catalogo, { incluidos }).map(p => [semCampanha(p.href), p]));
-  const doPainel = porEndereco(await lerCatalogo(), []), titulos = new Map([...porEndereco({}, dados.incluidos), ...doPainel]);
+  const catalogo = await lerCatalogo(), doPainel = porEndereco(catalogo, []), titulos = new Map([...porEndereco({}, dados.incluidos), ...doPainel]);
   const enderecos = [...new Set([...titulos.keys(), ...dados.fora.filter(e => e.startsWith('https://go.hotmart.com/'))])];
   const ler = async endereco => {
     const p = titulos.get(endereco);
@@ -65,7 +75,9 @@ async function principal() {
   }
   for (const r of respostas) console.log(`${r.situacao.padEnd(15)} ${r.nota ? `${r.nota[0].toFixed(1)} (${r.nota[1]})`.padEnd(10) : '—'.padEnd(10)} ${codigoDe(r.endereco)}  ${r.titulo.slice(0, 80)}${r.pausado ? ' [pausado no painel]' : ''}${r.motivo ? ` [${r.motivo}]` : ''}`);
   const d = decidir(dados, respostas, process.argv.includes('--forcar')), l = ligarFichas(d.dados, respostas, candidatos);
-  const resumo = [...l.trocados.map(r => `CONFIRA NO PAINEL: "${r.titulo}" abre outro curso, "${r.nome}".`), ...l.ligados.map(p => `Texto próprio ligado ao link do painel: ${p.titulo}.`), ...d.sairam.map(r => `Saiu do site: ${r.titulo} (${r.situacao} na Hotmart).`), ...d.voltaram.map(r => `Voltou a vender: ${r.titulo}${r.pausado ? ' (continua pausado no painel)' : ''}.`)];
+  const p = parecidos(catalogo, respostas);
+  for (const [inst, nomes] of p.daInstituicao) console.log(`Mais de um curso no site para ${inst.toUpperCase()}: ${nomes.join(' | ')}`);
+  const resumo = [...p.iguais.map(([, nomes]) => `CONFIRA NO PAINEL: é o mesmo curso, com links diferentes: ${nomes.map(n => `"${n}"`).join(' e ')}.`), ...l.trocados.map(r => `CONFIRA NO PAINEL: "${r.titulo}" abre outro curso, "${r.nome}".`), ...l.ligados.map(p => `Texto próprio ligado ao link do painel: ${p.titulo}.`), ...d.sairam.map(r => `Saiu do site: ${r.titulo} (${r.situacao} na Hotmart).`), ...d.voltaram.map(r => `Voltou a vender: ${r.titulo}${r.pausado ? ' (continua pausado no painel)' : ''}.`)];
   console.log(`\n${respostas.length} conferidos; ${d.sairam.length} pararam, ${d.voltaram.length} voltaram, ${d.duvidas.length} sem resposta clara.`);
   console.log(resumo.join('\n') || 'Nenhum produto saiu ou voltou.');
   if (d.travou) { console.error('\nNada foi mudado: a diferença é grande demais para ser verdade sem conferir. Veja docs/REVISAO-PRODUTOS.md.'); process.exitCode = 1; return; }

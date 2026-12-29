@@ -17,7 +17,8 @@ export function secaoOfertas({ inst = '', uf = '', sigla = '', titulo, texto, te
 }
 /* Itens para quem já trabalha na área. Começa escondida: só aparece se o catálogo tiver o que mostrar. */
 export const secaoServico = ({ tema, titulo, texto }) => `<section class="inst-card inst-wide ofertas ofertas--servico" data-ofertas-servico="${e(tema)}" aria-labelledby="servico-titulo" hidden>${AVISO}<h2 id="servico-titulo">${e(titulo)}</h2><p>${e(texto)}</p><div class="ofertas-grade" data-ofertas-grade></div></section>`;
-/* O JavaScript preenche com a indicação principal da página; sem catálogo, o parágrafo some. */
+/* O JavaScript preenche: a chamada do topo traz a indicação principal, e as outras, um produto que não está em mais
+   nenhum ponto da página. Sem catálogo, o parágrafo some. */
 export const linhaOferta = '<p class="oferta-linha" data-oferta-linha></p>';
 /* A mesma linha aparece antes da tabela. No celular, a barra fixa só entra depois que a pessoa responde ao aviso de cookies. */
 export const linhaOfertaTopo = '<p class="oferta-linha oferta-linha--topo" data-oferta-linha></p>';

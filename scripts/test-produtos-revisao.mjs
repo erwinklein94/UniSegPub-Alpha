@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { consultar, interpretar, linkAfiliado } from './lib/hotmart.mjs';
 import { lerDados, vitrine } from './lib/catalogo.mjs';
-import { decidir, ligarFichas } from './conferir-produtos.mjs';
+import { decidir, ligarFichas, parecidos } from './conferir-produtos.mjs';
 import { montar, nomeDeArquivo } from './incluir-produtos.mjs';
 import { criarCliente, linhaOferta, melhores } from './shopee-produtos.mjs';
 
@@ -34,6 +34,45 @@ test('o painel vence: mesmo link salvo lá, inclusive pausado, não aparece duas
   const painel = { livrosEbooks: [{ titulo: 'Editado no painel', ativo: false, href: 'https://go.hotmart.com/A100000001B' }] };
   assert.deepEqual(Object.values(links.completar(painel)).flatMap(titulos), ['Editado no painel']);
   assert.equal(links.completar(null), null);
+});
+const loja = catalogo => Object.values(catalogo).flatMap(titulos);
+test('a loja não repete produto com o mesmo link, nome ou foto da loja; o painel continua com todos', () => {
+  const { links } = comDados({ fora: ['https://go.hotmart.com/D4D'] }), item = (titulo, n, extra) => ({ titulo, href: 'https://go.hotmart.com/' + n, imagem: { src: 'img/a.webp' }, ...extra }), foto = src => ({ imagem: { src } });
+  const painel = {
+    cursosGerais: [item('Curso A', 'A1A?dp=1'), item('Curso B', 'B2B'), item('Curso PMMG', 'M1M'), item('Curso PPMG', 'P1P'), item('Curso parado', 'D4D'), item('Curso pausado', 'E5E', { ativo: false })],
+    livrosEbooks: [item('Outro nome', 'A1A?src=x'), item('  cúrso b! ', 'C3C'), item('Curso parado', 'F6F'), item('Curso pausado', 'G7G')],
+    produtosFisicos: [item('Bota marrom', 'H8H', foto('https://cf.shopee.com.br/file/f1')), item('Coturno', 'I9I', foto('https://down-br.example/file/f1?x=1')), item('Meia', 'J1J', foto('https://cf.shopee.com.br/file/f2'))], outra: 'texto' };
+  const vitrineSemRepetir = links.prepararVitrine(painel);
+  // Siglas parecidas são cursos diferentes, a mesma foto guardada no site não é prova, e o parado ou pausado não conta.
+  assert.deepEqual(loja({ ...vitrineSemRepetir, outra: [] }), ['Curso A', 'Curso B', 'Curso PMMG', 'Curso PPMG', 'Curso parado', 'Curso pausado', 'Curso parado', 'Curso pausado', 'Bota marrom', 'Meia']);
+  assert.equal(vitrineSemRepetir.outra, 'texto'); assert.equal(loja({ ...links.completar(painel), outra: [] }).length, 13);
+  assert.deepEqual([...links.repetidos(links.completar(painel))].map(([sai, fica]) => [sai.titulo, fica.titulo]), [['Outro nome', 'Curso A'], ['  cúrso b! ', 'Curso B'], ['Coturno', 'Bota marrom']]);
+  assert.equal(links.mesmoProduto(painel.cursosGerais[2], painel.cursosGerais[3]), false); assert.equal(links.mesmoProduto(painel.cursosGerais[0], painel.livrosEbooks[0]), true);
+  assert.equal(links.prepararVitrine(null), null); assert.equal(links.repetidos(undefined).size, 0);
+});
+test('curso novo tira da loja o antigo da mesma prova, que volta se o novo sair', () => {
+  const antigo = { titulo: 'Curso antigo', href: 'https://go.hotmart.com/K1K?dp=1' }, mostra = (dados, painel = {}) => loja(comDados({ incluidos: [novo({ noLugarDe: 'k1k', ...dados.novo })], fora: dados.fora || [] }).links.prepararVitrine({ cursosGerais: [antigo], ...painel }));
+  assert.deepEqual(mostra({}), ['Curso PMMG']);
+  assert.deepEqual(mostra({ fora: ['https://go.hotmart.com/A100000001B'] }).includes('Curso antigo'), true, 'o novo parou de vender');
+  assert.deepEqual(mostra({ novo: { ate: '2020-01-01' } }), ['Curso antigo'], 'a prova do novo já passou');
+  assert.ok(mostra({}, { livrosEbooks: [{ titulo: 'Curso PMMG', ativo: false, href: 'https://go.hotmart.com/A100000001B' }] }).includes('Curso antigo'), 'o novo foi pausado no painel');
+  assert.equal(comDados({ incluidos: [novo({ noLugarDe: 'k1k' })] }).links.completar({}).cursosGerais[0].noLugarDe, undefined);
+});
+test('na loja publicada, os cursos trocados não voltam e nenhum nome se confunde com outro', () => {
+  const { incluidos } = lerDados(), trocas = Object.entries(candidatos).filter(([, c]) => c.noLugarDe), { links } = vitrine();
+  assert.deepEqual(trocas.map(([codigo, c]) => [codigo, c.noLugarDe]).sort(), [['H104234291A', 'K105806643Y'], ['L39257253W', 'A105806523R']]);
+  for (const [codigo, c] of trocas) assert.equal(incluidos.find(p => p.referencia === codigo)?.noLugarDe, c.noLugarDe, c.titulo);
+  const painel = { cursosGerais: trocas.map(([, c]) => ({ titulo: 'Antigo ' + c.noLugarDe, href: 'https://go.hotmart.com/' + c.noLugarDe })) };
+  assert.ok(!loja(links.prepararVitrine(painel)).some(t => t.startsWith('Antigo')));
+  // PMMG e PPMG mudam uma letra: sem a sigla, os nomes ainda precisam ser diferentes.
+  const semSigla = Object.values(candidatos).map(c => R.apresentar(c, c.categoria).titulo.replace(/\b[A-Z]{4,5}\b/g, ''));
+  assert.equal(new Set(semSigla).size, semSigla.length, semSigla.join(' | '));
+});
+test('conferência diária aponta o mesmo curso em dois links e a instituição com mais de um curso', () => {
+  const { links, R } = comDados({}), p = (titulo, n) => ({ titulo, href: 'https://go.hotmart.com/' + n }), r = (n, referencia) => ({ endereco: 'https://go.hotmart.com/' + n, referencia });
+  const catalogo = { cursosGerais: [p('Curso PMMG manhã', 'A1A'), p('Curso PMMG noite', 'B2B'), p('Curso PMPR', 'C3C'), p('Sem resposta', 'D4D')] };
+  const { iguais, daInstituicao } = parecidos(catalogo, [r('A1A', 'X9'), r('B2B', 'X9'), r('C3C', 'Y9')], { links, relevancia: R });
+  assert.deepEqual(iguais, [['X9', ['Curso PMMG manhã', 'Curso PMMG noite']]]); assert.deepEqual(daInstituicao, [['pmmg', ['Curso PMMG manhã', 'Curso PMMG noite']]]);
 });
 test('curso feito para uma prova sai do site depois do dia dela', () => {
   const dia = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), mostra = ate => comDados({ incluidos: [novo({ ate })] }).links.completar({}).cursosGerais?.length || 0;

@@ -4,6 +4,8 @@
    - notas: [média, avaliações] na Hotmart, pelo código do link.
    - incluidos: cursos com texto próprio. Somam-se ao catálogo do painel; se o link também está lá, o nome e a
      pausa seguem o painel. Curso feito para uma prova sai sozinho depois do dia dela (`ate`), nos dois casos.
+     `noLugarDe` é o código do link do curso antigo, da mesma prova, que ele substitui na loja.
+   O site nunca mostra o mesmo produto duas vezes (`prepararVitrine`); o painel continua vendo todos.
    Entre as marcas <dados> só escrevem os scripts de docs/REVISAO-PRODUTOS.md: não edite à mão. */
 (function () {
   'use strict';
@@ -71,49 +73,6 @@
     },
     {
       "categoria": "cursosGerais",
-      "referencia": "L39257253W",
-      "titulo": "Curso completo PMERJ (Instituto Óliver)",
-      "descricao": "Preparatório para Soldado da PMERJ, da prova objetiva ao teste físico.",
-      "href": "https://go.hotmart.com/J109245542F?dp=1",
-      "imagem": {
-        "src": "img/HOTMART/curso-completo-pmerj-instituto-oliver.webp",
-        "alt": "Curso completo PMERJ (Instituto Óliver)"
-      },
-      "ficha": {
-        "motivo": "Para Soldado da PMERJ, com todas as matérias da última prova, redação e a legislação da corporação.",
-        "fatos": [
-          "181 aulas em vídeo, com apostilas em PDF",
-          "10 aulas de redação e simulados por matéria",
-          "Promete atualização depois do edital",
-          "1 ano de acesso, certificado e 7 dias de garantia"
-        ],
-        "cuidado": "É para Soldado. Não serve para o concurso de oficial (CFO), que cobra só matérias de Direito."
-      }
-    },
-    {
-      "categoria": "cursosGerais",
-      "referencia": "H104234291A",
-      "destaque": true,
-      "titulo": "Curso PCMG para Investigador 2027 (Victor Martins)",
-      "descricao": "Preparatório para Investigador da PCMG, com aulas ao vivo e gravadas.",
-      "href": "https://go.hotmart.com/I109245580U?dp=1",
-      "imagem": {
-        "src": "img/HOTMART/curso-pcmg-para-investigador-2027-victor-martins.webp",
-        "alt": "Curso PCMG para Investigador 2027 (Victor Martins)"
-      },
-      "ficha": {
-        "motivo": "Lista as 12 matérias da última prova de Investigador, com Raciocínio Lógico e legislação extravagante.",
-        "fatos": [
-          "Aulas ao vivo e gravadas, com PDFs",
-          "Simulados e aplicativo com questões comentadas",
-          "Promete atualização depois do edital, sem custo extra",
-          "Acesso até a data da prova e 7 dias de garantia"
-        ],
-        "cuidado": "Ainda tem poucas avaliações na Hotmart. O novo edital pode mudar as matérias."
-      }
-    },
-    {
-      "categoria": "cursosGerais",
       "referencia": "N52138468G",
       "titulo": "Curso completo PMPR (Instituto Óliver)",
       "descricao": "Preparatório para Soldado da PMPR, da prova objetiva ao teste físico.",
@@ -153,6 +112,59 @@
         ],
         "cuidado": "Direitos Humanos valeu 10 das 50 questões e tem só 2 aulas próprias. Os livros de Literatura podem mudar no novo edital."
       }
+    },
+    {
+      "categoria": "cursosGerais",
+      "referencia": "H104234291A",
+      "noLugarDe": "K105806643Y",
+      "destaque": true,
+      "titulo": "Curso PCMG para Investigador 2027 (Victor Martins)",
+      "descricao": "Preparatório para Investigador da PCMG, com aulas ao vivo e gravadas.",
+      "href": "https://go.hotmart.com/I109245580U?dp=1",
+      "imagem": {
+        "src": "img/HOTMART/curso-pcmg-para-investigador-2027-victor-martins.webp",
+        "alt": "Curso PCMG para Investigador 2027 (Victor Martins)"
+      },
+      "ficha": {
+        "tambem": [
+          "pmmg",
+          "ppmg",
+          "bmmg"
+        ],
+        "motivo": "Lista as 12 matérias da última prova de Investigador, com Raciocínio Lógico e legislação extravagante.",
+        "fatos": [
+          "Aulas ao vivo e gravadas, com PDFs",
+          "Simulados e aplicativo com questões comentadas",
+          "Promete atualização depois do edital, sem custo extra",
+          "Acesso até a data da prova e 7 dias de garantia"
+        ],
+        "cuidado": "Ainda tem poucas avaliações na Hotmart. O novo edital pode mudar as matérias."
+      }
+    },
+    {
+      "categoria": "cursosGerais",
+      "referencia": "L39257253W",
+      "noLugarDe": "A105806523R",
+      "titulo": "Curso completo PMERJ (Instituto Óliver)",
+      "descricao": "Preparatório para Soldado da PMERJ, da prova objetiva ao teste físico.",
+      "href": "https://go.hotmart.com/J109245542F?dp=1",
+      "imagem": {
+        "src": "img/HOTMART/curso-completo-pmerj-instituto-oliver.webp",
+        "alt": "Curso completo PMERJ (Instituto Óliver)"
+      },
+      "ficha": {
+        "tambem": [
+          "bmrj"
+        ],
+        "motivo": "Para Soldado da PMERJ, com todas as matérias da última prova, redação e a legislação da corporação.",
+        "fatos": [
+          "181 aulas em vídeo, com apostilas em PDF",
+          "10 aulas de redação e simulados por matéria",
+          "Promete atualização depois do edital",
+          "1 ano de acesso, certificado e 7 dias de garantia"
+        ],
+        "cuidado": "É para Soldado. Não serve para o concurso de oficial (CFO), que cobra só matérias de Direito."
+      }
     }
   ]
 }/*</dados>*/;
@@ -181,12 +193,42 @@
     if (!catalogo || typeof catalogo !== 'object') return catalogo;
     const noPainel = new Set(Object.values(catalogo).filter(Array.isArray).flat().map(p => chave(p?.href)));
     const completo = { ...catalogo };
-    for (const { categoria, ficha, ate, referencia, ...produto } of incluidos) {
+    for (const { categoria, ficha, ate, referencia, noLugarDe, ...produto } of incluidos) {
       if (!noPainel.has(chave(produto.href))) completo[categoria] = [...(completo[categoria] || []), { ...produto, incluido: true }];
     }
     return completo;
   }
 
-  window.UNISEGPUB_LINKS_PRODUTOS = Object.freeze({ permitido, vencido, completar, referencia: href => referencias.get(codigo(href)) || null,
+  /* Dois cadastros são o mesmo produto quando têm o mesmo link, o mesmo nome ou a mesma foto da loja. Foto guardada
+     no site não conta: a mesma imagem pode ilustrar itens diferentes. */
+  function sinais(produto) {
+    const nome = String(produto?.titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    let foto = '';
+    try { foto = new URL(produto.imagem?.src).pathname; } catch { /* Foto do próprio site, ou nenhuma. */ }
+    return [chave(produto?.href), nome && 'nome:' + nome, foto && 'foto:' + foto].filter(Boolean);
+  }
+  const mesmoProduto = (a, b) => { const doOutro = sinais(b); return sinais(a).some(sinal => doOutro.includes(sinal)); };
+  /* Produto que fica fora da vitrine → o que aparece no lugar. Entre cadastros iguais vale o primeiro. Pausado ou
+     fora do ar não conta: se o que ficou sair do site, o outro volta sozinho. */
+  function repetidos(catalogo) {
+    const noSite = Object.values(catalogo || {}).filter(Array.isArray).flat().filter(p => p && p.ativo !== false && permitido(p.href));
+    const trocas = new Map(), vistos = new Map(), saem = new Map();
+    for (const { href, noLugarDe } of incluidos) {
+      const novo = noLugarDe && noSite.find(p => codigo(p.href) === codigo(href));
+      if (novo) trocas.set(noLugarDe.toLowerCase(), novo);
+    }
+    for (const produto of noSite) {
+      const marcas = sinais(produto), outro = trocas.get(codigo(produto.href)) || marcas.map(marca => vistos.get(marca)).find(Boolean);
+      if (outro) saem.set(produto, outro); else marcas.forEach(marca => vistos.set(marca, produto));
+    }
+    return saem;
+  }
+  /* O catálogo como o site mostra: com os incluídos e sem repetição. */
+  function prepararVitrine(catalogo) {
+    const completo = completar(catalogo), saem = repetidos(completo);
+    return saem.size ? Object.fromEntries(Object.entries(completo).map(([nome, lista]) => [nome, Array.isArray(lista) ? lista.filter(p => !saem.has(p)) : lista])) : completo;
+  }
+
+  window.UNISEGPUB_LINKS_PRODUTOS = Object.freeze({ permitido, vencido, completar, prepararVitrine, repetidos, mesmoProduto, referencia: href => referencias.get(codigo(href)) || null,
     ficha: codigoDoLink => fichas.get(codigoDoLink) || null, nota: codigoDoLink => DADOS.notas[codigoDoLink] || null });
 })();
